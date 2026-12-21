@@ -319,7 +319,7 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 .v3 .g7 .car text{fill:#aaa}
 /* v7 hover 數值 */
 .v3 #five2{position:relative}
-.v3 .tip7{position:absolute;transform:translate(-50%,-100%);background:#f3f2ee;color:#111;font-size:13px;line-height:1.4;padding:5px 9px;border-radius:4px;pointer-events:none;white-space:nowrap;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.v3 .tip7{position:absolute;transform:translate(-50%,-100%);background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:1.4;padding:5px 9px;border-radius:4px;pointer-events:none;white-space:nowrap;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .v3 .tip7 b{margin-left:6px;font-size:15px;font-variant-numeric:tabular-nums}
 .v3 .g7 rect[data-tip]{cursor:pointer}.v3 .g7 rect.on{stroke:var(--ink);stroke-width:1.5}
 
@@ -330,6 +330,11 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 .v3 .mapboxgl-ctrl.mapboxgl-ctrl-attrib,.v3 .ground .mapboxgl-ctrl.mapboxgl-ctrl-attrib,.v3 .peakmap .mapboxgl-ctrl.mapboxgl-ctrl-attrib{font-size:12px}
 .v3 .map .lg{font-size:12px}.v3 .pk em{font-size:14.5px}.v3 #one text{font-size:19px}.v3 #plan text tspan.pre{font-size:max(.55em,12px)}
 @media(max-width:760px){.v3 .pk em{font-size:12px}}
+.v3 .g8 line.gl{stroke-dasharray:none;stroke-width:1;vector-effect:non-scaling-stroke}
+/* 電腦版：等級線 0.5px；刻度只留第一張；線名對齊列車中心 */
+@media(min-width:940.02px){.v3 .g8 line.gl{stroke-width:.5}.v3 .g8 li h4{padding-left:16.7%}}
+/* 手機版：早／晚尖峰按鈕疊在地圖上，未選的要有底色 */
+@media(max-width:860px){.v3 .peak .seg button:not([aria-pressed=true]){background:var(--paper)}}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -389,14 +394,14 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <div class="ph">影片：月台人潮縮時</div>
 <p>從江子翠站通勤至忠孝復興站的簡小姐則表示，在板南線無論上、下班都是人擠人，上班時要等3、4班車才搭得到，因此她常選擇搭回頭車到板橋站，才能順利上車。</p>
 <h2 id="s1">尖峰時段到底有多擁擠？</h2>
-<div class="ph">截圖：北捷搭車擁擠度<br>（圖／取自北捷官網）</div>
+<figure><ul class="lv"><li><i data-l="1"></i><b>綠</b>30%以下</li><li><i data-l="2"></i><b>黃</b>30%至60%</li><li><i data-l="3"></i><b>橘</b>60%至85%</li><li><i data-l="4"></i><b>紅</b>85%以上</li></ul><figcaption>擁擠度分4級，百分比為載客率。</figcaption></figure>
 <p>走進北捷月台候車區，抬頭就能看見以不同顏色呈現的「車廂擁擠度」等級。綠色代表該節車廂載客率在30%以下、空間舒適；黃色是載客率在30%到60%之間；橘色為60%至85%；紅色則代表車廂人多擁擠，載客率已達85%以上，建議乘客避開。</p>
 <p>在方小姐和簡小姐等車時的龍山寺、江子翠站，則是幾乎班班列車進站都紅通通。</p>
-<figure><ul class="lv"><li><i data-l="1"></i><b>綠</b>30%以下</li><li><i data-l="2"></i><b>黃</b>30%至60%</li><li><i data-l="3"></i><b>橘</b>60%至85%</li><li><i data-l="4"></i><b>紅</b>85%以上</li></ul><figcaption>擁擠度分4級，百分比為載客率。</figcaption></figure>
+<div class="ph">截圖：北捷搭車擁擠度<br>（圖／取自北捷官網）</div>
 <p>北捷6月起公布每月各站小時平均搭車擁擠度，即使是板南線往南港展覽館方向，平日最擁擠的上午8時龍山寺站，以11月為例，每小時平均載客率也僅80%，看似遠遠未達滿載，實際上卻頻繁發生旅客擠不上車狀況，這是因為擁擠高峰被平均值所稀釋。</p>
 <figure class="wide peak"><div class="pwrap"><div class="pstk"><div class="peakmap" id="peakmap" role="img" aria-label="台北地圖，各線最擠的車站立起長條，長條越高載客率越高；數字見下方列表"></div><div class="pcard"><h3>各線最擠的時段和車站</h3><p class="how">6月平日早、晚尖峰，各線最高載客率。</p>
 <div class="seg" id="peakt" role="group" aria-label="時段"><button type="button" aria-pressed="true">早尖峰</button><button type="button" aria-pressed="false">晚尖峰</button></div>
-<ol class="topl" id="top"></ol></div></div><div class="pgap" id="pgap"></div></div><figcaption>註：長條高度為載客率，半透明部分是距離100%的差距。大橋頭與三重國小、民權西路與圓山、中山與雙連，北捷合併計算。*淡水信義線以6月時的終點站象山為準。<br>資料來源：北捷。車站位置：© OpenStreetMap 貢獻者</figcaption></figure>
+<ol class="topl" id="top"></ol></div></div><div class="pgap" id="pgap"></div></div><figcaption>註：長條高度為載客率，半透明部分是距離100%的差距。民權西路與圓山，北捷合併計算。*淡水信義線以6月時的終點站象山為準。<br>資料來源：北捷。車站位置：© OpenStreetMap 貢獻者</figcaption></figure>
 <p>對此，北捷另外向《公視新聞網》提供6月每日各線早、晚尖峰的前5名列車離站前擁擠度。文湖線中山國中站在平日傍晚、往動物園方向的車廂擁擠度最高、已達99.9%，相當於每節車廂有87至100人，且6月單月該站就有14班列車載客率超過99%。</p>
 <p>第二擠的板南線中，平日早晨往南港展覽館方向的龍山寺站最擁擠，載客率可達97.8%，等同每車廂承載約273人、每平方公尺有4.86人。</p>
 <p>「這些反覆出現在每天前5名的站點和方向，可能是穩定的瓶頸。」曾在北捷任職的陽明交通大學運輸與物流管理系教授兼系主任胡守任表示，在這份資料中，龍山寺、民權西路、中山國中、三重國小等數站，尖峰時段頻繁出現紅色等級以上擁擠度，反映北捷尖峰擁擠問題確實存在。</p>
@@ -459,7 +464,7 @@ window.LINE_={R:'#e3002c',BL:'#0072ba',BR:'#b0772a',G:'#008659',O:'#f5b71c'};
 // 立體版一開始就顯示的站名：[dx, dy, 對齊]，單位是螢幕像素
 window.LABEL={'淡水':[0,-12,'middle'],'北投':[12,4,'start'],'士林':[12,4,'start'],'蘆洲':[0,-12,'middle'],'迴龍':[0,-12,'middle'],'頂埔':[12,4,'start'],'板橋':[12,10,'start'],'新店':[12,5,'start'],'南勢角':[-11,4,'end'],'動物園':[12,4,'start'],'廣慈／奉天宮':[12,4,'start'],'松山':[12,4,'start'],'南港展覽館':[-2,-13,'end'],'台北車站':[-11,4,'end'],'忠孝復興':[10,16,'start'],'古亭':[-11,4,'end'],'民權西路':[-11,-6,'end'],'內湖':[0,-12,'middle'],'大直':[0,-12,'middle'],'景安':[-11,4,'end'],'東門':[8,18,'start'],'西門':[-12,4,'end'],'南京復興':[12,4,'start'],'大坪林':[12,4,'start']};
 // 各線最擠車站的名牌左右挪幾 px：[站號, 電腦, 手機]
-window.AT3={BR:[[['BR11',0,6]],[['BR12',-14,-32]]],BL:[[['BL10',0,-4]],[['BL15',12,18]]],O:[[['O50',0,0],['O12',-16,-28]],[['O12',0,-12]]],R:[[['R14',-4,-10],['R13',22,28]],[['R12',-20,-15],['R11',24,24]]],G:[[['G15',0,0]],[['G16',8,8]]]};
+window.AT3={BR:[[['BR11',0,6]],[['BR12',-14,-32]]],BL:[[['BL10',0,-4]],[['BL15',12,18]]],O:[[['O50',0,0]],[['O12',0,-12]]],R:[[['R14',-4,-10],['R13',22,28]],[['R12',-20,-15],['R11',24,24]]],G:[[['G15',0,0]],[['G16',8,8]]]};
 
 Object.assign(window.LINE_,{R:'#f0475f',BL:'#3b9be0',BR:'#c08a45',G:'#27b07c',O:'#f5b71c'});
 
@@ -932,8 +937,8 @@ new MutationObserver(() => two.pick()).observe(document.querySelector('.stick'),
 const JUNE = [
   ['BR', ['8:15–8:30', '南京復興', '南港展覽館', 94.3], ['17:45–18:00', '中山國中', '動物園', 99.9]],
   ['BL', ['8:15–8:30', '龍山寺', '南港展覽館', 97.8], ['18:15–18:30', '忠孝復興', '頂埔', 92.3]],
-  ['O', ['8:15–8:30', '大橋頭、三重國小', '南勢角', 94.8], ['18:30–18:45', '大橋頭', '迴龍／蘆洲', 87.8]],
-  ['R', ['8:15–8:30', '民權西路、圓山', '象山*', 93.5], ['18:15–18:30', '中山、雙連', '淡水', 91]],
+  ['O', ['8:15–8:30', '三重國小', '南勢角', 94.8], ['18:30–18:45', '大橋頭', '迴龍／蘆洲', 87.8]],
+  ['R', ['8:15–8:30', '民權西路、圓山', '象山*', 93.5], ['18:15–18:30', '中山', '淡水', 91, ['雙連', 88.2, 'R12']]],
   ['G', ['8:30–8:45', '松江南京', '松山', 90.3], ['18:15–18:30', '南京復興', '新店', 82.3]],
 ];
 
@@ -1047,7 +1052,7 @@ window.GEO={"st":{"BL02":[121.43627,24.96687],"G01":[121.53763,24.95807],"G02":[
   // 公尺／像素；100% 的柱子在預設鏡頭下固定約 150px（手機 120px）高
   const mpp = z => 78271.5 * Math.cos(25.05 * Math.PI / 180) / 2 ** z, tilt = () => Math.sin(map.getPitch() * Math.PI / 180);
   const full = () => (small() ? 120 : 150) * mpp(near().zoom) / Math.sin(near().pitch * Math.PI / 180);
-  const list = () => { $('top').innerHTML = (V ? [...JUNE].sort((a, b) => b[now + 1][3] - a[now + 1][3]) : JUNE).map(([l, ...p]) => { const [t, a, d, v] = p[now]; return `<li style="--c:${window.LINE_[l]}"><h4>${LINE[l]}</h4><p><b>${a.replace('、', '和')}</b><small>→${d.replace('*', '')}${d.includes('*') ? '*' : ''}</small></p><span class="t">${t}</span><b class="v">${v}%</b></li>`; }).join(''); };
+  const list = () => { $('top').innerHTML = (V ? [...JUNE].sort((a, b) => b[now + 1][3] - a[now + 1][3]) : JUNE).map(([l, ...p]) => { const [t, a, d, v, x] = p[now]; return `<li style="--c:${window.LINE_[l]}"><h4>${LINE[l]}</h4><p><b>${a.replace('、', '和')}</b><small>→${d.replace('*', '')}${d.includes('*') ? '*' : ''}</small></p><span class="t">${t}</span><b class="v">${v}%</b>${x ? `<p><b>${x[0]}</b><small>→${d}</small></p><b class="v">${x[1]}%</b>` : ''}</li>`; }).join(''); };
   const fc = f => ({ type: 'FeatureCollection', features: f }), feat = (type, coordinates, properties = {}) => ({ type: 'Feature', properties, geometry: { type, coordinates } });
   const height = k => box.style.setProperty('--k', k);
   // 高度換算成螢幕上往上的像素；鏡頭放平時長條自然縮成 0
@@ -1059,12 +1064,12 @@ window.GEO={"st":{"BL02":[121.43627,24.96687],"G01":[121.53763,24.95807],"G02":[
   function tags() {
     [...pins, ...bars].forEach(m => m[0].remove());
     bars = JUNE.flatMap(([l, ...p]) => AT[l][now].map(([c]) => {
-      const e = document.createElement('div'), v = p[now][3]; e.className = 'pole'; e.innerHTML = `<i style="height:calc(var(--k,1)*${v}%);background:var(--l${lv(v)})"></i>`;
+      const e = document.createElement('div'), x = p[now][4], v = x && x[2] === c ? x[1] : p[now][3]; e.className = 'pole'; e.innerHTML = `<i style="height:calc(var(--k,1)*${v}%);background:var(--l${lv(v)})"></i>`;
       map.getCanvasContainer().append(e); return [e, c];
     }));
     pins = JUNE.flatMap(([l, ...p]) => AT[l][now].map(([c, ...dx]) => {
-      const e = document.createElement('div');
-      e.className = 'pk'; e.style.setProperty('--c', window.LINE_[l]); e.innerHTML = `<span><b>${p[now][3]}%</b><em>${N[c]}</em></span>`;
+      const e = document.createElement('div'), x = p[now][4], v = x && x[2] === c ? x[1] : p[now][3];
+      e.className = 'pk'; e.style.setProperty('--c', window.LINE_[l]); e.innerHTML = `<span><b>${v}%</b><em>${N[c]}</em></span>`;
       map.getCanvasContainer().append(e); return [e, c, dx[+small()]];
     }));
   }
@@ -1166,16 +1171,19 @@ function mark3(L, w) {
     /* 頭尾車廂是梯形，數字和長條往內移，對齊梯形的視覺中心 */
     const mid = i => X0 + step * (i + .5) + (i === 0 ? 1 : i === n - 1 ? -1 : 0) * (SL * .36);
     const grid = [1.5, 2, 1].map(p => { const k = p === 1 ? 'y1' : p === 2 ? 'y2' : 'yh';
-      return `<line x1="${X0}" x2="${X1}" y1="${y(p)}" y2="${y(p)}" class="gl ${k}"/><text x="${X0 - 6}" y="${y(p) + 4}" class="ax ${k}">${p}</text>`; }).join('');
+      return `${!mq.matches && l !== 'BL' ? '' : `<line x1="${X0}" x2="${X1}" y1="${y(p)}" y2="${y(p)}" class="gl ${k}"/>`}${mq.matches || l === 'BL' ? `<text x="${X0 - 6}" y="${y(p) + 4}" class="ax ${k}">${p}</text>` : ''}`; }).join('');
     /* X 軸畫成一列車：一格一節，頭尾兩節外側斜切 */
     const CT = YB + 3, CB = CT + TH;
     const L0 = X0 + 1, R0 = X1 - 1, r = 4;
     const train = `<g class="car"><path class="hull" d="M${L0 + SL + r} ${CT}H${R0 - SL - r}Q${R0 - SL} ${CT} ${R0 - SL + 1} ${CT + 2}L${R0 - .5} ${CB - 3}Q${R0 + .5} ${CB} ${R0 - r} ${CB}H${L0 + r}Q${L0 - .5} ${CB} ${L0 + .5} ${CB - 3}L${L0 + SL - 1} ${CT + 2}Q${L0 + SL} ${CT} ${L0 + SL + r} ${CT}Z"/>`
       + a.map((x, i) => `${i ? `<line x1="${X0 + step * i}" x2="${X0 + step * i}" y1="${CT}" y2="${CB}"/>` : ''}<text x="${mid(i)}" y="${CB - 4.5}">${i + 1}</text>`).join('') + '</g>';
     const bars = a.map((x, i) => { const cx = mid(i);
-      return `<rect class="d2" data-tip="第${i + 1}節｜${x.toFixed(2)}" x="${cx - bw / 2}" y="${y(x)}" width="${bw}" height="${YB + .8 - y(x)}"/>`; }).join('');
+      return `<rect class="d2" data-tip="第${i + 1}節｜${x.toFixed(2)}" x="${cx - bw / 2}" y="${y(x)}" width="${bw}" height="${YB + (mq.matches ? .33 : .25) - y(x)}"/>`; }).join('');
     return `<li style="--c:${window.LINE_[l]}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}，各節車廂平均擁擠度等級。${a.map((x, i) => `第${i + 1}節${x.toFixed(2)}`).join('、')}">${grid}${bars}${train}${l === 'BL' ? `<text class="at" x="0" y="8" style="text-anchor:start">擁擠等級</text>` : ''}${mq.matches ? l === 'BL' ? `<text class="at" x="${(X0 + X1) / 2}" y="${YB + 38}">車廂節次</text>` : '' : l === 'BR' ? `<text class="at" x="${X1 + 6}" y="${CB - 4.5}" style="text-anchor:start">車廂節次</text>` : ''}</svg><h4>${name}</h4></li>`;
-  }).join('') + '</ul>'); };
+  }).join('') + '</ul>'); span(); };
+  /* 電腦版：第一張的等級線一路拉到文湖線右緣，連成一條 */
+  const span = () => { if (mq.matches) return; const v = box.querySelectorAll('svg'), a = v[0].getBoundingClientRect(), b = v[4].getBoundingClientRect(), k = a.width / v[0].viewBox.baseVal.width;
+    if (k) v[0].querySelectorAll('line.gl').forEach(e => e.setAttribute('x2', (b.left - a.left) / k + 142)); };
   /* 滑過或點長條顯示數值 */
   const tip = document.createElement('div'); tip.className = 'tip7'; box.append(tip);
   const show = e => { const r = e.target.closest('rect[data-tip]'); if (!r) { tip.hidden = true; box.querySelectorAll('rect.on').forEach(x => x.classList.remove('on')); return; }
@@ -1185,7 +1193,7 @@ function mark3(L, w) {
     tip.style.left = Math.min(Math.max(rb.left + rb.width / 2 - bb.left, 70), bb.width - 70) + 'px'; tip.style.top = rb.top - bb.top - 6 + 'px'; };
   box.addEventListener('pointerover', show); box.addEventListener('pointerdown', show);
   box.addEventListener('pointerleave', () => { tip.hidden = true; box.querySelectorAll('rect.on').forEach(x => x.classList.remove('on')); });
-  tip.hidden = true; draw(); mq.addEventListener('change', () => { tip.hidden = true; draw(); });
+  tip.hidden = true; draw(); new ResizeObserver(span).observe(box); mq.addEventListener('change', () => { tip.hidden = true; draw(); });
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
