@@ -384,8 +384,8 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 @media(max-width:860px){.v3 .carfig h2{font-size:min(28px,6.4vw);margin-bottom:54px}}
 /* 平日／假日並排時，擁擠度圖例和其他幕一樣放右下角；右半邊地圖重複的版權按鈕收掉（左邊那份版權文字仍完整顯示） */
 @media(min-width:861px){.v3 .stick.two .lg{top:auto;bottom:24px}.v3 .two .base-map3 .mapboxgl-ctrl-attrib{display:none}}
-/* 開頭標題下的最後更新時間 */
-.v3 .title .upd{margin:10px 0 0;font-size:14px;line-height:20px;color:var(--soft)}
+/* 開頭標題下的發佈時間、最後更新時間 */
+.v3 .title .pub,.v3 .title .upd{margin:10px 0 0;font-size:14px;line-height:20px;color:var(--soft)}.v3 .title .upd{margin-top:2px}
 /* 內文連結：底線，點了開新分頁 */
 .v3 .ln-a{color:inherit;text-decoration:underline;text-decoration-color:#8f8f8f;text-decoration-thickness:1px;text-underline-offset:4px}.v3 .ln-a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
 
@@ -425,7 +425,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 </head>
 <body class="dark v3">
 <header class="hero">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="upd">最後更新時間：2026-12-21 18:56</p></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-21 18:59</p></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
