@@ -323,6 +323,14 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 .v3 .tip7 b{margin-left:6px;font-size:15px;font-variant-numeric:tabular-nums}
 .v3 .g7 rect[data-tip]{cursor:pointer}.v3 .g7 rect.on{stroke:var(--ink);stroke-width:1.5}
 
+.v3 .g8 rect.d2{fill-opacity:.8}.v3 .g8 rect.on{fill-opacity:1}
+.v3 .g8 svg{overflow:visible}.v3 .g8 text.ax,.v3 .g8 .car text,.v3 .g8 text.at{font-size:12px}
+@media(max-width:940px){.v3 .g8{grid-template-columns:1fr!important;row-gap:56px!important}.v3 .g8 svg{max-width:420px;margin:6px auto 0}}
+/* 全頁最小字 12px */
+.v3 .mapboxgl-ctrl.mapboxgl-ctrl-attrib,.v3 .ground .mapboxgl-ctrl.mapboxgl-ctrl-attrib,.v3 .peakmap .mapboxgl-ctrl.mapboxgl-ctrl-attrib{font-size:12px}
+.v3 .map .lg{font-size:12px}.v3 .pk em{font-size:14.5px}.v3 #one text{font-size:19px}.v3 #plan text tspan.pre{font-size:max(.55em,12px)}
+@media(max-width:760px){.v3 .pk em{font-size:12px}}
+
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
    深色：底 #171717、次層 #262626、主文字 #fafafa、次要 #d4d4d4、灰字 #a1a1a1、分隔線 #404040；直角；內文欄寬 600px。
@@ -900,7 +908,16 @@ for (const [p, k, name, yr, c, at, h, dash] of LINES) {
 }
 // 鏡頭固定在全局：現有路網加上所有新路線
 const all = [...Object.values(nodes).map(n => [n.x, n.y]), ...LINES.flatMap(l => pts(NEW3[l[1]]))], steps = [...document.querySelectorAll('.pstep')];
-const cam = () => T3.set(svg, T3.box(svg, all, small() ? [64, 16, 24, 16] : [84, 50, 44, 470]));
+const cam = () => { T3.set(svg, T3.box(svg, all, small() ? [64, 16, 24, 16] : [84, 50, 44, 470])); keep(); };
+// 名牌的字超出螢幕左右就往內推（旗桿不動）
+function keep() {
+  for (const f of svg.querySelectorAll('.flag')) {
+    const ts = [...f.querySelectorAll('text')]; ts.forEach(e => e.setAttribute('x', 0));
+    const r = ts.map(e => e.getBoundingClientRect()), l = Math.min(...r.map(b => b.left)), R = Math.max(...r.map(b => b.right)), d = l < 8 ? 8 - l : R > innerWidth - 8 ? innerWidth - 8 - R : 0;
+    if (d) ts.forEach(e => e.setAttribute('x', d / e.getScreenCTM().a));
+  }
+}
+document.fonts?.ready.then(keep);
 function pick() {
   const y = innerHeight * (small() ? .78 : .6); let n = 0; steps.forEach((x, i) => { if (x.getBoundingClientRect().top < y) n = i; });
   steps.forEach((x, i) => x.classList.toggle('now', i === n)); svg.classList.toggle('go', n > 0);
@@ -1139,22 +1156,28 @@ function mark3(L, w) {
    8/31–9/6，7–9、17–19 時，兩方向、早晚、平假日合計。切換：合併.py 的 FIVE */
 {
   const DH = {"BL": [1.5322, 1.7835, 1.8097, 1.7971, 1.7803, 1.4994], "R": [1.5885, 1.645, 1.6463, 1.6516, 1.662, 1.5806], "O": [1.5065, 1.6929, 1.6267, 1.6148, 1.6517, 1.5087], "G": [1.2953, 1.5112, 1.5676, 1.5315, 1.4413, 1.2655], "BR": [1.8144, 1.6385, 1.6592, 1.7451]}, LO = 1, HI = 2.2;
-  const W = 228, H = 214, X0 = 32, X1 = 216, YT = 14, YB = 170, y = v => YB - (v - LO) / (HI - LO) * (YB - YT);
-  $('five2').innerHTML = '<ul class="five2l g6 g7">' + Object.entries(LINE).map(([l, name]) => {
-    const a = DH[l], n = a.length, step = (X1 - X0) / n, bw = Math.min(20, step * .6);
+  /* 寬螢幕五張並排，座標約等於螢幕像素（字才不會被縮小）；940 以下上下排（文湖線右側要放「車廂節次」） */
+  const box = $('five2'), mq = matchMedia('(max-width:940px)');
+  const draw = () => {
+  const [W, H, X0, X1, YT, YB, SL, TH] = mq.matches ? [228, 214, 32, 216, 14, 170, 7, 18] : [144, 158, 26, 142, 16, 122, 5, 18];
+  const y = v => YB - (v - LO) / (HI - LO) * (YB - YT);
+  box.querySelector('ul')?.remove(); box.insertAdjacentHTML('afterbegin', '<ul class="five2l g6 g7 g8">' + Object.entries(LINE).map(([l, name]) => {
+    const a = DH[l], n = a.length, step = (X1 - X0) / n, bw = (X1 - X0) / 6 * .33; // 各線同粗，以6節的線為準
+    /* 頭尾車廂是梯形，數字和長條往內移，對齊梯形的視覺中心 */
+    const mid = i => X0 + step * (i + .5) + (i === 0 ? 1 : i === n - 1 ? -1 : 0) * (SL * .36);
     const grid = [1.5, 2, 1].map(p => { const k = p === 1 ? 'y1' : p === 2 ? 'y2' : 'yh';
       return `<line x1="${X0}" x2="${X1}" y1="${y(p)}" y2="${y(p)}" class="gl ${k}"/><text x="${X0 - 6}" y="${y(p) + 4}" class="ax ${k}">${p}</text>`; }).join('');
     /* X 軸畫成一列車：一格一節，頭尾兩節外側斜切 */
-    const CT = YB + 3, CB = YB + 21, SL = 7;
+    const CT = YB + 3, CB = CT + TH;
     const L0 = X0 + 1, R0 = X1 - 1, r = 4;
     const train = `<g class="car"><path class="hull" d="M${L0 + SL + r} ${CT}H${R0 - SL - r}Q${R0 - SL} ${CT} ${R0 - SL + 1} ${CT + 2}L${R0 - .5} ${CB - 3}Q${R0 + .5} ${CB} ${R0 - r} ${CB}H${L0 + r}Q${L0 - .5} ${CB} ${L0 + .5} ${CB - 3}L${L0 + SL - 1} ${CT + 2}Q${L0 + SL} ${CT} ${L0 + SL + r} ${CT}Z"/>`
-      + a.map((x, i) => `${i ? `<line x1="${X0 + step * i}" x2="${X0 + step * i}" y1="${CT}" y2="${CB}"/>` : ''}<text x="${X0 + step * (i + .5)}" y="${CB - 4.5}">${i + 1}</text>`).join('') + '</g>';
-    const bars = a.map((x, i) => { const cx = X0 + step * (i + .5);
-      return `<rect class="d2" data-tip="第${i + 1}節｜${x.toFixed(2)}" x="${cx - bw / 2}" y="${y(x)}" width="${bw}" height="${YB - y(x)}"/>`; }).join('');
-    return `<li style="--c:${window.LINE_[l]}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}，各節車廂平均擁擠度等級。${a.map((x, i) => `第${i + 1}節${x.toFixed(2)}`).join('、')}">${grid}${bars}${train}<text class="at" x="${(X0 + X1) / 2}" y="${YB + 38}">車廂節次</text><text class="at" x="0" y="12" style="text-anchor:start">擁擠等級</text></svg><h4>${name}</h4></li>`;
-  }).join('') + '</ul>';
+      + a.map((x, i) => `${i ? `<line x1="${X0 + step * i}" x2="${X0 + step * i}" y1="${CT}" y2="${CB}"/>` : ''}<text x="${mid(i)}" y="${CB - 4.5}">${i + 1}</text>`).join('') + '</g>';
+    const bars = a.map((x, i) => { const cx = mid(i);
+      return `<rect class="d2" data-tip="第${i + 1}節｜${x.toFixed(2)}" x="${cx - bw / 2}" y="${y(x)}" width="${bw}" height="${YB + .8 - y(x)}"/>`; }).join('');
+    return `<li style="--c:${window.LINE_[l]}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}，各節車廂平均擁擠度等級。${a.map((x, i) => `第${i + 1}節${x.toFixed(2)}`).join('、')}">${grid}${bars}${train}${l === 'BL' ? `<text class="at" x="0" y="8" style="text-anchor:start">擁擠等級</text>` : ''}${mq.matches ? l === 'BL' ? `<text class="at" x="${(X0 + X1) / 2}" y="${YB + 38}">車廂節次</text>` : '' : l === 'BR' ? `<text class="at" x="${X1 + 6}" y="${CB - 4.5}" style="text-anchor:start">車廂節次</text>` : ''}</svg><h4>${name}</h4></li>`;
+  }).join('') + '</ul>'); };
   /* 滑過或點長條顯示數值 */
-  const box = $('five2'), tip = document.createElement('div'); tip.className = 'tip7'; box.append(tip);
+  const tip = document.createElement('div'); tip.className = 'tip7'; box.append(tip);
   const show = e => { const r = e.target.closest('rect[data-tip]'); if (!r) { tip.hidden = true; box.querySelectorAll('rect.on').forEach(x => x.classList.remove('on')); return; }
     const [a, v] = r.dataset.tip.split('｜'); tip.innerHTML = `${a}<b>${v}</b>`; tip.hidden = false;
     box.querySelectorAll('rect.on').forEach(x => x.classList.remove('on')); r.classList.add('on');
@@ -1162,7 +1185,7 @@ function mark3(L, w) {
     tip.style.left = Math.min(Math.max(rb.left + rb.width / 2 - bb.left, 70), bb.width - 70) + 'px'; tip.style.top = rb.top - bb.top - 6 + 'px'; };
   box.addEventListener('pointerover', show); box.addEventListener('pointerdown', show);
   box.addEventListener('pointerleave', () => { tip.hidden = true; box.querySelectorAll('rect.on').forEach(x => x.classList.remove('on')); });
-  tip.hidden = true;
+  tip.hidden = true; draw(); mq.addEventListener('change', () => { tip.hidden = true; draw(); });
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
