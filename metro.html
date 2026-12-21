@@ -418,7 +418,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <h2 id="s4">乘客行為也影響車廂擁擠與否</h2>
 <div class="ph">照片：車廂拆除座椅、改裝扶桿</div>
 <p>不同車廂之間、以及單一車廂內部的承載人數分布不均，是擁擠的一大因素。根據8月31日起一週的實際車廂擁擠度數據，除了文湖線是第1、4節車廂平均擁擠度較高外，其他4條路線的乘客大多集中在列車中間車廂，頭尾車廂人則較少。</p>
-<figure class="wide"><h3>你平常搭第幾節？</h3><p class="how">平日尖峰，各節車廂的平均擁擠度等級，兩個方向分開算。綠色為1、黃色為2、橘色為3、紅色為4，長條越高越擠。</p><div class="five2" id="five2"></div><figcaption>註：8月31日至9月4日，上午7時至9時、下午5時至7時；數值為平均，介於兩個等級之間；長條從等級1起算。文湖線每列4節，其他線6節。北捷未說明車廂編號是否從車頭算起。</figcaption></figure>
+<figure class="wide"><h3>你平常搭第幾節？</h3><p class="how">尖峰時段，各節車廂的平均擁擠度等級，平日與假日、兩個方向合計。綠色為1、黃色為2、橘色為3、紅色為4，長條越高越擠。</p><div class="five2" id="five2"></div><figcaption>註：8月31日至9月6日，上午7時至9時、下午5時至7時；數值為平均，介於兩個等級之間；長條從等級1起算。文湖線每列4節，其他線6節。北捷未說明車廂編號是否從車頭算起。</figcaption></figure>
 <p>鄭錦賢則提到，許多乘客習慣站在車廂門口、背包後背，都可能使車廂空間未能完整運用；門口擠太多人，車門也容易夾到乘客物品、重新開關，造成延誤。</p>
 <p>對此，北捷為因應6月30日三鶯線通車，估計增加約1500名旅客轉乘，也陸續移除板南線列車門口座位、改設扶手、拆除中間車廂車門中央立柱等，每列車約可多載72人。</p>
 <p>為了防止旅客硬塞上車阻礙車門關閉，導致列車停靠太久，北捷也在早尖峰派出「守門員」至18處人多的車站月台進行管制。鄭錦賢說，若一小時內延誤5分鐘，可能就會少2部列車通過，最多減少大約3200人次運量。</p>
@@ -1133,14 +1133,15 @@ function mark3(L, w) {
   $('legs').querySelector('.mk3')?.remove(); $('legs').append(m);
 }
 
-/* 你平常搭第幾節 v7：分組長條，每節車廂兩根（兩個行駛方向）。
+/* 你平常搭第幾節 v8：每節車廂一根長條。
    數值＝平均擁擠度等級（綠1、黃2、橘3、紅4），長條從等級1起算（1為最低可能值）。
-   資料：行車紀錄自算，8/31–9/4 平日，7–9、17–19 時。方向碼 2＝站號遞增。切換：合併.py 的 FIVE */
+   資料：團隊彙總 csv「彙總_路線_車廂位置_合併方向與時段」scope＝平假日合併的 mean_level，
+   8/31–9/6，7–9、17–19 時，兩方向、早晚、平假日合計。切換：合併.py 的 FIVE */
 {
-  const DH = {"BL": {"2": [1.71, 2.03, 2.0, 1.97, 2.0, 1.58], "1": [1.56, 1.78, 1.85, 1.84, 1.8, 1.61]}, "R": {"2": [1.6, 1.71, 1.74, 1.74, 1.69, 1.64], "1": [1.78, 1.8, 1.76, 1.77, 1.82, 1.71]}, "O": {"2": [1.62, 1.83, 1.68, 1.63, 1.67, 1.52], "1": [1.59, 1.79, 1.78, 1.81, 1.86, 1.72]}, "G": {"2": [1.38, 1.7, 1.7, 1.59, 1.49, 1.28], "1": [1.3, 1.43, 1.54, 1.58, 1.49, 1.32]}, "BR": {"2": [1.86, 1.68, 1.84, 1.9], "1": [1.95, 1.78, 1.67, 1.76]}}, TO = {"BL": ["→南港展覽館", "→頂埔"], "R": ["→淡水", "→象山"], "O": ["→迴龍／蘆洲", "→南勢角"], "G": ["→松山", "→新店"], "BR": ["→南港展覽館", "→動物園"]}, LO = 1, HI = 2.2;
+  const DH = {"BL": [1.5322, 1.7835, 1.8097, 1.7971, 1.7803, 1.4994], "R": [1.5885, 1.645, 1.6463, 1.6516, 1.662, 1.5806], "O": [1.5065, 1.6929, 1.6267, 1.6148, 1.6517, 1.5087], "G": [1.2953, 1.5112, 1.5676, 1.5315, 1.4413, 1.2655], "BR": [1.8144, 1.6385, 1.6592, 1.7451]}, LO = 1, HI = 2.2;
   const W = 228, H = 214, X0 = 32, X1 = 216, YT = 14, YB = 170, y = v => YB - (v - LO) / (HI - LO) * (YB - YT);
   $('five2').innerHTML = '<ul class="five2l g6 g7">' + Object.entries(LINE).map(([l, name]) => {
-    const a = DH[l]['2'], b = DH[l]['1'], n = a.length, step = (X1 - X0) / n, bw = Math.min(13, step * .34);
+    const a = DH[l], n = a.length, step = (X1 - X0) / n, bw = Math.min(20, step * .6);
     const grid = [1.5, 2, 1].map(p => { const k = p === 1 ? 'y1' : p === 2 ? 'y2' : 'yh';
       return `<line x1="${X0}" x2="${X1}" y1="${y(p)}" y2="${y(p)}" class="gl ${k}"/><text x="${X0 - 6}" y="${y(p) + 4}" class="ax ${k}">${p}</text>`; }).join('');
     /* X 軸畫成一列車：一格一節，頭尾兩節外側斜切 */
@@ -1149,8 +1150,8 @@ function mark3(L, w) {
     const train = `<g class="car"><path class="hull" d="M${L0 + SL + r} ${CT}H${R0 - SL - r}Q${R0 - SL} ${CT} ${R0 - SL + 1} ${CT + 2}L${R0 - .5} ${CB - 3}Q${R0 + .5} ${CB} ${R0 - r} ${CB}H${L0 + r}Q${L0 - .5} ${CB} ${L0 + .5} ${CB - 3}L${L0 + SL - 1} ${CT + 2}Q${L0 + SL} ${CT} ${L0 + SL + r} ${CT}Z"/>`
       + a.map((x, i) => `${i ? `<line x1="${X0 + step * i}" x2="${X0 + step * i}" y1="${CT}" y2="${CB}"/>` : ''}<text x="${X0 + step * (i + .5)}" y="${CB - 4.5}">${i + 1}</text>`).join('') + '</g>';
     const bars = a.map((x, i) => { const cx = X0 + step * (i + .5);
-      return `<rect class="d2" data-tip="第${i + 1}節 ${TO[l][0]}｜${x.toFixed(2)}" x="${cx - bw - 1}" y="${y(x)}" width="${bw}" height="${YB - y(x)}"/><rect class="d1" data-tip="第${i + 1}節 ${TO[l][1]}｜${b[i].toFixed(2)}" x="${cx + 1}" y="${y(b[i])}" width="${bw}" height="${YB - y(b[i])}"/>`; }).join('');
-    return `<li style="--c:${window.LINE_[l]}"><p class="k6"><span><i class="d2"></i>${TO[l][0]}</span><span><i class="d1"></i>${TO[l][1]}</span></p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}，各節車廂平均擁擠度等級。${TO[l][0]}：${a.map((x, i) => `第${i + 1}節${x}`).join('、')}；${TO[l][1]}：${b.map((x, i) => `第${i + 1}節${x}`).join('、')}">${grid}${bars}${train}<text class="at" x="${(X0 + X1) / 2}" y="${YB + 38}">車廂節次</text><text class="at" x="0" y="12" style="text-anchor:start">擁擠等級</text></svg><h4>${name}</h4></li>`;
+      return `<rect class="d2" data-tip="第${i + 1}節｜${x.toFixed(2)}" x="${cx - bw / 2}" y="${y(x)}" width="${bw}" height="${YB - y(x)}"/>`; }).join('');
+    return `<li style="--c:${window.LINE_[l]}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}，各節車廂平均擁擠度等級。${a.map((x, i) => `第${i + 1}節${x.toFixed(2)}`).join('、')}">${grid}${bars}${train}<text class="at" x="${(X0 + X1) / 2}" y="${YB + 38}">車廂節次</text><text class="at" x="0" y="12" style="text-anchor:start">擁擠等級</text></svg><h4>${name}</h4></li>`;
   }).join('') + '</ul>';
   /* 滑過或點長條顯示數值 */
   const box = $('five2'), tip = document.createElement('div'); tip.className = 'tip7'; box.append(tip);
