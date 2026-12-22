@@ -430,7 +430,6 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 /* 浮出的數值：和開頭名次圖的站名標籤同一種（黑底白字、色塊、粗體、三角形指向）；這裡底色也深，所以加一圈細灰框 */
 .v3 .tip7{background:#000;color:#fafafa;border:1px solid #737373;border-radius:0;box-shadow:none;font-size:14px;line-height:1.35;padding:5px 9px}
 .v3 .tip7 b{display:block;margin:0;font-size:14px;font-weight:700}.v3 .tip7 .ln{width:24px;height:18px;margin-right:6px;font-size:12px;line-height:18px;vertical-align:1px}
-.v3 .tip7::before,.v3 .tip7::after{content:'';position:absolute;left:calc(50% + var(--a,0px));top:100%;margin-left:-8px;border:8px solid transparent;border-top:10px solid #737373;border-bottom:0}.v3 .tip7::after{margin:-1.5px 0 0 -8px;border-top-color:#000}
 /* 按鈕：同字級、同高 */
 .v3 .seg button,.v3 .swap{font-size:15px}.v3 .seg button{height:34px;padding-top:0;padding-bottom:0}.v3 .swap{height:36px}
 .v3 .peakmap .mapboxgl-ctrl-group button{width:34px;height:34px}.v3 .peakmap .mapboxgl-ctrl-group{background:#f6f5f1;box-shadow:none}
@@ -463,23 +462,17 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 .v3 .est .pop::after{right:0;top:calc(100% - 1px);width:18px;height:15px;background:#fff}
 /* 最擠的一站：代號、站名、方向排成一行；前後的空白可以縮，字太長時會自己往內靠，不會超出面板 */
 .v3 .legs .mk3 p,.v3 .legs .mk3.r p{display:flex;padding-left:0;padding-right:0}.v3 .mk3 .l1{flex:none;white-space:nowrap}.v3 .mk3 .l1 .l2{display:inline;margin:0 0 0 6px}
-.v3 .mk3:not(.r) p::before{content:'';flex:0 1 max(0px,calc(var(--x) - 28px))}.v3 .mk3.r p{justify-content:flex-end}.v3 .mk3.r p::after{content:'';flex:0 1 max(0px,calc(100% - var(--x) - 28px))}
-/* 手機：標題自成一行，重畫和早晚切換放第二行 */
-@media(max-width:430px){.v3 .panel .ask{flex-wrap:wrap}.v3 .panel .ask>span{flex:0 0 100%}}
+/* 手機：放不下時早晚切換換到第二行 */
+@media(max-width:430px){.v3 .panel .ask{flex-wrap:wrap}}
 /* 最擠車站地圖（電腦版）：平常只標百分比，滑到左側列表或柱子，站名才出現在柱子側面，不擋別的數字；樣式同其他黑底標籤 */
 .v3 .topl li.hot{background:rgba(27,27,29,.09);box-shadow:-10px 0 rgba(27,27,29,.09),10px 0 rgba(27,27,29,.09)}
 @media(hover:hover) and (min-width:861px){
  .v3 .pk:not(.hot) em{display:none}.v3 .pk.hot{z-index:4000}
  .v3 .pk.hot em{position:absolute;padding:6px 7px;background:#000;border:1px solid #737373;color:#fafafa;font-size:14px;line-height:20px;text-shadow:none}
- .v3 .pk.hot em::before,.v3 .pk.hot em::after{content:'';position:absolute;top:50%;right:100%;border:7px solid transparent;border-left:0;border-right-color:#737373;transform:translateY(-50%)}
- .v3 .pk.hot em::after{border-width:6px;border-left:0;border-right-color:#000}
- .v3 .pk.hot em.l::before,.v3 .pk.hot em.l::after{right:auto;left:100%;border-left:7px solid #737373;border-right:0}.v3 .pk.hot em.l::after{border-left:6px solid #000}
 }
 /* 全路網排名那條的滑過標籤：和其他黑底標籤同一套（黑底、1px 灰框、三角形接在框上） */
 .v3 .pin:not(.own)::before{display:none}
-.v3 .pin:not(.own) .tag{margin-left:12px;background:#000;border:1px solid #737373;color:#fafafa}
-.v3 .pin:not(.own) .tag::before,.v3 .pin:not(.own) .tag::after{content:'';position:absolute;top:50%;right:100%;border:7px solid transparent;border-left:0;border-right-color:#737373;transform:translateY(-50%)}
-.v3 .pin:not(.own) .tag::after{border-width:6px;border-left:0;border-right-color:#000}
+.v3 .pin:not(.own) .tag{margin-left:16px;top:-1px;transform:none;background:#000;border:1px solid #737373;color:#fafafa}
 /* 排名圖的黑框：左右上角跟著車廂圓角走（車廂 5px＋白邊 1px＋框 2px＝8px），下緣維持直角 */
 .v3 .lad .frame{border-radius:8px 8px 0 0!important}
 /* 最擠的一站：和其他黑底標籤同一套（黑底、1px 灰框、三角形接在框下，指著路線上的站） */
@@ -487,8 +480,30 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 .v3 .mk3 .l1{padding:5px 9px;background:#000;border:1px solid #737373;color:#fafafa;line-height:22px}
 .v3 .mk3 .l1 b{font-size:16px;font-weight:700}
 .v3 .mk3 .l1 .ln{width:24px;height:18px;margin-right:6px;font-size:12px;line-height:18px;vertical-align:1px}
-.v3 .mk3>i{bottom:3px;z-index:1;margin-left:-8px;border:8px solid transparent;border-top:10px solid #737373;border-bottom:0}
-.v3 .mk3>i::after{content:'';position:absolute;left:-8px;top:-11.5px;border:8px solid transparent;border-top:10px solid #000;border-bottom:0}
+/* 所有黑底標籤的尖尖統一成 i 說明框那種：順著框的直邊延伸出去，另一邊是斜線
+   往下指（.r 靠右）：路線上最擠的站、長條圖；往旁邊指（.l 指右、.u 靠下）：排名圖、最擠車站的柱子 */
+.v3 .pin.u:not(.own) .tag{top:auto;bottom:-1px}
+@media(max-width:860px){.v3 .pin:not(.own) .tag{margin-left:14px;max-width:82px}}
+.v3 .mk3 .l1{position:relative}.v3 .tip7{transform:translateY(-100%)}
+.v3 .mk3 .l1::before,.v3 .mk3 .l1::after,.v3 .tip7::before,.v3 .tip7::after{content:'';position:absolute;top:100%;left:calc(var(--t,0px) - 1px);width:12px;height:11px;background:#737373;clip-path:polygon(0 1px,100% 1px,0 100%)}
+.v3 .mk3 .l1::after,.v3 .tip7::after{top:calc(100% - 1px);height:12px;background:#000;clip-path:polygon(1px 0,11.6px 0,11.6px 1px,1px 9.9px)}
+.v3 .mk3 .l1.r::before,.v3 .mk3 .l1.r::after,.v3 .tip7.r::before,.v3 .tip7.r::after{left:auto;right:calc(var(--t,0px) - 1px);transform:scaleX(-1)}
+.v3 .pin:not(.own) .tag::before,.v3 .pin:not(.own) .tag::after,.v3 .pk.hot em::before,.v3 .pk.hot em::after{content:'';position:absolute;right:100%;top:-1px;width:11px;height:12px;background:#737373;clip-path:polygon(10px 0,10px 100%,0 0)}
+.v3 .pin:not(.own) .tag::after,.v3 .pk.hot em::after{right:calc(100% - 1px);width:12px;background:#000;clip-path:polygon(100% 1px,100% 11.6px,11px 11.6px,2.1px 1px)}
+.v3 .pin.u:not(.own) .tag::before,.v3 .pin.u:not(.own) .tag::after{top:auto;bottom:-1px;transform:scaleY(-1)}
+.v3 .pk.hot em.l::before,.v3 .pk.hot em.l::after{right:auto;left:100%;transform:scaleX(-1)}.v3 .pk.hot em.l::after{left:calc(100% - 1px)}
+@media(hover:none),(max-width:860px){.v3 .pk em::before,.v3 .pk em::after{display:none}}
+/* 時段列表的小註放最下面，和右邊「最鬆」同一排；列表上緣仍對齊排名圖 */
+.v3 .two-col .tm{display:flex;flex-direction:column}.v3 .tm .times{margin-top:auto}
+.v3 .res .tk{flex:none;height:20px;margin:0;font-size:12px;line-height:18px;padding-top:1px;box-sizing:border-box;color:var(--soft)}.v3 .res{margin-bottom:14px} /* 小註折成 2 行，第一行對齊「最鬆」，下面留位置；電腦版往中間空隙多借 16px 才不會掉一個字，小手機是 3 行 */
+@media(min-width:861px){.v3 .res .tk{margin-right:-16px}}@media(max-width:374px){.v3 .res{margin-bottom:30px}}
+/* 標題列高度固定：畫線前後（多了重畫、早晚切換鈕）標題都在同一個位置 */
+.v3 .panel .ask>span{line-height:36px}
+/* 重畫：刷新符號，看得到的是 20px，可點範圍 36px */
+.v3 .panel .ask{column-gap:4px}.v3 .panel .ask .swap{margin-left:auto}
+.v3 .panel #clear{display:grid;place-items:center;width:36px;height:36px;margin:0;padding:0;color:var(--ink)}
+.v3 #clear svg{fill:none;stroke:currentColor;stroke-width:2.4}@media(hover:hover){.v3 #clear:hover{background:var(--ink);color:var(--paper)}}
+.v3 .pk.hot em.u::before,.v3 .pk.hot em.u::after{top:auto;bottom:-1px;transform:scaleY(-1)}.v3 .pk.hot em.l.u::before,.v3 .pk.hot em.l.u::after{transform:scale(-1,-1)}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -526,14 +541,14 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 </head>
 <body class="dark v3">
 <header class="hero">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-22 15:44</p></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-22 16:24</p></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
     <ul class="lg" aria-label="擁擠度（載客率）"><li class="t">擁擠度</li><li><i data-l="1"></i>&lt;30%</li><li><i data-l="2"></i>30-60%</li><li><i data-l="3"></i>60-85%</li><li><i data-l="4"></i>&gt;85%</li></ul>
   </div>
   <div class="panel">
-    <div class="ask"><span>你搭的捷運，哪站最擠？</span><div class="tools" id="tools"><button type="button" id="clear">重畫</button></div><button type="button" class="swap" id="per" hidden><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M1 5h17M14 1l4 4-4 4M19 11H2M6 7l-4 4 4 4"/></svg><span>傍晚回程</span></button></div>
+    <div class="ask"><span>你搭的捷運，哪站最擠？</span><div class="tools" id="tools"><button type="button" id="clear" aria-label="重畫" title="重畫"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M23 4v6h-6M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg></button></div><button type="button" class="swap" id="per" hidden><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M1 5h17M14 1l4 4-4 4M19 11H2M6 7l-4 4 4 4"/></svg><span>傍晚回程</span></button></div>
     <div class="legs" id="legs"></div>
     <div id="intro"><p>在路線圖上畫出你的通勤路線，看這趟路最擠的一站，在全路網排第幾。</p>
       <button type="button" class="line" id="example">看範例路線</button>
@@ -830,7 +845,7 @@ function spread(i) {
   f.style.top = y(i) / n * 100 + '%'; f.innerHTML = train(W[i][2]); box.querySelector('.tri').style.top = mid(mine); $('pin').style.top = mid(i);
 }
 function pin(i) {
-  const r = W[i], own = i === mine, p = $('pin'); spread(i); p.classList.toggle('own', own);
+  const r = W[i], own = i === mine, p = $('pin'); spread(i); p.classList.toggle('own', own); p.classList.toggle('u', i > W.length * .6);
   p.innerHTML = `<span class="tag">${own ? '' : `<b>${lnb(line(r[0]))}${N[r[0]]}</b>`}${own ? '' : `<small style="--c:${color(line(r[0]))}">→${toward(r[0], r[1])}</small>`}<em>${r.rank === 1 ? '全路網最擠' : `第${r.rank}擠`}</em></span>`;
   $('lad').setAttribute('aria-valuenow', i + 1); $('lad').setAttribute('aria-valuetext', `${N[r[0]]}往${toward(r[0], r[1])}，第${r.rank}擠，${words(r[2])}`); $('lad').dataset.i = i;
 }
@@ -857,8 +872,8 @@ const L = route.length > 1 ? legsOf(route) : []; // 一行站名，下面用各�
     for (const x of all) if (x.r) nodes[x.s].dot.style.fill = `var(--l${major(x.r[2])})`;
     $('res').innerHTML = `<p class="k">${span(at)}出發，這趟路最擠的一站</p><p class="w${w.s.length > 4 ? ' long' : ''}" style="--c:${SIGN[w.l]};--t:${w.l === 'O' ? '#111' : '#fff'}"><b>${w.s}</b><small aria-label="${LINE[w.l]}往${toward(w.c, w.d)}">→${toward(w.c, w.d)}</small></p>
       
-      <div class="two-col"><section class="tm"><p class="k">${per === 'am' ? '早上' : '傍晚'}幾點出發？<small class="tk">每格為1節車廂，最左為第1節</small></p><div class="times" id="times">${opt.map(([m, x]) => `<button type="button" data-m="${m}" aria-pressed="${m === at}" aria-label="${span(m)}出發，最擠的一班${x ? words(x.r[2]) : '沒有紀錄'}"><b>${span(m)}</b>${x ? train(x.r[2]) : ''}</button>`).join('')}</div></section><section class="rk"><p class="k">在全路網排第幾？</p>${ladder(w)}</section></div>
-      <details class="est"><summary aria-label="名次怎麼算？" title="名次怎麼算？"><i aria-hidden="true">i</i></summary><div class="pop"><p><b>擁擠車站排名算法：</b>每站同一時段中，各取最擠的一班車進行比較，擁擠度達紅色車廂越多，排名越靠前，同站的不同方向分開計算。擁擠度以9月3日（週四）的紀錄為例計算。</p><p>紅色車廂以占全列的比例計算；比例相同時，依序比較橘色、黃色，都相同則同名次。圖中每一橫條為一班車，全路網共${w.w.length}個車站與方向。</p><p>選擇出發時段後，會估計抵達沿途各站的時間，再對照該時段的擁擠度。站與站之間採當天各班列車實際行駛時間的中位數，也就是由短到長排列後的正中間值；轉乘以4分鐘估算。每個時段旁的色塊，是該時段出發時，這趟路最擠一站中最擠的一班車。</p></div></details>`;
+      <div class="two-col"><section class="tm"><p class="k">${per === 'am' ? '早上' : '傍晚'}幾點出發？</p><div class="times" id="times">${opt.map(([m, x]) => `<button type="button" data-m="${m}" aria-pressed="${m === at}" aria-label="${span(m)}出發，最擠的一班${x ? words(x.r[2]) : '沒有紀錄'}"><b>${span(m)}</b>${x ? train(x.r[2]) : ''}</button>`).join('')}</div><p class="tk">該時段最擠的班次，顏色代表車廂擁擠度，最左格為第1節車廂</p></section><section class="rk"><p class="k">在全路網排第幾？</p>${ladder(w)}</section></div>
+      <details class="est"><summary aria-label="名次怎麼算？" title="名次怎麼算？"><i aria-hidden="true">i</i></summary><div class="pop"><p><b>擁擠車站排名算法：</b><br>每站同一時段中，各取最擠的一班車進行比較，擁擠度達紅色車廂越多，排名越靠前，同站的不同方向分開計算。擁擠度以9月3日（週四）的紀錄為例計算。</p></p></div></details>`;
     fitSign(); if (V3) mark3(L, w);
     pin(mine);
   }
@@ -1230,16 +1245,16 @@ window.GEO={"st":{"BL02":[121.43627,24.96687],"G01":[121.53763,24.95807],"G02":[
     for (const [e, k] of pins) e.classList.toggle('hot', k === c);
     for (const li of $('top').children) li.classList.toggle('hot', !!c && same(li, c));
     if (ready) place();
-    // 站名放在柱子側面：左右兩側、由上到下試位置，先避開別的數字、面板和地圖邊緣，再避開別的柱子（緊鄰的最優先，免得看成在指它），都可以時取右上
+    // 站名放在柱子側面：尖尖固定指在有顏色那段的正中間，試左右兩側、框往下或往上長，先避開別的數字、面板和地圖邊緣，再避開別的柱子（緊鄰的最優先，免得看成在指它），都可以時取右上
     const h = pins.findIndex(p => p[1] === c); if (h < 0) return;
     const R = e => e.getBoundingClientRect(), pin = pins[h][0], em = pin.querySelector('em'), o = R(pin.firstChild), P = R(bars[h][0]), B = R(box), w = em.offsetWidth, H = em.offsetHeight, X = P.left + P.width / 2;
     const nums = pins.map(p => R(p[0].querySelector('b'))), card = box.parentNode.querySelector('.pcard'), hard = card ? [...nums, R(card)] : nums, soft = bars.filter((_, i) => i !== h).map(b => R(b[0]));
-    const hit = (x, y, r, g = 3) => x < r.right + g && x + w > r.left - g && y < r.bottom + 2 && y + H > r.top - 2; let best;
-    for (let y = P.top + 2; y <= P.bottom - H; y += 4) for (const l of [0, 1]) {
-      const x = l ? X - 10 - w : X + 10, m = (x < B.left + 4 || x + w > B.right - 4 ? 1e4 : 0) + hard.filter(r => hit(x, y, r)).length * 1e4 + soft.filter(r => hit(x, y, r, 0)).reduce((a, r) => a + (Math.abs(r.left - X) < 40 ? 3e3 : 1e3), 0) + y - P.top + l * 30;
-      if (!best || m < best[0]) best = [m, x, y, l];
+    const mid = P.bottom - P.height * parseFloat(pin.querySelector('b').textContent) / 200, cut = (x, y, r, g = 0) => Math.max(0, Math.min(x + w, r.right + g) - Math.max(x, r.left - g)) && Math.max(0, Math.min(y + H, r.bottom + g) - Math.max(y, r.top - g)); let best;
+    for (const u of [0, 1]) for (const l of [0, 1]) {
+      const x = l ? X - 14 - w : X + 14, y = u ? mid - H : mid, m = (x < B.left + 4 || x + w > B.right - 4 ? 1e5 : 0) + hard.filter(r => cut(x, y, r, 2)).length * 1e5 + soft.reduce((a, r) => a + cut(x, y, r) * (Math.abs(r.left - X) < 25 ? 90 : 30), 0) + l * 2 + u;
+      if (!best || m < best[0]) best = [m, x, y, l, u];
     }
-    if (best) { em.style.left = best[1] - o.left + 'px'; em.style.top = best[2] - o.top + 'px'; em.classList.toggle('l', !!best[3]); }
+    if (best) { em.style.left = best[1] - o.left + 'px'; em.style.top = best[2] - o.top + 'px'; em.classList.toggle('l', !!best[3]); em.classList.toggle('u', !!best[4]); }
   }
   $('top').addEventListener('mouseover', e => { const li = e.target.closest('li'); hot(li && pins.find(p => same(li, p[1]))?.[1]); });
   $('top').addEventListener('mouseleave', () => hot());
@@ -1348,11 +1363,19 @@ addEventListener('resize', fitLegs);
 function mark3(L, w) {
   let x = 0, mid = false;
   L.some((l, k) => { const i = l.l === w.l ? l.st.indexOf(w.s) : -1; if (i < 0 || i === l.st.length - 1) return false; x = (k + (i && Math.max(.18, Math.min(.82, i / (l.st.length - 1))))) / L.length; /* 緊鄰換乘站的，稍微拉開才不會疊在一起 */ mid = i > 0; return true; });
-  const m = document.createElement('div'); m.className = 'mk3' + (x > .55 ? ' r' : ''); m.style.setProperty('--x', (x * 100).toFixed(1) + '%');
-  m.innerHTML = `<i></i><p><span class="l1">${lnb(w.l)}<b>${w.s}</b><span class="l2">→${toward(w.c, w.d)}</span></span></p>`;
+  const m = document.createElement('div'); m.className = 'mk3'; m.style.setProperty('--x', (x * 100).toFixed(1) + '%');
+  m.innerHTML = `<p><span class="l1">${lnb(w.l)}<b>${w.s}</b><span class="l2">→${toward(w.c, w.d)}</span></span></p>`;
   if (mid) document.querySelector('.rl').insertAdjacentHTML('beforeend', `<b class="s" style="--p:${x};--c:${color(w.l)}"></b>`);
-  $('legs').querySelector('.mk3')?.remove(); $('legs').prepend(m);
+  $('legs').querySelector('.mk3')?.remove(); $('legs').prepend(m); fitMk();
 }
+/* 標籤的直邊對準車站：右邊放得下就往右長，不然往左長；兩邊都放不下（小手機）時框往內靠，尖尖仍對準車站 */
+function fitMk() {
+  const m = document.querySelector('.mk3'), l = m?.querySelector('.l1'); if (!l || !l.offsetWidth) return;
+  const W = m.querySelector('p').offsetWidth, w = l.offsetWidth, x = parseFloat(m.style.getPropertyValue('--x')) / 100, X = 9 + x * (W - 18), R = X + w <= W, L = X - w >= 0, r = !R && (L || x > .5);
+  const left = Math.max(0, Math.min(W - w, r ? X - w : X));
+  l.classList.toggle('r', r); l.style.marginLeft = left + 'px'; l.style.setProperty('--t', (r ? left + w - X : X - left) + 'px');
+}
+addEventListener('resize', fitMk); document.fonts?.ready.then(fitMk);
 
 /* 「名次怎麼算？」說明框：點框外或按 Esc 收起 */
 addEventListener('pointerdown', e => { const d = document.querySelector('.est[open]'); if (d && !d.contains(e.target)) d.open = false; });
@@ -1391,8 +1414,8 @@ addEventListener('keydown', e => { const d = document.querySelector('.est[open]'
     const [l, a, v] = r.dataset.tip.split('｜'); tip.innerHTML = `<b>${lnb(l)}${a}</b><b>等級${v}</b>`; tip.hidden = false;
     box.querySelectorAll('rect.on').forEach(x => x.classList.remove('on')); r.classList.add('on');
     const bb = box.getBoundingClientRect(), rb = r.getBoundingClientRect();
-    const cx = rb.left + rb.width / 2 - bb.left, m = tip.offsetWidth / 2, x = Math.min(Math.max(cx, m), bb.width - m); /* 三角形永遠對準長條 */
-    tip.style.left = x + 'px'; tip.style.setProperty('--a', cx - x + 'px'); tip.style.top = rb.top - bb.top - 14 + 'px'; };
+    const cx = rb.left + rb.width / 2 - bb.left, w = tip.offsetWidth, r2 = cx + w > bb.width && cx - w >= 0, x = r2 ? cx - w : Math.min(cx, bb.width - w); /* 標籤的直邊和尖尖永遠對準長條 */
+    tip.style.left = x + 'px'; tip.classList.toggle('r', r2); tip.style.setProperty('--t', (r2 ? 0 : cx - x) + 'px'); tip.style.top = rb.top - bb.top - 14 + 'px'; };
   box.addEventListener('pointerover', show); box.addEventListener('pointerdown', show);
   box.addEventListener('pointerleave', () => { tip.hidden = true; box.querySelectorAll('rect.on').forEach(x => x.classList.remove('on')); });
   tip.hidden = true; draw(); mq.addEventListener('change', () => { tip.hidden = true; draw(); });
