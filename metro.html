@@ -1250,6 +1250,7 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 @media(max-width:860px){.v3 .pstk:not(:has(.peakmap[hidden])){height:calc(100vh - 60px)!important;height:calc(100lvh - 60px)!important}} /* 手機「各線最擠」地圖剛好填滿導覽列下方，捲到底不再多出一塊空白地圖 */
 @media(max-width:860px){.v3 .scene .stick{height:calc(100vh - 60px)!important;height:calc(100lvh - 60px)!important}.v3 .deck3 .card.solo{width:auto!important}.v3 .pstk :is(.mapboxgl-ctrl-bottom-left,.mapboxgl-ctrl-bottom-right){display:none!important}} /* 手機：捲動地圖剛好填滿導覽列下方（不留空白地圖）；「現在的路網」面板撐滿寬；各線最擠地圖不顯示 Mapbox 標示 */
 @media(max-width:860px){.v3 .pstk .pcard .topl{bottom:0!important;padding-bottom:24px!important}} /* 手機：各線最擠列表貼齊地圖底，不留一條地圖 */
+@media(max-width:860px){.v3 .deck3::after{content:"";position:absolute;left:0;right:0;top:100%;height:50vh;background:rgba(23,23,23,.8);pointer-events:none}} /* 手機：黑色面板往下延伸到地圖底（iPhone 地圖比可見範圍高時不露出一條） */
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -1288,7 +1289,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body class="dark v3">
 <script>window.M3=()=>{const d=document.documentElement,w=d.clientWidth,m=w>=1280?(w-1224)/2:24;d.style.setProperty("--m",m+"px");return m};M3();addEventListener("resize",M3)</script>
 <header class="hero op3">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 01:36</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 01:47</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -1866,7 +1867,7 @@ function show(s, jump, ms = 900) {
 /* 立體版：還沒捲到第一段時，接著開頭那張地圖的位置和角度，看起來像同一張 */
 function wide() {
   const h = $('map'), a = h.getBoundingClientRect(), b = svg.getBoundingClientRect(), v = T3.vbOf(h), k = T3.scale(h), W = svg.clientWidth, H = svg.clientHeight, off = small() ? 0 : b.left - a.left;
-  const to = [v[0] + off / k, v[1] + v[3] / 2 - H / k / 2, W / k, H / k], back = !!cur; if (!back && !svg.classList.contains('flying')) { vb = to; T3.set(svg, to); }
+  const to = small() ? T3.box(svg, Object.values(nodes).map(n => [n.x, n.y]), [24, 16, Math.max(24, H - innerHeight + 84), 16]) : [v[0] + off / k, v[1] + v[3] / 2 - H / k / 2, W / k, H / k], back = !!cur; if (!back && !svg.classList.contains('flying')) { vb = to; T3.set(svg, to); }
   if (svg.classList.contains('wide')) return; anim++; cur = null; svg.classList.add('wide'); const o = G(svg, 'ghost'); if (o) o.remove();
   for (const n of ['route', 'trains', 'labels', 'dots']) { G(svg, n).textContent = ''; G(svg, n).style.opacity = 1; }
   for (const n of Object.values(nodes)) el('circle', { cx: n.x, cy: n.y, class: 'all' }, G(svg, 'dots'));
@@ -2152,7 +2153,7 @@ window.GEO={"st":{"BL02":[121.43627,24.96687],"G01":[121.53763,24.95807],"G02":[
     map = new mapboxgl.Map({ container: box, style: `mapbox://styles/mapbox/${dark ? 'dark' : 'light'}-v11`, ...(V ? near() : wide()), scrollZoom: false, dragPan: false, dragRotate: false, touchZoomRotate: false, touchPitch: false, doubleClickZoom: false, boxZoom: false, keyboard: false, maxPitch: 65, minZoom: 9, maxZoom: 15, projection: 'mercator', locale: { 'TouchPanBlocker.Message': '用兩根手指移動地圖', 'NavigationControl.ZoomIn': '放大', 'NavigationControl.ZoomOut': '縮小', 'NavigationControl.ResetBearing': '轉回正北' } });
     
     map.on('error', e => { if (!ready && !e.sourceId) box.hidden = true; }); // 只有底圖樣式載不到才藏；個別圖磚、字型的錯誤不算
-    map.on('move', place); map.on('style.load', () => { for (const y of map.getStyle().layers) if (y.type === 'symbol' && (V || !/settlement-(subdivision|minor)/.test(y.id))) map.setLayoutProperty(y.id, 'visibility', 'none'); });
+    map.on('move', place);
     map.on('load', () => {
       ready = true; map.transform.fov = 5; if (V) map.jumpTo(near()); // 極長焦鏡頭，柱子才會垂直、彼此等比例（Mapbox 的平行投影不支援傾斜）
      
