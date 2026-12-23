@@ -434,7 +434,6 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 .v3 .peakmap .mapboxgl-ctrl-group button{width:34px;height:34px}.v3 .peakmap .mapboxgl-ctrl-group{background:#f6f5f1;box-shadow:none}
 @media(max-width:860px){.v3 .stick .lg{font-size:12px}.v3 .pin .ln{width:22px;height:16px;line-height:16px;margin-right:4px}.v3 .pk .ln{width:20px;height:15px;line-height:15px;margin-right:3px}.v3 .pin:not(.own) small{font-size:13px}}
 /* 手機地圖上的站名：空間窄，不另放代號，站名直接寫在路線色塊裡 */
-@media(max-width:860px){.v3 .pk .ln{display:none}.v3 .pk em{padding:0 3px;background:var(--c);color:#fff;line-height:15px;text-shadow:none}.v3 .pk em:has([data-l=O]){color:#1b1b1d}}
 /* 滿版地圖下方的註解：和內文同寬（660）、左右對齊 */
 @media(min-width:861px){.v3 .peak figcaption{box-sizing:border-box;max-width:660px;padding:0}.v3 .scene+.src3{box-sizing:border-box;max-width:660px;margin-left:auto;margin-right:auto;padding:0}}
 /* 最擠的一站放在路線上方、三角形往下指著線；起點、換乘站、終點的站名改到線下方 */
@@ -632,6 +631,45 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 .v3 .peak .mc3 .topl{margin:0}.v3 .peak .mc3 .topl p{color:var(--ink)}
 .v3 .peak .pstk .seg{border:1px solid #737373}.v3 .peak .pstk .seg button{background:#171717!important;color:#fafafa!important;border-color:#737373}.v3 .peak .pstk .seg button[aria-pressed=true]{background:#fafafa!important;color:#171717!important}
 }
+/* 手機瀏覽器的網址列收起來後畫面會變高：地圖做得比最高的畫面再長一點，下面才不會露出黑邊 */
+@media(max-width:860px){
+.v3 .pstk:not(:has(.peakmap[hidden])){height:calc(100vh + 30px);height:calc(100lvh + 30px)}
+.v3 .pstk .mapboxgl-ctrl-bottom-left,.v3 .pstk .mapboxgl-ctrl-bottom-right{bottom:100px;bottom:calc(100lvh - 100svh + 90px)}
+}
+/* 手機版開頭：1 選起點 → 2 選終點 → 3 最擠的站 */
+.v3 :is(.steps3,.hint3,.act3,.pick3,.via3,.pub3){display:none}
+@media(max-width:860px){
+.v3 .title :is(.pub,.upd),.v3 .panel #intro,.v3 .panel #intro:not([hidden]),.v3 .hero:not(.done) #intro,.v3 .hero:not(.done) .panel .ask,.v3 .panel #legs{display:none!important}
+.v3 .pub3{display:block;margin:0 0 20px}.v3 .pub3 p{margin:0;font-size:14px;line-height:22px;color:#a1a1a1}
+.v3 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px -12px 0;padding:0;list-style:none;pointer-events:auto}
+.v3 .steps3 li{position:relative;margin:0}.v3 .steps3 li+li::before{content:'';position:absolute;top:12px;right:calc(50% + 14px);width:calc(100% - 28px);height:4px;background:#565656;transition:background .3s}.v3 .steps3 li.met::before{background:#fafafa}
+.v3 .steps3 :is(button,div){box-sizing:border-box;display:flex;flex-direction:column;align-items:center;width:100%;min-height:56px;margin:0;padding:0 2px;border:0;background:none;color:#a1a1a1;font-family:inherit;text-align:center}
+.v3 .steps3 i{box-sizing:border-box;display:grid;place-items:center;width:28px;height:28px;margin:0 0 4px;border:3px solid #8a8a8a;border-radius:50%;background:#171717;font-style:normal;font-size:14px;font-weight:700;line-height:1}
+.v3 .steps3 b{font-size:14px;line-height:20px;font-weight:700}
+.v3 .steps3 .ok i{border-color:#fafafa}.v3 .steps3 .ok,.v3 .steps3 .now{color:#fafafa}.v3 .steps3 button.ok b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.v3 .steps3 .now i{border-color:#fafafa;background:#fafafa;color:#171717}
+.v3 .hint3{display:block;position:absolute;z-index:1;left:50%;top:100%;transform:translateX(-50%);margin:0;padding:5px 14px;background:#000;border:1px solid #737373;color:#fafafa;font-size:16px;line-height:24px;font-weight:700;white-space:nowrap}
+.v3 .title{padding-bottom:6px}.v3 .title::before{inset:0 0 -20px;background:linear-gradient(#171717 70%,transparent)}.v3 .hero.done .title::before{height:200px}
+.v3 .hero{--pt:max(54vh,356px);--pt:max(54svh,356px)}
+.v3 .hero:not(.done) .panel{width:calc(100% - 24px);max-width:none;margin:auto 12px 12px;padding:10px 16px 4px}
+.v3 .hero:not(.done) .pick3{display:block}.v3 .pick3 p{margin:0 0 8px;font-size:14px;line-height:22px;font-weight:700}
+.v3 #quick3>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.v3 #quick3 button{min-height:52px;padding:4px 2px;border:1px solid var(--ink);background:none;color:var(--ink);font-family:inherit;line-height:20px;cursor:pointer}.v3 #quick3 b{display:block;font-size:14px;font-weight:700;white-space:nowrap}.v3 #quick3 small{display:block;font-size:12px;color:inherit}
+.v3 .pick3 .foot3{display:flex;justify-content:space-between;margin:0}.v3 .foot3 button{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:700 14px/22px inherit;font-family:inherit;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.v3 .hero:not(.done) .act3{position:absolute;left:0;right:0;bottom:calc(100% + 12px);display:flex;gap:8px}
+.v3 .act3 button{flex:none;height:50px;padding:0 14px;border:1px solid #fafafa;background:#171717;color:#fafafa;font-family:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer}.v3 .act3 #ok3{flex:1;background:#fafafa;color:#171717;font-size:18px}
+.v3 :is(.steps3,.hint3,.act3,.pick3,.via3,#quick3,.foot3,.act3 button,.foot3 button)[hidden],.v3 .hero.done .act3{display:none!important}
+.v3 .hero:not(.done) .map .mapboxgl-ctrl-bottom-left,.v3 .hero:not(.done) .map .mapboxgl-ctrl-bottom-right{bottom:calc(var(--ph,140px) + 18px)}
+.v3 #map .dot{r:calc(3.6px*var(--u))}.v3 #map.near3 .dot{r:calc(7px*var(--u));stroke-width:3}.v3 #map.has:not(.done) .track{opacity:.72}
+.v3 #map .labels{pointer-events:none}
+/* 結果：最擠的站一行，下面可以更改換車站 */
+.v3 .hero.done .res>p.k:first-child{display:block;margin:0}.v3 .hero.done .res>.w{display:flex;align-items:baseline;justify-content:flex-start;gap:0 8px;margin:0 0 16px;padding:0;background:none;color:var(--ink);font-size:28px;line-height:40px}.v3 .hero.done .res>.w b{font-size:28px!important}.v3 .hero.done .res>.w small{margin:0;font-size:16px!important;font-weight:400}
+.v3 .hero.done .via3{display:block;margin:0 0 14px}.v3 .via3 p{margin:0;font-size:14px;line-height:22px}
+.v3 .via3 button{box-sizing:border-box;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--line);background:none;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font-family:inherit;font-size:14px;line-height:20px;cursor:pointer}
+.v3 .via3 .vb{border-color:var(--ink)}.v3 .via3 u{flex:none;font-weight:700;text-underline-offset:4px}.v3 .via3 div{display:grid;gap:6px;margin-top:6px}.v3 .via3 div button{min-height:54px}.v3 .via3 small{display:block;font-size:12px}.v3 .via3 .tr{flex:none;display:flex;gap:2px;width:78px}.v3 .via3 .tr i{flex:1;height:12px}
+.v3 .via3 div button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+}
+@media(max-width:389px){.v3 .hero.done .panel .ask>span{display:none}.v3 .hero.done .panel .ask .tools{margin:0}}
+@media(max-width:860px){.v3 .pk span::after{content:'';position:absolute;top:calc(100% + 1px);left:calc(50% + var(--dx,0px));width:1px;height:max(0px,var(--up,0px) + 3px);background:#fafafa}}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -669,7 +707,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 </head>
 <body class="dark v3">
 <header class="hero">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 13:06</p></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 13:24</p></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -941,16 +979,18 @@ for (const n of Object.values(nodes)) {
 function labels() {
   const g = G('labels'); g.textContent = ''; const on = new Set(), boxes = [], u = U(), big = (innerWidth <= 860 && !V3 ? 1.45 : 1) * u;
   const hitBox = b => boxes.some(o => b.x < o.x + o.width && o.x < b.x + b.width && b.y < o.y + o.height && o.y < b.y + b.height);
-  if (worst) { // 最擠的一站，用深色站牌標出來
-    const p = nodes[worst.s], t = el('text', { class: 'tag', x: p.x, y: p.y - 19 * big, 'text-anchor': 'middle' }, g); t.textContent = `${worst.s} 最擠`;
+  const mk = worst || (window.cand3 ? { s: cand3 } : null); // cand3：手機版點了還沒確認的站
+  if (mk) { // 最擠的一站，用深色站牌標出來
+    const p = nodes[mk.s], t = el('text', { class: 'tag', x: p.x, y: p.y - 19 * big, 'text-anchor': 'middle' }, g); t.textContent = worst ? `${worst.s} 最擠` : mk.s;
     let b = t.getBBox(); const v = V3 ? T3.vbOf(svg) : [0, 0, 735], sh = Math.max(0, v[0] + 8 * u - b.x) - Math.max(0, b.x + b.width - v[0] - v[2] + 8 * u); t.setAttribute('x', p.x + sh); b = t.getBBox();
     const r = el('rect', { x: b.x - 7 * u, y: b.y - 3 * u, width: b.width + 14 * u, height: b.height + 6 * u, rx: 4 * u, fill: 'var(--ink)' }); g.insertBefore(r, t); el('circle', { cx: p.x, cy: p.y, r: 10 * u, class: 'ring', fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3 * u }, g); boxes.push(r.getBBox());
   }
   if (route.length) { on.add(route[0]); legsOf(route).forEach(l => on.add(l.st.at(-1))); } if (hover) on.add(hover);
   for (const n of new Set([...on, ...(V3 && worst ? [] : ['淡水', '廣慈／奉天宮', '頂埔', '南港展覽館', '蘆洲', '迴龍', '南勢角', '松山', '新店', '動物園']), ...(V3 && !worst && u < .42 ? Object.keys(nodes) : [])])) {
-    if (worst && n === worst.s) continue;
+    if (mk && n === mk.s) continue;
     const [dx, dy, an] = LABEL[n] || [11, -8, 'start'], p = nodes[n], e = el('text', { x: p.x + dx * big, y: p.y + dy * big, 'text-anchor': an, class: on.has(n) ? 'on' : '' }, g);
-    e.textContent = n; const b = e.getBBox(); if (hitBox(b) && n !== hover) e.remove(); else boxes.push(b);
+    e.textContent = n; const b = e.getBBox(); const off = V3 && innerWidth <= 860 && !on.has(n) && (() => { const v = T3.vbOf(svg); return b.x < v[0] + 3 * u || b.x + b.width > v[0] + v[2] - 3 * u; })(); // 手機：會被螢幕邊切掉的站名不畫
+    if ((hitBox(b) || off) && n !== hover) e.remove(); else boxes.push(b);
   }
 }
 /* 全路網排行：一列是一個搭車方向最擠的一班車，最擠的在最上面；滑過或點選會顯示那一列的站名 */
@@ -1011,7 +1051,7 @@ const L = route.length > 1 ? legsOf(route) : []; // 一行站名，下面用各�
   // 導覽列的小車換成這趟最擠的一班；沒選路線就維持深色
   const c = worst ? worst.r[2] : '', m = $('me'); m.innerHTML = c ? [...c].map(v => `<i data-l="${v}"></i>`).join('') : '<i></i>'.repeat(6); m.style.setProperty('--n', c.length || 6);
   if (V3) scene(done);
-  labels();
+  labels(); window.worst3 = worst; window.ui3?.();
 }
 const lastLine = () => route.length > 1 ? edge(route.at(-2), route.at(-1)).l : undefined;
 const extend = path => { for (const s of path.slice(1)) { const i = route.indexOf(s); if (i >= 0) route = route.slice(0, i + 1); else route.push(s); } };
@@ -1044,6 +1084,7 @@ $('res').onclick = e => {
   const b = e.target.closest('#times button'); if (!b) return;
   at = +b.dataset.m; draw(); $('times').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
 };
+window.go3 = { build: l => { cam.key = ''; build(l); }, one: s => { cam.key = ''; route = s ? [s] : []; preview = []; draw(); }, top: r => { const k = route; route = r; const x = top(at); route = k; return x; } }; // 給手機版開頭（開頭3d.js）用
 $('clear').onclick = () => { per = 'am'; at = 480; route = []; preview = []; draw(); };
 $('example').onclick = () => build(per === 'am' ? ['江子翠', '忠孝復興'] : ['忠孝復興', '江子翠']);
 $('per').onclick = e => { per = per === 'am' ? 'pm' : 'am'; at = per === 'am' ? 480 : 1080; route.reverse(); draw(); };
@@ -1058,7 +1099,7 @@ function scene(done) {
 }
 function cam(ms) {
   const sm = innerWidth <= 860, on = cam.key, q = on ? route.map(n => [nodes[n].x, nodes[n].y]) : Object.values(nodes).filter(n => !sm || Math.abs(n.x - 500) < 125 && Math.abs(n.y - 530) < 130).map(n => [n.x, n.y]);
-  T3.fly(svg, !on && sm && window.home3 ? home3() : T3.box(svg, q, on ? sm ? [122, 84, svg.clientHeight - $('intro').parentNode.offsetTop + 70, 60] : [110, 170, 100, 530] : sm ? [30, 14, 14, 14] : [50, 80, 60, 500], 4), ms, labels);
+  T3.fly(svg, !on && sm && window.home3 ? home3() : T3.box(svg, q, on ? sm ? [window.top3 ? top3() : 122, 84, svg.clientHeight - $('intro').parentNode.offsetTop + 70, 60] : [110, 170, 100, 530] : sm ? [30, 14, 14, 14] : [50, 80, 60, 500], 4), ms, labels);
 }
 if (V3) {
   const zoom = (f, c, ms) => { const v = T3.vbOf(svg), w = Math.max(90, Math.min(1500, v[2] * f)), k = w / v[2], [x, y] = c || [v[0] + v[2] / 2, v[1] + v[3] / 2]; T3.fly(svg, [x - (x - v[0]) * k, y - (y - v[1]) * k, w, v[3] * k], ms, labels); };
@@ -1367,7 +1408,22 @@ window.GEO={"st":{"BL02":[121.43627,24.96687],"G01":[121.53763,24.95807],"G02":[
   function place() {
     const up = full() / mpp(map.getZoom()) * tilt();
     for (const [e, c] of bars) { const p = map.project(GEO.st[c]); e.style.transform = `translate(${p.x}px,${p.y}px)`; e.style.height = up + 'px'; e.style.marginTop = -up + 'px'; e.style.zIndex = 1000 + Math.round(p.y); }
-    for (const [e, c, dx] of pins) { const p = map.project(GEO.st[c]); e.style.transform = `translate(${p.x + dx}px,${p.y - up}px)`; }
+    for (const [e, c, dx, lift = 0] of pins) { const p = map.project(GEO.st[c]); e.style.transform = `translate(${p.x + dx}px,${p.y - up - lift}px)`; }
+  }
+  /* 手機：站名帶路線標誌比較寬，自動左右挪開；還是會疊到的往上墊高，用細線連回長條。固定從同一組起點找，每次結果都一樣 */
+  function sep() {
+    if (innerWidth > 860) return; const W = box.clientWidth, up = full() / mpp(map.getZoom()) * tilt();
+    const Q = pins.map(p => { const s = p[0].firstChild, q = map.project(GEO.st[p[1]]); return { x: q.x, y: q.y - up - 5, w: s.offsetWidth, h: s.offsetHeight, dx: 0, up: 0 }; }), O = pins.map((_, i) => i);
+    const cut = (l, t, r, b, L, T, R, B) => Math.max(0, Math.min(r, R) - Math.max(l, L)) * Math.max(0, Math.min(b, B) - Math.max(t, T));
+    const cost = (i, dx, u) => { const q = Q[i], l = q.x + dx - q.w / 2 - 2, r = l + q.w + 4, b = q.y - u, t = b - q.h; let c = Math.abs(dx) * .4 + u * .9 + (l < 4 || r > W - 4 ? 1e4 : 0);
+      Q.forEach((o, j) => { if (j === i) return; c += 60 * cut(l, t, r, b, o.x + o.dx - o.w / 2 - 2, o.y - o.up - o.h, o.x + o.dx + o.w / 2 + 2, o.y - o.up) + 60 * cut(l, t, r, b, o.x - 5, o.y - o.up + 1, o.x + 5, o.y + up + 5); if (u) c += 60 * cut(q.x - 2, b, q.x + 2, q.y, o.x + o.dx - o.w / 2, o.y - o.up - o.h, o.x + o.dx + o.w / 2, o.y - o.up); }); return c; };
+    let best = 1e9, keep;
+    for (let k = 0; k < 24; k++) {
+      Q.forEach((q, i) => { q.dx = [0, -24, 24][(k * (i + 1) + (k / 3 | 0)) % 3]; q.up = 0; }); const o = [...O.slice(k % O.length), ...O.slice(0, k % O.length)]; if (k > 11) o.reverse();
+      for (let n = 0; n < 5; n++) for (const i of o) { let m = 1e9, b = [0, 0]; const lim = Q[i].w / 2 - 3; for (let u = 0; u <= 60; u += 6) for (let d = -Math.floor(lim / 3) * 3; d <= lim; d += 3) { const c = cost(i, d, u); if (c < m) { m = c; b = [d, u]; } } [Q[i].dx, Q[i].up] = b; }
+      const c = Q.reduce((a, q, i) => a + cost(i, q.dx, q.up), 0); if (c < best - .01) { best = c; keep = Q.map(q => [q.dx, q.up]); }
+    }
+    pins.forEach((p, i) => { [p[2], p[3]] = keep[i]; p[0].style.setProperty('--dx', -p[2] + 'px'); p[0].style.setProperty('--up', p[3] + 'px'); }); place();
   }
   const HOV = matchMedia('(hover:hover) and (min-width:861px)'), same = (li, c) => li.querySelector('.ln').dataset.l === c.match(/^[A-Z]+/)[0] && li.querySelector('b').textContent === N[c];
   function hot(c) {
@@ -1408,14 +1464,14 @@ window.GEO={"st":{"BL02":[121.43627,24.96687],"G01":[121.53763,24.95807],"G02":[
     }));
   }
   function rise() {
-    tags(); hot(); place(); if (calm) return height(1);
+    tags(); hot(); place(); sep(); if (calm) return height(1);
     const t0 = performance.now(), me = rise.id = (rise.id || 0) + 1;
     const f = t => { if (me !== rise.id) return; const k = Math.min(1, Math.max(0, t - t0) / 900); height(Math.max(.001, 1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   }
   const small = () => box.clientWidth < 560;
   const wide = () => V ? { ...T3.cam($('map')), pitch: V.pitch, bearing: 0, padding: { left: 0 } } : ({ center: [121.53, 25.062], zoom: small() ? 9.6 : 10.5, pitch: V ? V.pitch : 0, bearing: 0 });
-  const near = () => ({ ...(V ? { padding: { left: innerWidth <= 860 ? 0 : 440 } } : {}), center: V ? small() ? [121.522, 25.063] : [121.524, 25.066] : small() ? [121.522, 25.053] : [121.527, 25.058], zoom: small() ? 11.65 : 12.6, pitch: V ? V.pitch : 55, bearing: V ? 20 : 35 });
+  const near = () => ({ ...(V ? { padding: innerWidth <= 860 ? { bottom: Math.max(0, Math.min(90, innerHeight - 550)) } : { left: 440 } } : {}), center: V ? small() ? [box.clientWidth < 370 ? 121.5285 : 121.5257, 25.063] : [121.524, 25.066] : small() ? [121.522, 25.053] : [121.527, 25.058], zoom: small() ? 11.83 + Math.log2(box.clientWidth / 390) : 12.6, pitch: V ? V.pitch : 55, bearing: V ? 20 : 35 });
   function build() {
     mapboxgl.accessToken = TOKEN;
     map = new mapboxgl.Map({ container: box, style: `mapbox://styles/mapbox/${dark ? 'dark' : 'light'}-v11`, ...(V ? near() : wide()), scrollZoom: false, dragPan: false, dragRotate: false, touchZoomRotate: false, touchPitch: false, doubleClickZoom: false, boxZoom: false, keyboard: false, maxPitch: 65, minZoom: 9, maxZoom: 15, projection: 'mercator', locale: { 'TouchPanBlocker.Message': '用兩根手指移動地圖', 'NavigationControl.ZoomIn': '放大', 'NavigationControl.ZoomOut': '縮小', 'NavigationControl.ResetBearing': '轉回正北' } });
@@ -1538,7 +1594,7 @@ addEventListener('keydown', e => { const d = document.querySelector('.est[open]'
    車站、時段、班次都和圓點顏色同一筆資料（crowd）；終點是下車站，沒有車廂 */
 var HV, HE;
 function hvOff() { document.querySelector('.hv3')?.remove(); document.querySelectorAll('#map .labels .hid').forEach(e => e.classList.remove('hid')); }
-function hv3(all, route) { hvOff(); const h0 = document.querySelector('.hero'), was = h0.classList.contains('done'); h0.classList.toggle('done', !!all); window.say3?.(route); if (all && !was && innerWidth <= 860) { scrollTo(0, 0); if (!T3.calm) h0.querySelector('.panel').animate([{ transform: 'translateY(40vh)' }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,0,.1,1)' }); $('map').style.touchAction = 'pan-y'; } HV = all || null; HE = all ? route.at(-1) : ''; }
+function hv3(all, route) { hvOff(); const h0 = document.querySelector('.hero'), was = h0.classList.contains('done'); h0.classList.toggle('done', !!all); window.say3?.(route); if (all && !was && innerWidth <= 860) { scrollTo(0, 0); if (!T3.calm) h0.querySelector('.panel').animate([{ transform: 'translateY(40vh)' }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,0,.1,1)' }); } HV = all || null; HE = all ? route.at(-1) : ''; }
 function hvOn(g) {
   hvOff(); const s = g.getAttribute('aria-label'), x = HV && HV.filter(q => q.s === s).at(-1); if (!x || s === HE) return; const sm = innerWidth <= 860;
   const svg = $('map'), h = svg.parentNode, H = h.getBoundingClientRect(), q = g.querySelector('.dot').getBoundingClientRect(), e = document.createElement('div'), t = Math.round(x.m), hm = m => `${m / 60 | 0}:${String(m % 60).padStart(2, '0')}`;
@@ -1558,69 +1614,116 @@ $('map').addEventListener('pointerdown', hvOff);
 $('map').addEventListener('focusin', e => { const g = e.target.closest('.station'); if (g && g.matches(':focus-visible')) hvOn(g); });
 $('map').addEventListener('focusout', hvOff);
 
-/* 手機版開頭：地圖滿版，操作和電腦版一樣：按住上車的站，拖到終點，放開就看結果（也可以點起點、再點終點）。
-   空白處拖動地圖、兩指縮放；也可以用「輸入站名」從清單選，中間怎麼換車由程式安排 */
-const TB = () => { const t = document.querySelector('.title'), k = t.querySelector('.sub'); return t.getBoundingClientRect().bottom - k.getBoundingClientRect().bottom - 6; }; // 標題區下方留白的高度
+/* 手機版開頭：1 選起點 → 2 選終點 → 3 最擠的站。
+   點地圖會先選中最近的站並放大，按「從○○上車」才算數，點錯了直接點旁邊的站就能改；結果裡可以更改換車站 */
+const TB = () => { const t = document.querySelector('.title'), k = innerWidth <= 860 && $('steps3') || t.querySelector('.sub'); return t.getBoundingClientRect().bottom - k.getBoundingClientRect().bottom - 6; }; // 標題區下方留白的高度
 {
-  const I = $('intro'), V = { pa: '', pb: '' }, T = { pa: '起點站', pb: '終點站' }, H0 = document.querySelector('.hero');
-  const codes = s => CODES.filter(c => N[c] === s), linesOf = s => [...new Set(codes(s).map(line))], small = () => innerWidth <= 860;
-  I.insertAdjacentHTML('beforebegin', '<p class="say3" id="say3"></p>'); $('example').insertAdjacentHTML('beforebegin', '<button type="button" class="line" id="byname">輸入站名</button>');
+  const I = $('intro'), H0 = document.querySelector('.hero'), M = $('map'), P = I.parentNode, T0 = H0.querySelector('.title'), all = Object.values(nodes), small = () => innerWidth <= 860;
+  const codes = s => CODES.filter(c => N[c] === s), html = (e, w, h) => e.insertAdjacentHTML(w, h);
+  html(T0, 'beforeend', '<ol class="steps3" id="steps3"><li><button type="button" id="st1"></button></li><li><button type="button" id="st2"></button></li><li><div id="st3"></div></li></ol><p class="hint3" id="hint3" aria-live="polite"></p>');
+  html(I, 'beforebegin', '<div class="act3" id="act3" hidden><button type="button" id="full3">看全圖</button><button type="button" id="ok3"></button></div><div class="pick3" id="pick3"><div id="quick3"><p>或直接看他們的通勤路線</p><div><button type="button" data-r="龍山寺,忠孝新生"><b>龍山寺→忠孝新生</b><small>方小姐</small></button><button type="button" data-r="江子翠,忠孝復興"><b>江子翠→忠孝復興</b><small>簡小姐</small></button></div></div><p class="foot3"><button type="button" id="byname">輸入站名</button><button type="button" id="redo3">重新選擇</button></p></div>');
+  html($('res'), 'beforebegin', '<div class="via3" id="via3"></div>');
+  /* 發佈時間：手機版移到內文最前面，開頭把位置留給地圖 */
+  { const d = document.createElement('div'); d.className = 'pub3'; T0.querySelectorAll('.pub,.upd').forEach(e => d.append(e.cloneNode(true))); document.querySelector('article').prepend(d); }
+
+  let A = '', B = '', pick = 'a', cand = '', zoomed = false, busy = false, open = false, ways = [], route = [], tm;
+  const viaOf = r => legsOf(r).slice(0, -1).map(l => l.st.at(-1)), cost = r => r.length + 3 * (legsOf(r).length - 1);
+  /* 其他換車方式：不會繞太遠、最多多換一次；換車站相同的只留最快的 */
+  function waysOf(a, b) {
+    const first = shortest(a, b), n0 = legsOf(first).length; if (n0 < 2) return [first];
+    const left = { [b]: 0 }, q = [b]; while (q.length) { const n = q.shift(); for (const e of nodes[n].adj) if (!(e.to in left)) { left[e.to] = left[n] + 1; q.push(e.to); } }
+    const max = cost(first) + 6, out = [];
+    (function go(p, l, c, t) { const n = p.at(-1); if (c + left[n] > max || t > n0 + 1) return; if (n === b) { out.push([...p]); return; } for (const e of nodes[n].adj) if (!p.includes(e.to)) { const x = l && l !== e.l; p.push(e.to); go(p, e.l, c + 1 + (x ? 3 : 0), t + (x ? 1 : 0)); p.pop(); } })([a], '', 1, 1);
+    const seen = new Set([viaOf(first).join()]);
+    return [first, ...out.sort((x, y) => cost(x) - cost(y)).filter(r => { const k = viaOf(r).join(); return legsOf(r).length <= n0 + 1 && cost(r) <= max && !seen.has(k) && seen.add(k); })].slice(0, 4);
+  }
+
+  /* 鏡頭：開場放得下整個路網；選中一站就放大到那一站，停在步驟列和下方卡片的正中間 */
+  const room = () => { const h = M.getBoundingClientRect(); return [$('steps3').getBoundingClientRect().bottom - h.top, P.getBoundingClientRect().top - h.top]; };
+  window.top3 = () => room()[0] + 48;
+  window.home3 = () => { const [t, b] = room(); return T3.box(M, all.map(n => [n.x, n.y]), [t + 74, 30, M.clientHeight - b + 20, 30]); };
+  const look = (s, k = 2.9) => { const [t, b] = room(), n = nodes[s], W = M.clientWidth / k, H = M.clientHeight / k; return [n.x - W / 2, n.y - (t + 44 + b - 66) / 2 / k, W, H]; };
+  const fly = to => { M.classList.toggle('near3', zoomed); T3.fly(M, to, 450, labels); };
+
+  function ui() {
+    clearTimeout(tm); const done = route.length > 1, w = done && window.worst3;
+    const step = (id, n, label, name, now) => { const e = $(id); e.className = now ? 'now' : name ? 'ok' : ''; e.innerHTML = `<i>${n}</i><b>${name || label}</b>`; now ? e.setAttribute('aria-current', 'step') : e.removeAttribute('aria-current'); };
+    step('st1', 1, '選起點', A, pick === 'a'); step('st2', 2, '選終點', B, pick === 'b'); step('st3', 3, '最擠的站', w ? w.s : '', false);
+    $('st1').setAttribute('aria-label', A ? `起點${A}，點選可重選` : '第1步，選起點'); $('st2').setAttribute('aria-label', B ? `終點${B}，點選可重選` : '第2步，選終點'); $('st2').disabled = !A && !B;
+    $('st2').parentNode.className = A ? 'met' : ''; $('st3').parentNode.className = done ? 'met' : '';
+    $('quick3').hidden = !!(A || B || cand); $('redo3').hidden = !(A || B); $('act3').hidden = !zoomed; $('ok3').hidden = !cand; $('ok3').textContent = pick === 'b' ? `到${cand}下車` : `從${cand}上車`;
+    $('hint3').hidden = done; $('hint3').textContent = cand ? '不是這站？點旁邊的站更改' : pick === 'b' ? '再點一下你要去的站' : '點一下你上車的站';
+    H0.style.setProperty('--ph', P.offsetHeight + (zoomed ? 62 : 0) + 'px');
+    const v = done ? viaOf(route) : [], V = $('via3'); V.hidden = !v.length; if (!v.length) return;
+    const t = `<span>在<b>${v.join('</b>、<b>')}</b>換車</span>`;
+    V.innerHTML = ways.length < 2 ? `<p>${t}</p>` : `<button type="button" class="vb" aria-expanded="${open}">${t}<u>${open ? '收起' : '更改'}</u></button>${open ? `<div>${ways.map((r, i) => { const x = go3.top(r); return `<button type="button" data-w="${i}" aria-pressed="${r.join() === route.join()}"><span><b>在${viaOf(r).join('、')}換車</b><small>搭${r.length - 1}站${x ? `，最擠：${x.s}` : ''}</small></span>${x ? train(x.r[2]) : ''}</button>`; }).join('')}</div>` : ''}`;
+  }
+  const say = t => { $('hint3').hidden = false; $('hint3').textContent = t; clearTimeout(tm); tm = setTimeout(ui, 1800); };
+  const quiet = f => { busy = true; f(); busy = false; };
+  /* 畫面重畫時（換方向、換時段、電腦版拖完路線、重畫），把步驟對齊到目前的路線 */
+  window.say3 = r => {
+    route = r; if (busy) return; const s = r.length > 1;
+    if (s || r.length || A || B) { if (s && r.join() !== [A, B].join() && (r[0] !== A || r.at(-1) !== B)) open = false; A = r[0] || ''; B = s ? r.at(-1) : ''; }
+    pick = !A ? 'a' : !B ? 'b' : ''; cand = window.cand3 = ''; zoomed = false; M.classList.remove('near3');
+    if (s) { ways = waysOf(A, B); if (!ways.some(w => viaOf(w).join() === viaOf(r).join())) ways = [r, ...ways].slice(0, 4); }
+  };
+  window.ui3 = ui;
+  function choose(s) {
+    if (s === (pick === 'a' ? B : A)) return say(pick === 'a' ? '這站已經是終點，選別站' : '這站已經是起點，選別站');
+    if (pick === 'a') A = s; else B = s; cand = window.cand3 = ''; zoomed = false;
+    if (A && B) return go3.build([A, B]);
+    pick = A ? 'b' : 'a'; quiet(() => go3.one(A || B)); ui(); fly(home3());
+  }
+  /* 點步驟重選：先停在原本那一站，誤按的話再確認一次就回來了 */
+  function again(k) {
+    if (pick === k || k === 'b' && !A && !B) return; const old = k === 'a' ? A : B; if (k === 'a') A = ''; else B = '';
+    pick = k; cand = window.cand3 = old; zoomed = !!old; open = false; quiet(() => go3.one(A || B)); ui(); scrollTo({ top: 0, behavior: T3.calm ? 'auto' : 'smooth' }); fly(old ? look(old) : home3());
+  }
+  $('st1').onclick = () => again('a'); $('st2').onclick = () => again('b');
+  $('ok3').onclick = () => choose(cand);
+  $('full3').onclick = () => { cand = window.cand3 = ''; zoomed = false; ui(); fly(home3()); };
+  $('redo3').onclick = () => { $('clear').onclick(); fly(home3()); };
+  $('quick3').onclick = e => { const b = e.target.closest('[data-r]'); if (b) go3.build(b.dataset.r.split(',')); };
+  $('via3').onclick = e => {
+    if (e.target.closest('.vb')) { open = !open; ui(); return $('via3').querySelector('.vb').focus({ preventScroll: true }); }
+    const w = e.target.closest('[data-w]'); if (w) { open = false; const y = scrollY; go3.build(ways[+w.dataset.w]); scrollTo(0, y); $('via3').querySelector('.vb')?.focus({ preventScroll: true }); }
+  };
+
+  /* 地圖上的手勢：手機只用點的，上下滑就是捲動網頁 */
+  for (const n of ['pointerenter', 'pointerdown', 'touchstart', 'touchmove']) M.addEventListener(n, e => { if (small() && e.isTrusted) e.stopImmediatePropagation(); }, { capture: true, passive: true });
+  M.addEventListener('click', e => {
+    if (!small()) return; const near = l => l.map(n => { const q = n.dot.getBoundingClientRect(); return [Math.hypot(q.left + q.width / 2 - e.clientX, q.top + q.height / 2 - e.clientY), n]; }).sort((p, q) => p[0] - q[0])[0];
+    if (!pick) { const h = near(all.filter(n => n.g.classList.contains('in'))); return h && h[0] < 24 ? hvOn(h[1].g) : hvOff(); }
+    const [d, n] = near(all);
+    if (d > (zoomed ? 48 : 60)) { if (zoomed) { const v = T3.vbOf(M), k = M.clientWidth / v[2], [t, b] = room(); fly([v[0] + (e.clientX - M.clientWidth / 2) / k, v[1] + (e.clientY - M.getBoundingClientRect().top - (t + 44 + b - 66) / 2) / k, v[2], v[3]]); } return; }
+    if (n.name === (pick === 'a' ? B : A)) return say(pick === 'a' ? '這站已經是終點，選別站' : '這站已經是起點，選別站');
+    cand = window.cand3 = n.name; zoomed = true; ui(); labels(); fly(look(cand));
+  });
+  M.addEventListener('keydown', e => { const g = e.target.closest?.('.station'); if (!small() || !g || !pick || e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); e.stopImmediatePropagation(); cand = window.cand3 = g.getAttribute('aria-label'); zoomed = true; ui(); labels(); fly(look(cand)); }, true);
+  addEventListener('pointerdown', e => { if (small() && !e.target.closest('#map')) hvOff(); });
+
   /* 車站清單：打字搜尋，或點路線跳到那一段；選完起點接著選終點 */
   const D3 = document.createElement('dialog'); D3.className = 'sheet'; D3.setAttribute('aria-labelledby', 'sht');
   D3.innerHTML = `<div class="sh"><h3 id="sht"></h3><button type="button" class="shx" aria-label="關閉"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><input type="search" id="shq" placeholder="輸入站名" aria-label="輸入站名搜尋" autocomplete="off" enterkeyhint="search"><div class="shl">${Object.entries(LINE).map(([l, n]) => `<button type="button" data-l="${l}">${lnb(l)}${n.replace('線', '')}</button>`).join('')}</div></div><div class="shs"></div>`;
-  H0.append(D3); let K = 'pa';
+  H0.append(D3);
   const S3 = D3.querySelector('.shs'), Q = $('shq'), norm = t => t.trim().replace(/臺/g, '台').toUpperCase();
-  const bt = (s, b) => `<button type="button" data-s="${s}"${s === V[K] ? ' aria-current="true"' : ''}${K === 'pb' && s === V.pa ? ' disabled' : ''}>${b || ''}${s}</button>`;
+  const bt = (s, b) => `<button type="button" data-s="${s}"${s === (pick === 'b' ? A : B) ? ' disabled' : ''}>${b || ''}${s}</button>`;
   const list = () => {
-    const q = norm(Q.value), all = CODES;
-    if (q) { const h = [...new Set(all.filter(c => norm(N[c]).includes(q) || c.startsWith(q)).map(c => N[c]))].sort((a, b) => b.startsWith(q) - a.startsWith(q)); S3.innerHTML = h.length ? `<div class="shg">${h.map(s => bt(s, [...new Set(codes(s).map(line))].map(lnb).join(''))).join('')}</div>` : '<p class="sh0">找不到這個站名</p>'; }
-    else S3.innerHTML = Object.keys(LINE).map(l => `<section data-l="${l}"><h4>${lnb(l)}${LINE[l]}</h4><div class="shg">${all.filter(c => line(c) === l).map(c => bt(N[c])).join('')}</div></section>`).join('');
+    const q = norm(Q.value);
+    if (q) { const h = [...new Set(CODES.filter(c => norm(N[c]).includes(q) || c.startsWith(q)).map(c => N[c]))].sort((a, b) => b.startsWith(q) - a.startsWith(q)); S3.innerHTML = h.length ? `<div class="shg">${h.map(s => bt(s, [...new Set(codes(s).map(line))].map(lnb).join(''))).join('')}</div>` : '<p class="sh0">找不到這個站名</p>'; }
+    else S3.innerHTML = Object.keys(LINE).map(l => `<section data-l="${l}"><h4>${lnb(l)}${LINE[l]}</h4><div class="shg">${CODES.filter(c => line(c) === l).map(c => bt(N[c])).join('')}</div></section>`).join('');
     S3.scrollTop = 0;
   };
-  const open3 = k => { K = k; $('sht').textContent = `選擇${T[k]}`; Q.value = ''; list(); if (!D3.open) D3.showModal(); D3.querySelector('.shx').focus({ preventScroll: true }); };
-  $('byname').onclick = () => { V.pa = V.pb = ''; open3('pa'); };
-  Q.oninput = list;
+  const open3 = () => { $('sht').textContent = pick === 'b' ? '選擇終點站' : '選擇起點站'; Q.value = ''; list(); if (!D3.open) D3.showModal(); D3.querySelector('.shx').focus({ preventScroll: true }); };
+  $('byname').onclick = open3; Q.oninput = list;
   D3.onclick = e => {
     if (e.target === D3 || e.target.closest('.shx')) return D3.close();
     const l = e.target.closest('.shl button'), s = e.target.closest('[data-s]');
     if (l) { if (Q.value) { Q.value = ''; list(); } const g = S3.querySelector(`section[data-l="${l.dataset.l}"]`); S3.scrollTop += g.getBoundingClientRect().top - S3.getBoundingClientRect().top; }
-    if (s) { V[K] = s.dataset.s; if (K === 'pa') open3('pb'); else { D3.close(); slide(() => { $('sa').value = V.pa; $('sm').value = ''; $('sb').value = V.pb; $('sb').onchange(); }); } }
+    if (s) { choose(s.dataset.s); if (pick) open3(); else D3.close(); }
   };
-  addEventListener('resize', () => { if (innerWidth > 860 && D3.open) D3.close(); });
-  /* 浮窗換位置時，從原本的地方滑過去 */
-  const P = I.parentNode, slide = f => { if (innerWidth > 860) return f(); const a = P.getBoundingClientRect().top; f(); scrollTo(0, 0); P.getAnimations().forEach(q => q.cancel()); const b = P.getBoundingClientRect().top; if (!T3.calm) P.animate([{ transform: `translateY(${a - b}px)` }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.3,0,.1,1)' }); };
-  for (const i of ['example', 'clear']) { const f = $(i).onclick; $(i).onclick = () => slide(f); }
-  const M = $('map'), all = Object.values(nodes), X = all.map(n => n.x), Y = all.map(n => n.y), B = [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)], free = () => small() && !H0.classList.contains('done');
-  /* 開場鏡頭：上下剛好放進標題和小卡之間，左右超出的用拖的 */
-  const room = () => { const h = M.getBoundingClientRect(); return [H0.querySelector('.title').getBoundingClientRect().bottom - h.top + 14, P.offsetTop - 18]; };
-  const keep3 = v => { const k = M.clientWidth / v[2], [t, b] = room(), f = (c, lo, hi, half) => hi - lo <= 2 * half ? (lo + hi) / 2 : Math.max(lo + half, Math.min(hi - half, c)), x = f(v[0] + v[2] / 2, B[0], B[2], (M.clientWidth / 2 - 50) / k), y = f(v[1] + (t + b) / 2 / k, B[1], B[3], (b - t) / 2 / k); M.style.touchAction = (B[3] - B[1]) * k <= b - t + 1 ? 'pan-y' : 'none'; return [x - v[2] / 2, y - (t + b) / 2 / k, v[2], v[3]]; };
-  window.home3 = () => { const [t, b] = room(), k = Math.max(1.15, (b - t) / (B[3] - B[1])), c = nodes['台北車站'], W = M.clientWidth / k, H = M.clientHeight / k; return keep3([c.x + 25 - W / 2, c.y - (t + b) / 2 / k, W, H]); };
-  /* 手指畫路線：從最近的站開始，手指上方和小卡同時寫出目前到哪一站 */
-  const tipF = document.createElement('div'); tipF.className = 'fg3'; tipF.hidden = true; H0.append(tipF);
-  const nearest = (e, d) => { let b = null; for (const n of all) { const q = n.dot.getBoundingClientRect(), m = Math.hypot(q.left + q.width / 2 - e.clientX, q.top + q.height / 2 - e.clientY); if (m < d) { d = m; b = n; } } return b; };
-  let R3 = [], fin = null, pn = null, mo = 0;
-  const float = () => { const s = fin && (R3.at(-1) || fin.s); tipF.hidden = !s; if (!s) return; tipF.textContent = s; const h = H0.getBoundingClientRect(), w = tipF.offsetWidth; tipF.style.left = Math.max(8, Math.min(innerWidth - w - 8, fin.x - w / 2)) + 'px'; tipF.style.top = Math.max(8, fin.y - h.top - 92) + 'px'; };
-  window.say3 = r => { R3 = r; const e = $('say3'); e.innerHTML = r.length > 1 ? [r[0], ...legsOf(r).map(l => l.st.at(-1))].map(n => `<b>${n}</b>`).join(' → ') : r.length ? `從<b>${r[0]}</b>出發，拖到或點一下終點站` : '按住上車的站，拖到你的終點'; float(); };
-  const stop = e => e.stopImmediatePropagation(), slip = v => { mo = v; (function go() { if (Math.abs(mo) < .5) return; scrollBy(0, mo); mo *= .94; requestAnimationFrame(go); })(); };
-  M.addEventListener('pointerenter', e => { if (small()) stop(e); }, true);
-  M.addEventListener('touchstart', e => { if (!small()) return; mo = 0; if (!free()) return stop(e); if (fin) { e.preventDefault(); return stop(e); } if (e.touches.length > 1) { pn = null; return; } stop(e); if (nearest(e.touches[0], 18)) e.preventDefault(); }, { capture: true, passive: false });
-  M.addEventListener('pointerdown', e => {
-    if (!small() || !e.isTrusted) return; stop(e); if (!free() || fin || e.button > 0) return;
-    if (!e.isPrimary) { pn = null; return; } const n = nearest(e, 18);
-    if (n) { fin = { id: e.pointerId, x: e.clientX, y: e.clientY, s: n.name }; n.g.dispatchEvent(new PointerEvent('pointerdown', { pointerId: e.pointerId, clientX: e.clientX, clientY: e.clientY, bubbles: false, cancelable: true })); float(); }
-    else { pn = { id: e.pointerId, x: e.clientX, y: e.clientY, v: 0 }; M.fly = (M.fly || 0) + 1; M.classList.remove('flying'); }
-  }, true);
-  addEventListener('pointermove', e => {
-    if (fin && e.pointerId === fin.id) { fin.x = e.clientX; fin.y = e.clientY; return float(); }
-    if (!pn || e.pointerId !== pn.id || !free()) return; const v = T3.vbOf(M), k = M.clientWidth / v[2], dx = e.clientX - pn.x, dy = e.clientY - pn.y, w = keep3([v[0] - dx / k, v[1] - dy / k, v[2], v[3]]); pn.x = e.clientX; pn.y = e.clientY; T3.set(M, w);
-    pn.v = 0; if (M.style.touchAction === 'none') { const left = dy - (v[1] - w[1]) * k; if (Math.abs(left) > .5) { scrollBy(0, -left); pn.v = -left; } } // 地圖拖到底了，剩下的就捲動網頁
-  });
-  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (fin && e.pointerId === fin.id) { fin = null; tipF.hidden = true; } if (pn && e.pointerId === pn.id) { if (n === 'pointerup' && pn.v) slip(pn.v); pn = null; labels(); } });
-  M.addEventListener('touchend', e => { if (!free() || e.touches.length) return; const v = T3.vbOf(M), h = home3(); if (v[2] > h[2] * 1.001) T3.fly(M, h, 250, labels); else { T3.set(M, keep3(v)); labels(); } }); // 縮太小就彈回開場的大小
-  M.addEventListener('click', e => { if (!small() || free()) return; let b, d = 24; M.querySelectorAll('.station.in').forEach(g => { const q = g.querySelector('.dot').getBoundingClientRect(), m = Math.hypot(q.left + q.width / 2 - e.clientX, q.top + q.height / 2 - e.clientY); if (m < d) { d = m; b = g; } }); b ? hvOn(b) : hvOff(); });
-  addEventListener('pointerdown', e => { if (small() && !e.target.closest('#map')) hvOff(); });
-  addEventListener('resize', () => { if (!small()) M.style.touchAction = ''; });
-  say3([]); if (small()) { const go = () => { if (free() && !R3.length) { T3.set(M, home3()); labels(); } }; go(); document.fonts?.ready.then(go); }
+  let ww = innerWidth; addEventListener('resize', () => { if (innerWidth > 860 && D3.open) D3.close(); if (innerWidth !== ww) { ww = innerWidth; cand = window.cand3 = ''; zoomed = false; M.classList.remove('near3'); ui(); } });
+  ui(); document.fonts?.ready.then(() => { ui(); if (small() && pick && !zoomed) T3.fly(M, home3(), 0, labels); });
 }
 /* 站的感應範圍最多到隔壁站的一半，密集處才不會指到別站 */
 { const c = [...document.querySelectorAll('#map .station')].map(g => [g.querySelector('.hit'), +g.querySelector('.dot').getAttribute('cx'), +g.querySelector('.dot').getAttribute('cy')]);
