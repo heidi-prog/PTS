@@ -618,6 +618,20 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 .v3 .pin:not(.own) .tag::before,.v3 .pin:not(.own) .tag::after{top:calc(-1px - var(--s,0px));height:calc(12px + var(--s,0px));clip-path:polygon(0 0,10px var(--s,0px),10px 100%)}
 .v3 .pin:not(.own) .tag::after{clip-path:polygon(2.1px calc(1px + var(--s,0px)*.12),11px calc(1px + var(--s,0px)),100% calc(1px + var(--s,0px)),100% calc(11.6px + var(--s,0px)),11px calc(11.6px + var(--s,0px)*.93))}
 .v3 .pin.u:not(.own) .tag::before,.v3 .pin.u:not(.own) .tag::after{top:auto;bottom:calc(-1px - var(--s,0px))}
+/* 手機版「各線最擠」：地圖滿版固定，早、晚尖峰的數值各一張卡片，捲動時滑上來蓋在地圖上（電腦版照舊）；地圖載不到時退回列表 */
+.v3 .mc3{display:none}
+@media(max-width:860px){
+.v3 .pstk:not(:has(.peakmap[hidden])) .peakmap{height:100%}
+.v3 .pstk:not(:has(.peakmap[hidden])) :is(h3,.how,.topl){display:none}
+.v3 .pstk:not(:has(.peakmap[hidden])) .seg{position:absolute;top:12px;left:20px;margin:0}
+.v3 .pgap{height:auto;position:relative;z-index:2;padding:35vh 20px 45vh;pointer-events:none}
+.v3 .pgap .mc3{--ink:#262626;--paper:#fff;--soft:#62615d;--line:#cfcdc6;display:block;box-sizing:border-box;max-width:460px;margin:0 auto;padding:18px 18px 8px;background:#ececea!important;color:var(--ink);pointer-events:auto}
+.v3 .pgap .mc3+.mc3{margin-top:90vh}
+.v3 .peak .mc3 h3{margin:0 0 4px;color:var(--ink)}.v3 .peak .mc3 .how{margin:0 0 14px;font-size:14px;color:var(--soft)}
+.v3 .peak .mc3 h4{margin:0 0 8px;font-size:16px;line-height:24px;font-weight:700;color:var(--ink)}
+.v3 .peak .mc3 .topl{margin:0}.v3 .peak .mc3 .topl p{color:var(--ink)}
+.v3 .peak .pstk .seg{border:1px solid #737373}.v3 .peak .pstk .seg button{background:#171717!important;color:#fafafa!important;border-color:#737373}.v3 .peak .pstk .seg button[aria-pressed=true]{background:#fafafa!important;color:#171717!important}
+}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -655,7 +669,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 </head>
 <body class="dark v3">
 <header class="hero">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 12:44</p></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 13:06</p></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -1401,7 +1415,7 @@ window.GEO={"st":{"BL02":[121.43627,24.96687],"G01":[121.53763,24.95807],"G02":[
   }
   const small = () => box.clientWidth < 560;
   const wide = () => V ? { ...T3.cam($('map')), pitch: V.pitch, bearing: 0, padding: { left: 0 } } : ({ center: [121.53, 25.062], zoom: small() ? 9.6 : 10.5, pitch: V ? V.pitch : 0, bearing: 0 });
-  const near = () => ({ ...(V ? { padding: { left: small() ? 0 : 440 } } : {}), center: V ? small() ? [121.522, 25.063] : [121.524, 25.066] : small() ? [121.522, 25.053] : [121.527, 25.058], zoom: small() ? 11.65 : 12.6, pitch: V ? V.pitch : 55, bearing: V ? 20 : 35 });
+  const near = () => ({ ...(V ? { padding: { left: innerWidth <= 860 ? 0 : 440 } } : {}), center: V ? small() ? [121.522, 25.063] : [121.524, 25.066] : small() ? [121.522, 25.053] : [121.527, 25.058], zoom: small() ? 11.65 : 12.6, pitch: V ? V.pitch : 55, bearing: V ? 20 : 35 });
   function build() {
     mapboxgl.accessToken = TOKEN;
     map = new mapboxgl.Map({ container: box, style: `mapbox://styles/mapbox/${dark ? 'dark' : 'light'}-v11`, ...(V ? near() : wide()), scrollZoom: false, dragPan: false, dragRotate: false, touchZoomRotate: false, touchPitch: false, doubleClickZoom: false, boxZoom: false, keyboard: false, maxPitch: 65, minZoom: 9, maxZoom: 15, projection: 'mercator', locale: { 'TouchPanBlocker.Message': '用兩根手指移動地圖', 'NavigationControl.ZoomIn': '放大', 'NavigationControl.ZoomOut': '縮小', 'NavigationControl.ResetBearing': '轉回正北' } });
@@ -1433,8 +1447,15 @@ window.GEO={"st":{"BL02":[121.43627,24.96687],"G01":[121.53763,24.95807],"G02":[
   // 立體版：地圖固定在畫面上，往下捲過一半就換成傍晚，捲回去換回早上；只在跨過那條線時切換，按鈕仍可手動切
   if (V && $('pgap')) {
     const gap = $('pgap'); let side = 0;
-    if (small()) gap.parentNode.after($('top'));
-    addEventListener('scroll', () => { const r = gap.getBoundingClientRect(), s = r.top < innerHeight - r.height / 2 ? 1 : 0; if (s !== side) { side = s; pick(s); } }, { passive: true });
+    // 手機：地圖滿版固定，早、晚尖峰各一張卡片，隨捲動從下面滑上來蓋過地圖；早尖峰卡片快離開時，長條換成晚尖峰
+    const phone = () => innerWidth <= 860, rows = n => { const k = now; now = n; list(); const h = $('top').innerHTML; now = k; list(); return h; }, fig = gap.closest('.peak');
+    gap.innerHTML = ['早尖峰', '晚尖峰'].map((t, n) => `<div class="mc3">${n ? '' : `<h3>${fig.querySelector('h3').innerHTML}</h3><p class="how">${fig.querySelector('.how').innerHTML}</p>`}<h4>${t}</h4><ol class="topl">${rows(n)}</ol></div>`).join('');
+    const C = gap.children, line2 = () => 60 + (innerHeight - 60) * .3;
+    const press2 = $('peakt').onclick; $('peakt').onclick = e => { // 手機按早／晚尖峰：捲到那一段的開頭
+      const b = e.target.closest('button'); if (!b || !phone()) return press2(e); const n = [...$('peakt').children].indexOf(b);
+      scrollTo({ top: scrollY + (n ? C[0].getBoundingClientRect().bottom - line2() + 4 : gap.parentNode.getBoundingClientRect().top - 60), behavior: calm ? 'auto' : 'smooth' });
+    };
+    addEventListener('scroll', () => { const r = gap.getBoundingClientRect(), s = (phone() ? C[0].getBoundingClientRect().bottom < line2() : r.top < innerHeight - r.height / 2) ? 1 : 0; if (s !== side) { side = s; pick(s); } }, { passive: true });
   }
   // 快捲到時才載入地圖
   const soon = new IntersectionObserver(e => {
