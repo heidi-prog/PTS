@@ -540,8 +540,8 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 .v3 .hv3::after{top:calc(100% - 1px);height:12px;background:#000;clip-path:polygon(1px 0,11.6px 0,11.6px 1px,1px 9.9px)}
 .v3 .hv3.r::before,.v3 .hv3.r::after{left:auto;right:calc(var(--t,0px) - 1px);transform:scaleX(-1)}
 .v3 .hv3.d::before,.v3 .hv3.d::after{top:auto;bottom:100%;transform:scaleY(-1)}.v3 .hv3.d::after{bottom:calc(100% - 1px)}.v3 .hv3.d.r::before,.v3 .hv3.d.r::after{transform:scale(-1)}
-/* 塞滿車廂：多出來的45vh都留給100%的停留（搭配 合併.py J3R 的 .45） */
-.v3 .run{height:385vh}@media(max-width:860px){.v3 .run{height:345vh}}
+/* 塞滿車廂：多出來的110vh都留給100%的停留，五個人站定後畫面定格（搭配 合併.py J3R 的 1.1） */
+.v3 .run{height:450vh}@media(max-width:860px){.v3 .run{height:410vh}}
 /* 塞滿車廂：備註跟著固定畫面一起停住 */
 .v3 .carfig .hold figcaption{margin:24px 0 0}@media(max-width:860px){.v3 .carfig .hold figcaption{margin-top:16px}}
 @media(max-width:860px) and (max-height:700px){.v3 .carfig h2{margin-bottom:24px}}@media(max-width:860px) and (max-height:610px){.v3 .carfig h2{margin-bottom:10px}.v3 .carfig .hold figcaption{margin-top:8px}}
@@ -613,6 +613,11 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 .v3 .ln{width:24px;height:24px;line-height:24px;font-size:14px;vertical-align:1px}
 .v3 .pin .ln,.v3 .pk .ln,.v3 .mapbar .ln,.v3 .g8 .ln,.v3 .tip7 .ln,.v3 .mk3 .l1 .ln,.v3 .hv3 .ln,.v3 .sheet .ln{width:20px;height:20px;line-height:20px;font-size:12px;vertical-align:0}
 @media(max-width:860px){.v3 .pin .ln,.v3 .pk .ln{width:18px;height:18px;line-height:18px}}
+/* 排名圖的黑框讓開「第N擠」時，尖角跟著拉長，仍指著滑到的那一列 */
+.v3 .pin:not(.own) .tag{top:calc(-1px + var(--s,0px))}.v3 .pin.u:not(.own) .tag{top:auto;bottom:calc(-1px + var(--s,0px))}
+.v3 .pin:not(.own) .tag::before,.v3 .pin:not(.own) .tag::after{top:calc(-1px - var(--s,0px));height:calc(12px + var(--s,0px));clip-path:polygon(0 0,10px var(--s,0px),10px 100%)}
+.v3 .pin:not(.own) .tag::after{clip-path:polygon(2.1px calc(1px + var(--s,0px)*.12),11px calc(1px + var(--s,0px)),100% calc(1px + var(--s,0px)),100% calc(11.6px + var(--s,0px)),11px calc(11.6px + var(--s,0px)*.93))}
+.v3 .pin.u:not(.own) .tag::before,.v3 .pin.u:not(.own) .tag::after{top:auto;bottom:calc(-1px - var(--s,0px))}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -650,7 +655,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 </head>
 <body class="dark v3">
 <header class="hero">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 12:41</p></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 12:44</p></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -948,12 +953,13 @@ function spread(i) {
   const y = j => j < i ? j * k : j === i ? i * k + g : i * k + e + 2 * g + (j - i - 1) * k;
   box.querySelectorAll('g').forEach((r, j) => r.setAttribute('transform', `translate(0 ${y(j)}) scale(1 ${j === i ? e : k})`));
   const mid = j => (y(j) + (j === i ? e : k) / 2) / n * 100 + '%', f = box.querySelector('.frame');
-  f.style.top = y(i) / n * 100 + '%'; f.innerHTML = train(W[i][2]); box.querySelector('.tri').style.top = box.querySelector('.mine').style.top = mid(mine); $('pin').style.top = mid(i);
+  f.style.top = y(i) / n * 100 + '%'; f.innerHTML = train(W[i][2]); box.querySelector('.tri').style.top = mid(mine); if (i === mine) box.querySelector('.mine').style.top = mid(mine); $('pin').style.top = mid(i);
 }
 function apart(p, own, up) {
-  const m = p.parentNode.querySelector('.mine'), R = e => e.firstElementChild.getBoundingClientRect(); m.style.marginTop = ''; if (own) { p.textContent = ''; return; }
-  const b = R(m); let a = R(p); if (a.top > b.bottom + 4 || a.bottom < b.top - 4) return;
-  p.classList.toggle('u', up); a = R(p); if (a.bottom > p.closest('.panel').getBoundingClientRect().bottom - 4) { p.classList.add('u'); a = R(p); } const d = up ? Math.max(0, a.bottom + 4 - b.top) : Math.min(0, a.top - 4 - b.bottom); m.style.marginTop = d + 'px';
+  const m = p.parentNode.querySelector('.mine'), R = e => e.firstElementChild.getBoundingClientRect(), S = v => p.style.setProperty('--s', v + 'px'); S(0); if (own) { p.textContent = ''; return; }
+  const b = R(m), P = p.closest('.panel').getBoundingClientRect(); let a = R(p); if (a.top > b.bottom + 4 || a.bottom < b.top - 4) return;
+  const go = u => { p.classList.toggle('u', u); S(0); a = R(p); S(Math.max(0, u ? a.bottom + 4 - b.top : b.bottom + 4 - a.top)); a = R(p); return a.top >= P.top + 4 && a.bottom <= P.bottom - 4; };
+  if (!go(up)) go(!up);
 }
 function pin(i) {
   const r = W[i], own = i === mine, p = $('pin'); spread(i); p.classList.toggle('own', own); p.classList.toggle('u', i > W.length * .6);
@@ -1292,7 +1298,7 @@ function fill(v) {
 };
 /* 固定住畫面，捲動決定載客率：20% 開始，捲到底是 100%；頭尾各留一小段不動 */
 function board() {
-  const r = $('run').getBoundingClientRect(), way = r.height - $('run').firstChild.offsetHeight - innerHeight * .45, q = (60 - r.top) / way;
+  const r = $('run').getBoundingClientRect(), way = r.height - $('run').firstChild.offsetHeight - innerHeight * 1.1, q = (60 - r.top) / way;
   fill(Math.round(21 + 79 * Math.min(1, Math.max(0, (q - .16) / .74))));
 }
 addEventListener('scroll', board, { passive: true }); addEventListener('resize', board); board();
