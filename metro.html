@@ -605,7 +605,7 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 @media(min-width:861px){.v3 .stick.two .mapbar{left:460px;padding-left:10px}}
 @media(max-width:860px){.v3 .stick.two .mapbar{left:0;padding-left:14px}}
 /* 捲動時版面不動：說明和左邊數字的高度都固定 */
-.v3 .carfig .hold #gap{visibility:hidden}.v3 .one3 .cm text{fill:#fafafa;font-weight:700}@media(max-width:860px){.v3 .carfig #out em{min-height:1.5em}}
+.v3 .carfig .hold #gap{visibility:hidden}.v3 .one3 .cm text{fill:#fafafa;font-weight:400}@media(max-width:860px){.v3 .carfig #out em{min-height:1.5em}}
 @media(max-width:860px){.v3 .carfig #out:not(:has(span:nth-of-type(3)))::after{content:'\00a0';display:block;font-size:27px;line-height:1.3}}@media(max-width:385px){.v3 .carfig #out:not(:has(span:nth-of-type(3)))::after{font-size:22px}}@media(max-width:345px){.v3 .carfig #out:not(:has(span:nth-of-type(3)))::after{font-size:20px}}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
@@ -644,7 +644,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 </head>
 <body class="dark v3">
 <header class="hero">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 12:08</p></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 12:26</p></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -1655,7 +1655,7 @@ const TB = () => { const t = document.querySelector('.title'), k = t.querySelect
   const svg = box.firstElementChild, tileEl = svg.querySelector('.tile'), g = [], sh = [];
   svg.querySelectorAll('.pp').forEach(e => g[e.dataset.i] = e); svg.querySelectorAll('.sh').forEach(e => sh[e.dataset.i] = e);
   const still = matchMedia('(prefers-reduced-motion:reduce)');
-  let now = 0, goal = 0, bar = 100, barGoal = 100, raf = 0, t0 = 0, K = 5, LY = 400, TMAX = 1e4; // K：1px 等於幾個單位；LY：文字中線；TMAX：文字起點最右可以到哪
+  let now = 0, goal = 0, bar = 100, barGoal = 100, raf = 0, t0 = 0, LY = 400; // LY：直線的下端
   function draw() {
     ruler();
     SLOT.forEach(([, u, v], i) => {
@@ -1667,10 +1667,8 @@ const TB = () => { const t = document.querySelector('.title'), k = t.querySelect
   function ruler() { // 白條貼著地板左下邊，從左邊的角開始量，一條邊是 100 公分
     const e = bar - 50;
     svg.querySelector('.gap3').setAttribute('d', `M${pt(-50, 58)}L${pt(e, 58)}`); svg.querySelector('.end3').setAttribute('d', `M${pt(-50, 54)}L${pt(-50, 62)}M${pt(e, 54)}L${pt(e, 62)}`);
-    // 引線從線段正中間往下，再往右接文字；靠近右邊放不下時，文字停住、橫線變短
-    const m = bar / 2 - 50, x = X(m, 58), tx = Math.min(x + 20 * K, TMAX);
-    svg.querySelector('.ld').setAttribute('d', `M${x.toFixed(1)} ${Y(m, 58).toFixed(1)}V${LY.toFixed(1)}H${(tx - 6 * K).toFixed(1)}`);
-    svg.querySelector('.tl').setAttribute('transform', `translate(${tx.toFixed(1)} 0)`);
+    const m = bar / 2 - 50, x = X(m, 58).toFixed(1); // 直線從線段正中間往下接到文字，只有線會移動，文字固定
+    svg.querySelector('.ld').setAttribute('d', `M${x} ${Y(m, 58).toFixed(1)}V${LY.toFixed(1)}`);
   }
   function tick(t) { // 捲動給目標值，畫面平順追上去
     const dt = Math.min(50, t - t0 || 16); t0 = t; const z = 1 - Math.exp(-dt / 130); now += (goal - now) * z; bar += (barGoal - bar) * z;
@@ -1682,10 +1680,10 @@ const TB = () => { const t = document.querySelector('.title'), k = t.querySelect
     const w = svg.clientWidth, h = svg.clientHeight; if (!w || !h) return;
     const k = Math.max(1180 / w, 1735 / h), px = innerWidth > 860 ? 14 : 12, f = px * k, d = Math.round(barGoal);
     svg.classList.toggle('on3', barGoal < 100);
-    const lim = (Math.min(w / 2 + 14, 125)) * k, two = lim - px * 11.6 * k < X(0, 58) + 12 * k; // 最寬的時候也放得下才排一行
+    const x0 = X(-50, 62), two = x0 / k + px * 11.6 > Math.min(w / 2 + 14, 125); // 文字從尺的左端開始；放不下才分兩行
     const L = barGoal >= 100 ? null : two ? ['人與人平均相距', `約${d}公分`] : [`人與人平均相距約${d}公分`], key = L + '|' + f + '|' + w; if (key === said) return; said = key;
-    K = k; LY = Y(58, 50) + f * 1.9; TMAX = lim - px * (two ? 7 : 11.6) * k;
-    if (L) TL.innerHTML = L.map((t, i) => `<tspan x="0" y="${(LY + f * (.36 + i * 1.35)).toFixed(1)}">${t}</tspan>`).join('');
+    const y = Y(58, 50) + f * 1.9; LY = y - f * .5 - 5 * k;
+    if (L) TL.innerHTML = L.map((t, i) => `<tspan x="${x0.toFixed(1)}" y="${(y + f * (.36 + i * 1.35)).toFixed(1)}">${t}</tspan>`).join('');
     TL.setAttribute('font-size', f); TR.setAttribute('font-size', f); TR.setAttribute('y', f * 1.1);
     TR.setAttribute('transform', `translate(${pt(64, 0)}) matrix(.855 -.518 .855 .518 0 0)`); ruler();
   }
