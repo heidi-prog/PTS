@@ -885,6 +885,15 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 /* 矮的手機：標題和車廂之間留出「坐著的人／站著的人」標示的高度，不壓到標題；最矮的把車廂和數字之間的空白收回來 */
 @media(max-width:860px) and (max-height:700px){.v3 .carfig .hold h2{margin-bottom:40px!important}}
 @media(max-width:860px) and (max-height:610px){.v3 .carfig .hold .one{margin-top:-16px}}
+/* 一平方公尺：「高度擁擠」固定在100%時的位置，數字變寬也不會推著它跑 */
+@media(min-width:861px){.v3 .carfig .out .lv-now{min-width:144px}}
+/* 列車地圖上方：第一行是時間＋路線，日期放時間下方；平日／假日並排時沒有日期，第一行位置不變 */
+.v3 .stick .mapbar{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:0 12px!important;padding-bottom:8px}
+.v3 .mapbar>span{display:contents}.v3 .mapbar br{display:none}.v3 #mapclock{grid-area:1/1}.v3 #mapway{grid-area:1/2}.v3 #mapday{grid-area:2/1/3/3;line-height:20px}
+.v3 .stick.two .mapbar{padding-bottom:4px}
+@media(max-width:860px){.v3 .stick .mapbar{gap:0 8px!important}}
+/* 手機版：路網還在縮小時只有線，縮好了站點和站名才淡入 */
+@media(max-width:860px){.v3 .op3.z3 #map :is(.dots,.labels){opacity:0;transition-duration:.3s}}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -923,7 +932,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body class="dark v3">
 <script>window.M3=()=>{const d=document.documentElement,w=d.clientWidth,m=w>=1280?(w-1224)/2:24;d.style.setProperty("--m",m+"px");return m};M3();addEventListener("resize",M3)</script>
 <header class="hero op3">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 17:55</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 18:05</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -950,7 +959,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <p>在方小姐和簡小姐等車時的龍山寺、江子翠站，則是幾乎班班列車進站都紅通通。</p>
 <figure class="wide peak"><div class="pwrap"><div class="pstk"><div class="peakmap" id="peakmap" role="img" aria-label="台北地圖，各線最擠的車站立起長條，長條越高擁擠度越高；數字見下方列表"></div><div class="pcard"><h3>各線最擠的車站</h3>
 <div class="seg" id="peakt" role="group" aria-label="時段"><button type="button" aria-pressed="true">早尖峰</button><button type="button" aria-pressed="false">晚尖峰</button></div>
-<ol class="topl" id="top"></ol></div></div><div class="pgap" id="pgap"></div></div><figcaption>資料來源：台北捷運 • 資料蒐集時間：2026/6/1-6/30<br>*註1：方向標註以6月時各線終點站為主，淡水信義線起站／尾站已自象山站延長至廣慈／奉天宮站。<br>*註2：為排除偶然特殊狀況，表上車站／方向皆在6月每日早、晚尖峰擁擠度前5名中有10筆以上資料。</figcaption></figure>
+<ol class="topl" id="top"></ol></div></div><div class="pgap" id="pgap"></div></div><figcaption>註：數據為各線2026年6月平日早、晚尖峰的最高擁擠度，已排除偶然特殊狀況。淡水信義線以當時的終點站象山為準。<br>資料來源：北捷、OpenStreetMap</figcaption></figure>
 <p>對此，北捷另外向《公視新聞網》提供6月每日各線早、晚尖峰的前5名列車離站前擁擠度。文湖線中山國中站在平日傍晚、往動物園方向的車廂擁擠度最高、已達99.9%，相當於每節車廂有87至100人，且6月單月該站就有14班列車載客率超過99%。</p>
 <p>第二擠的板南線中，平日早晨往南港展覽館方向的龍山寺站最擁擠，載客率可達97.8%，等同每車廂承載約273人、每平方公尺有4.86人。</p>
 <p>「這些反覆出現在每天前5名的站點和方向，可能是穩定的瓶頸。」曾在北捷任職的陽明交通大學運輸與物流管理系教授兼系主任胡守任表示，在這份資料中，龍山寺、民權西路、中山國中、大橋頭等數站，尖峰時段頻繁出現紅色等級以上擁擠度，反映北捷尖峰擁擠問題確實存在。</p>
@@ -1012,7 +1021,7 @@ window.LINE_={R:'#e3002c',BL:'#0072ba',BR:'#b0772a',G:'#008659',O:'#f5b71c'};
 // 立體版一開始就顯示的站名：[dx, dy, 對齊]，單位是螢幕像素
 window.LABEL={'淡水':[0,-12,'middle'],'北投':[12,4,'start'],'士林':[12,4,'start'],'蘆洲':[0,-12,'middle'],'迴龍':[0,-12,'middle'],'頂埔':[12,4,'start'],'板橋':[12,10,'start'],'江子翠':[0,22,'middle'],'新店':[12,5,'start'],'南勢角':[12,4,'start'],'動物園':[12,4,'start'],'廣慈／奉天宮':[12,4,'start'],'松山':[12,4,'start'],'南港展覽館':[-2,-13,'end'],'台北車站':[-11,4,'end'],'忠孝復興':[10,16,'start'],'古亭':[-11,4,'end'],'民權西路':[-11,-6,'end'],'內湖':[0,-12,'middle'],'大直':[0,-12,'middle'],'景安':[-11,4,'end'],'東門':[8,18,'start'],'西門':[-12,4,'end'],'南京復興':[12,4,'start'],'大坪林':[12,4,'start']};
 // 各線最擠車站的名牌左右挪幾 px：[站號, 電腦（觸控）, 手機, 電腦（滑鼠，只標百分比時；沒寫是 0）]
-window.AT3={BR:[[['BR11',0,9]],[['BR12',-14,-32]]],BL:[[['BL10',0,-4]],[['BL15',12,18,7]]],O:[[['O50',0,0]],[['O12',-10,-18]]],R:[[['R14',-4,-13],['R13',22,23,17]],[['R12',-21,-14],['R11',29,29,16]]],G:[[['G15',0,0]],[['G16',8,8,11]]]};
+window.AT3={BR:[[['BR11',0,9]],[['BR12',-14,-32]]],BL:[[['BL10',0,-4]],[['BL15',12,18,7]]],O:[[['O50',0,0]],[['O12',-10,-18]]],R:[[['R14',-4,-13],['R13',22,23,17]],[['R12',-21,-14],['R11',29,29,16]]],G:[[['G15',0,0]],[['G08',0,0]]]};
 
 Object.assign(window.LINE_,{R:'#f0475f',BL:'#3b9be0',BR:'#c08a45',G:'#27b07c',O:'#f5b71c'});
 
@@ -1454,7 +1463,7 @@ let cur = null, vb = null, anim = 0;
 tracksInto(G(svg, 'lines'));
 function frameOf(s) { // 路段的範圍，配合畫面比例
   const p = s.show.map(c => xy[c]), xs = p.map(q => q[0]), ys = p.map(q => q[1]), W = svg.clientWidth || 700, H = svg.clientHeight || 600, sm = small(), two = id === 'e';
-  const px = sm ? 50 : 70, top = two ? sm ? 100 : 136 : sm ? 74 : 92, bot = sm ? deck3(stick) : two ? 118 : 64;
+  const px = sm ? 50 : 70, top = two ? sm ? 100 : 136 : sm ? innerWidth < 350 && s.l === 'BR' ? 84 : 100 : 92, bot = sm ? deck3(stick) : two ? 118 : 64;
   const x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, dark = document.body.classList.contains('dark') && !sm, wide = two && svg.id === 'map2', card = svg.id === 'map3' ? 0 : dark ? M3() + 416 : 0, room = (wide ? $('map3').clientWidth : W - card) - (dark ? M3() : 0), h = Math.max(...ys) - y, z = Math.min((room - px * 2) / Math.max(w, 1), (H - top - bot) / Math.max(h, 1), V3 ? 8 : 4.2);
   return [x + w / 2 - (card + room / 2 + (V3 && two && sm ? 18 : 0)) / z, y + h / 2 - (H + top - bot) / z / 2, W / z, H / z];
 }
@@ -1593,7 +1602,7 @@ const JUNE = [
   ['BL', ['8:15–8:30', '龍山寺', '南港展覽館', 97.8], ['18:15–18:30', '忠孝復興', '頂埔', 92.3]],
   ['O', ['8:15–8:30', '三重國小', '南勢角', 94.8], ['18:30–18:45', '大橋頭', '迴龍／蘆洲', 87.8]],
   ['R', ['8:15–8:30', '民權西路、圓山', '象山*', 93.5], ['18:15–18:30', '中山', '淡水', 91, ['雙連', 88.2, 'R12']]],
-  ['G', ['8:30–8:45', '松江南京', '松山', 90.3], ['18:15–18:30', '南京復興', '新店', 82.3]],
+  ['G', ['8:30–8:45', '松江南京', '松山', 90.3], ['', '台電大樓', '新店', 83.5]],
 ];
 
 /* 3. 一節車廂站多少人：全車 6 節、座位 352 個、可站立 264 平方公尺、滿載 1672 人。
@@ -1982,7 +1991,18 @@ const EDGE = () => document.querySelector('.hero .map').getBoundingClientRect().
   window.top3 = () => 60;
   /* 手機版第一幕：標題在上、路網在中間、文字從路網下方開始，先露出前幾行；兩幕用同一個鏡頭，路網不會跳。矮螢幕至少留 130 給路網 */
   const top3 = () => { const u = T0.querySelector('.upd'); return small() && u ? u.getBoundingClientRect().bottom - T0.getBoundingClientRect().top : 0; };
-  window.home3 = () => { const [t, b] = room(); if (!H0.classList.contains('pk3')) return T3.box(M, all.map(n => [n.x, n.y]), [Math.max(t + 44, Math.min(top3() + 34, b - 154)), 30, M.clientHeight - b + 24, 30]); return T3.box(M, all.map(n => [n.x, n.y]), [t + (H0.classList.contains('pk3') ? 24 : 44), 30, M.clientHeight - b + (H0.classList.contains('pk3') ? 62 : 24), 30]); };
+  const full3 = () => { const [t, b] = room(); if (!H0.classList.contains('pk3')) return T3.box(M, all.map(n => [n.x, n.y]), [Math.max(t + 44, Math.min(top3() + 34, b - 154)), 30, M.clientHeight - b + 24, 30]); return T3.box(M, all.map(n => [n.x, n.y]), [t + (H0.classList.contains('pk3') ? 24 : 44), 30, M.clientHeight - b + (H0.classList.contains('pk3') ? 62 : 24), 30]); };
+  /* 手機版：第一幕路網先放大（ZOOM 倍、以市中心為準，四周裁切沒關係），文字捲到快結束時跟著捲動慢慢縮小到整個路網；已經在選站就不動鏡頭 */
+  const ZOOM = 1.7, idle = () => small() && !H0.classList.contains('done') && !Q.length && !cand;
+  const prog = () => { const v = innerHeight, q = Math.min(1, Math.max(0, (v * .46 - T0.getBoundingClientRect().bottom) / (v * .42))); return q * q * (3 - 2 * q); };
+  window.home3 = () => {
+    const to = full3(), q = idle() ? prog() : 1; if (q === 1) return to;
+    const c = nodes['忠孝新生'], W = to[2] / ZOOM, H = to[3] / ZOOM, r = M.getBoundingClientRect(), y = (top3() + innerHeight * .62) / 2 / r.height, from = [c.x - W / 2, c.y - H * y, W, H];
+    const w = W * ZOOM ** q, h = H * ZOOM ** q, g = (w - W) / (to[2] - W); return [from[0] + (to[0] - from[0]) * g, from[1] + (to[1] - from[1]) * g, w, h];
+  };
+  let q0 = -1; const zoom3 = () => { const q = idle() ? prog() : 1; H0.classList.toggle('z3', q < .97); if (!idle() || q === q0) return; q0 = q; M.fly = (M.fly || 0) + 1; M.classList.remove('flying'); T3.set(M, home3()); if (q === 1 || q === 0) labels(); };
+  addEventListener('scroll', zoom3, { passive: true });
+  addEventListener('resize', zoom3); requestAnimationFrame(zoom3);
   const look = (s, k = 2.9) => { const [t, b] = room(), n = nodes[s], W = M.clientWidth / k, H = M.clientHeight / k; return [n.x - W / 2, n.y - (t + b - 34) / 2 / k, W, H]; };
   const fly = to => { M.classList.toggle('near3', zoomed); T3.fly(M, to, 450, labels); };
 
