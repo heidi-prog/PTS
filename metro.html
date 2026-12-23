@@ -597,17 +597,15 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#141416;color:
 @media(max-width:860px){.v3 .steps{background:#171717}.v3 .steps .card{--ink:#fafafa;--paper:#171717;--bg:#171717;--soft:#a1a1a1;--line:#404040;background:none;color:#fafafa;color-scheme:dark}.v3 .steps .card p:not(.how,.src){color:#fafafa}}
 /* 一平方公尺：文字靠左，高度固定；距離的白條畫在地板邊上，一條邊是100公分 */
 .v3 .carfig .one p{text-align:left;margin-left:0;margin-right:0}.v3 .carfig #gap{height:28px;min-height:0;font-size:15px;line-height:22px}
-.v3 .gl{display:block;font-weight:700;white-space:nowrap}
-@media(max-width:860px){.v3 .carfig #gap{font-size:14px;line-height:20px;height:46px}.v3 .gl{white-space:normal;word-break:keep-all}}@media(max-width:345px){.v3 .carfig #gap{font-size:13px}}
+@media(max-width:860px){.v3 .carfig #gap{font-size:14px;line-height:20px;height:46px}}@media(max-width:345px){.v3 .carfig #gap{font-size:13px}}
 @media(max-width:860px) and (max-height:700px){.v3 .carfig .hold .one svg{height:min(268px,calc(100vh - 420px));height:min(268px,calc(100svh - 420px))}.v3 .carfig .hold figcaption{font-size:12px;line-height:17px;margin-top:8px}}
 @media(max-width:345px) and (max-height:700px){.v3 .carfig h2{font-size:18px}}
-.v3 .one3 .cm path{fill:none;stroke:#fafafa;stroke-width:1.5px;vector-effect:non-scaling-stroke}.v3 .one3 .cm .gap3{stroke-width:5px}
+.v3 .one3 .cm path{fill:none;stroke:#fafafa;stroke-width:1.5px;vector-effect:non-scaling-stroke}.v3 .one3 .cm .gap3{stroke-width:2px}.v3 .one3 .cm .ld{stroke-width:1px}.v3 .one3 .lf{opacity:0;transition:opacity .25s}.v3 .one3.on3 .lf{opacity:1}
 /* 兩張地圖並排時，時鐘黑底的左緣和下方標題黑底切齊；字的位置不動 */
 @media(min-width:861px){.v3 .stick.two .mapbar{left:460px;padding-left:10px}}
 @media(max-width:860px){.v3 .stick.two .mapbar{left:0;padding-left:14px}}
-.v3 .hold .one .gk{display:inline-block;width:20px!important;height:14px!important;margin-right:6px;vertical-align:-1px;fill:none;stroke:#fafafa}
 /* 捲動時版面不動：說明和左邊數字的高度都固定 */
-.v3 .carfig .hold #gap{box-sizing:border-box;padding-top:6px}@media(max-width:860px){.v3 .carfig #out em{min-height:1.5em}}
+.v3 .carfig .hold #gap{visibility:hidden}.v3 .one3 .cm text{fill:#fafafa;font-weight:700}@media(max-width:860px){.v3 .carfig #out em{min-height:1.5em}}
 @media(max-width:860px){.v3 .carfig #out:not(:has(span:nth-of-type(3)))::after{content:'\00a0';display:block;font-size:27px;line-height:1.3}}@media(max-width:385px){.v3 .carfig #out:not(:has(span:nth-of-type(3)))::after{font-size:22px}}@media(max-width:345px){.v3 .carfig #out:not(:has(span:nth-of-type(3)))::after{font-size:20px}}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
@@ -646,7 +644,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 </head>
 <body class="dark v3">
 <header class="hero">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 11:53</p></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-23 12:08</p></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -980,7 +978,7 @@ const L = route.length > 1 ? legsOf(route) : []; // 一行站名，下面用各�
     $('res').innerHTML = `<p class="k">${span(at)}出發，這趟路最擠的一站</p><p class="w${w.s.length > 4 ? ' long' : ''}" style="--c:${SIGN[w.l]};--t:${w.l === 'O' ? '#111' : '#fff'}"><b>${w.s}</b><small aria-label="${LINE[w.l]}往${toward(w.c, w.d)}">→${toward(w.c, w.d)}</small></p>
       
       <div class="two-col"><section class="tm"><p class="k">${per === 'am' ? '早上' : '傍晚'}幾點出發？</p><div class="times" id="times">${opt.map(([m, x]) => `<button type="button" data-m="${m}" aria-pressed="${m === at}" aria-label="${span(m)}出發，最擠的一班${x ? words(x.r[2]) : '沒有紀錄'}"><b>${span(m)}</b>${x ? train(x.r[2]) : ''}</button>`).join('')}</div><p class="tk">該時段最擠的班次，顏色代表車廂擁擠度，最左格為第1節車廂</p></section><section class="rk"><p class="k">在全路網排第幾？</p>${ladder(w)}</section></div>
-      <details class="est"><summary aria-label="名次怎麼算？" title="名次怎麼算？"><i aria-hidden="true">i</i></summary><div class="pop"><p><b>擁擠車站排名算法：</b><br>每站同一時段中，各取最擠的一班車進行比較，擁擠度達紅色車廂越多，排名越靠前，同站的不同方向分開計算。擁擠度以9月3日（週四）的紀錄為例計算。</p></p></div></details>`;
+      <details class="est"><summary aria-label="名次怎麼算？" title="名次怎麼算？"><i aria-hidden="true">i</i></summary><div class="pop"><p><b>擁擠車站排名算法：</b><br>每站、每方向同一時段中，各取最擠的一班車進行比較，擁擠度達紅色車廂越多，排名越靠前，轉乘時間以4分鐘估算。擁擠度以2026/9/3（週四）的紀錄為例計算。</p></p></div></details>`;
     fitSign(); if (V3) mark3(L, w);
     pin(mine);
   }
@@ -1270,9 +1268,8 @@ function square(p1, l) {
     + (per >= 1 ? `<path d="M42 382H${42 + 180 / Math.sqrt(per)}" stroke="var(--ink)" stroke-width="8"/>` : '');
   $('one').setAttribute('aria-label', `1平方公尺站${per}人`);
   $('gap').innerHTML = per >= 1 ? `<b>人與人相距約${cm}公分</b>` : '<b>1平方公尺站不到1人</b>';
-  if (V3) { // 立體版：和周圍的人的平均距離，超過 100 公分就只寫地板寬度
-    const v = per ? 100 / Math.sqrt(per) - 33.65 : 100, k = '<svg class="gk" viewBox="0 0 20 14" aria-hidden="true"><path d="M2 3L18 11" stroke-width="4"/><path d="M4 0L0 6M20 8L16 14" stroke-width="1.5"/></svg>';
-    $('gap').innerHTML = `<span class="gl">${k}${v < 100 ? `和周圍的人<wbr>平均相距約${Math.round(v)}公分` : '地板寬100公分'}</span>`;
+  if (V3) { // 立體版：距離寫在地板邊上（一平方插圖.js），這一行不用
+    $('gap').textContent = '';
   }
 }
 let load = 0;
@@ -1654,11 +1651,11 @@ const TB = () => { const t = document.querySelector('.title'), k = t.querySelect
   box.insertAdjacentHTML('afterbegin', `<svg class="one3" viewBox="-590 -1375 1180 1735" role="img"><path class="tile" d="${tile}${lines}"/>`
     + depth.map(i => `<ellipse class="sh" data-i="${i}" rx="150" ry="78" fill="#000" opacity="0"/>`).join('')
     + depth.map(i => `<g class="pp" data-i="${i}" opacity="0"><image href="${IMG[SLOT[i][0]]}" x="-266.7" y="-1160" width="533.3" height="1280"/></g>`).join('')
-    + `<g class="cm"><path class="gap3"/><path class="end3"/></g></svg>`);
+    + `<g class="cm"><g class="lf"><path class="gap3"/><path class="end3"/><path class="ld"/><text class="tl"></text></g><path d="M${pt(58, 50)}L${pt(58, -50)}M${pt(54, 50)}L${pt(62, 50)}M${pt(54, -50)}L${pt(62, -50)}"/><text class="tr3" text-anchor="middle">100公分</text></g></svg>`);
   const svg = box.firstElementChild, tileEl = svg.querySelector('.tile'), g = [], sh = [];
   svg.querySelectorAll('.pp').forEach(e => g[e.dataset.i] = e); svg.querySelectorAll('.sh').forEach(e => sh[e.dataset.i] = e);
   const still = matchMedia('(prefers-reduced-motion:reduce)');
-  let now = 0, goal = 0, bar = 100, barGoal = 100, raf = 0, t0 = 0;
+  let now = 0, goal = 0, bar = 100, barGoal = 100, raf = 0, t0 = 0, K = 5, LY = 400, TMAX = 1e4; // K：1px 等於幾個單位；LY：文字中線；TMAX：文字起點最右可以到哪
   function draw() {
     ruler();
     SLOT.forEach(([, u, v], i) => {
@@ -1670,16 +1667,33 @@ const TB = () => { const t = document.querySelector('.title'), k = t.querySelect
   function ruler() { // 白條貼著地板左下邊，從左邊的角開始量，一條邊是 100 公分
     const e = bar - 50;
     svg.querySelector('.gap3').setAttribute('d', `M${pt(-50, 58)}L${pt(e, 58)}`); svg.querySelector('.end3').setAttribute('d', `M${pt(-50, 54)}L${pt(-50, 62)}M${pt(e, 54)}L${pt(e, 62)}`);
+    // 引線從線段正中間往下，再往右接文字；靠近右邊放不下時，文字停住、橫線變短
+    const m = bar / 2 - 50, x = X(m, 58), tx = Math.min(x + 20 * K, TMAX);
+    svg.querySelector('.ld').setAttribute('d', `M${x.toFixed(1)} ${Y(m, 58).toFixed(1)}V${LY.toFixed(1)}H${(tx - 6 * K).toFixed(1)}`);
+    svg.querySelector('.tl').setAttribute('transform', `translate(${tx.toFixed(1)} 0)`);
   }
   function tick(t) { // 捲動給目標值，畫面平順追上去
     const dt = Math.min(50, t - t0 || 16); t0 = t; const z = 1 - Math.exp(-dt / 130); now += (goal - now) * z; bar += (barGoal - bar) * z;
     if (Math.abs(goal - now) < .002) now = goal; if (Math.abs(barGoal - bar) < .05) bar = barGoal; draw(); raf = now === goal && bar === barGoal ? 0 : requestAnimationFrame(tick);
   }
-  const fit = () => { const h = old.getBoundingClientRect().height; if (!h) return; svg.style.height = h + 'px'; };
+  // 右邊的 100公分 平躺在地板平面上；左邊的尺、引線和文字一起出現（距離小於 100 公分時）
+  const TL = svg.querySelector('.tl'), TR = svg.querySelector('.tr3'); let said = '';
+  function label() {
+    const w = svg.clientWidth, h = svg.clientHeight; if (!w || !h) return;
+    const k = Math.max(1180 / w, 1735 / h), px = innerWidth > 860 ? 14 : 12, f = px * k, d = Math.round(barGoal);
+    svg.classList.toggle('on3', barGoal < 100);
+    const lim = (Math.min(w / 2 + 14, 125)) * k, two = lim - px * 11.6 * k < X(0, 58) + 12 * k; // 最寬的時候也放得下才排一行
+    const L = barGoal >= 100 ? null : two ? ['人與人平均相距', `約${d}公分`] : [`人與人平均相距約${d}公分`], key = L + '|' + f + '|' + w; if (key === said) return; said = key;
+    K = k; LY = Y(58, 50) + f * 1.9; TMAX = lim - px * (two ? 7 : 11.6) * k;
+    if (L) TL.innerHTML = L.map((t, i) => `<tspan x="0" y="${(LY + f * (.36 + i * 1.35)).toFixed(1)}">${t}</tspan>`).join('');
+    TL.setAttribute('font-size', f); TR.setAttribute('font-size', f); TR.setAttribute('y', f * 1.1);
+    TR.setAttribute('transform', `translate(${pt(64, 0)}) matrix(.855 -.518 .855 .518 0 0)`); ruler();
+  }
+  const fit = () => { const h = old.getBoundingClientRect().height; if (!h) return; svg.style.height = h + 'px'; label(); };
   window.ONE3 = (per, l) => {
     goal = Math.min(5, per); tileEl.style.stroke = `var(--l${l})`;
     barGoal = Math.min(100, per > 0 ? 100 / Math.sqrt(per) - 33.65 : 100); // 和周圍的人的平均距離；人少時超過 100 就停在整條邊。33.65 同 合併.py
-    svg.setAttribute('aria-label', `1平方公尺的地板上站${per.toFixed(1)}人`);
+    label(); svg.setAttribute('aria-label', `1平方公尺的地板上站${per.toFixed(1)}人` + (barGoal < 100 ? `，人與人平均相距約${Math.round(barGoal)}公分` : ''));
     if (still.matches) { now = goal; bar = barGoal; draw(); } else if (!raf) { t0 = 0; raf = requestAnimationFrame(tick); }
   };
   new ResizeObserver(fit).observe(box); fit();
