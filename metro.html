@@ -1419,6 +1419,19 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 /* 12/24 「你搭的捷運，哪站最擠？」字級和步驟標題（在地圖上點選起點）一樣：手機 18、電腦 20，行高 28 */
 @media(max-width:860px){.v3 .op3>.lead3.lead3 .q3{font-size:18px;line-height:28px}.v3 .op3>.lead3 .dn3{margin:-2px 0}}
 @media(min-width:861px){.v3 .title>.lead3.lead3 .q3{font-size:20px;line-height:28px}.v3 .title>.lead3 .dn3{margin:-4px 0}}
+/* 12/24 對齊「專題特製頁」視覺規範：內文 18／30.6、段距 24、章節標題 30；按鈕高 36；圖示 16／20／24、線粗 2 */
+.v3 article>p{font-size:18px;line-height:30.6px;margin-bottom:24px}.v3 .photo,.v3 .ph{margin-top:24px;margin-bottom:24px}
+.v3 h2{font-size:30px;line-height:36px}
+@media(max-width:860px){.v3 .carfig h2{font-size:24px;line-height:32px}}
+@media(max-width:389px){.v3 .carfig h2{font-size:20px;line-height:28px}}
+.v3 .ic3 svg,.v3 #clear svg,.v3 .shx svg{stroke-width:2}.v3 .shx svg{width:20px;height:20px}
+.v3 .pg3 svg{width:16px;height:16px;flex:none}
+.v3 .coach3 button,.v3 .coach3 button.end3,.v3 .coach3 .t .ic3{height:36px}.v3 .coach3 .ic3{width:36px}
+.v3 .coach3 .t{min-height:36px}.v3 .coach3 .t #step3{padding-top:4px}
+@media(max-width:860px){.v3 .panel>.coach3 button{height:36px!important}.v3 .panel>.coach3 .ic3{width:36px!important}.v3 .panel>.coach3 .t{min-height:0}.v3 .panel>.coach3 .t #step3{padding-top:0}.v3 .panel>.coach3 .t .ic3{top:8px}.v3 .panel>.coach3 #redo3b{right:48px}.v3 .panel>.coach3 #again3b{right:8px}
+.v3 .op3>.lead3 .dn3{width:36px;height:36px;margin:-4px 0;padding:6px}}
+.v3 .sheet .sh{grid-template-columns:1fr auto 36px}.v3 .sheet .shu .ic3,.v3 .shx{width:36px;height:36px}.v3 .shx{margin-right:-8px}.v3 .sheet #sht{margin-top:4px!important}
+.v3 .sheet button.end3,.v3 .sheet #shq{height:48px}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -1457,7 +1470,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body class="dark v3">
 <script>window.M3=()=>{const d=document.documentElement,w=d.clientWidth,m=w>=1280?(w-1224)/2:24;d.style.setProperty("--m",m+"px");return m};M3();addEventListener("resize",M3)</script>
 <header class="hero op3">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 18:09</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 18:21</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -2975,7 +2988,7 @@ if (w) { const r3 = r * 2; c.globalAlpha = w * life * L.q; c.drawImage(spot(u.rg
     const x0 = Math.min(X(58, 0), w * k / 2 + (innerWidth > 860 ? 40 : 0) * k - f * 5.15), L = !two ? null : [`肩膀平均相距約${d}公分`], key = L + '|' + f + '|' + w; if (key === said) return; said = key;
     const y = Y(58, 50) + f * 1.9; LY = y - f * .5 - 5 * k;
     if (L) TL.innerHTML = L.map((t, i) => `<tspan text-anchor="middle" x="${x0.toFixed(1)}" y="${(y + f * (.36 + i * 1.35)).toFixed(1)}">${t}</tspan>`).join('');
-    TL.setAttribute('font-size', f); TR.setAttribute('font-size', f); TR.setAttribute('y', f * 1.1);
+    TL.setAttribute('font-size', f); TR.setAttribute('font-size', 14 * k); TR.setAttribute('y', 14 * k * 1.1); // 斜放會縮成 .855，14 剛好是 12px
     TR.setAttribute('transform', `translate(${pt(innerWidth > 860 ? 0 : 20, 64)}) matrix(.855 .518 -.855 .518 0 0)`); ruler();
   }
   const fit = () => { const h = old.getBoundingClientRect().height; if (!h) return; svg.style.height = h + 'px'; label(); };
