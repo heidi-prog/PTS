@@ -1373,7 +1373,7 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .now3 ul{display:flex;flex-wrap:wrap;gap:0 12px;margin:8px 0 0;padding:0;list-style:none}.v3 .now3 li{display:flex;align-items:center;margin:0;padding:0;font-size:12px;line-height:20px}.v3 .now3 li .ln{font-size:8px!important}
 .v3 .now3 .nt{margin-top:8px;font-size:14px;line-height:20px;color:#a1a1a1}
 @media(max-width:860px){.v3 .now3{pointer-events:none}.v3 .now3 .tl{pointer-events:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.v3 .now3 input{pointer-events:none}}
-@media(max-width:345px){.v3 .now3 .nt{font-size:12px;line-height:16px}}
+@media(max-width:860px){.v3 .now3 .nt{font-size:12px;line-height:16px;text-align:left}} /* 手機：備註 12px，390 寬放得下一行 */
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -1412,7 +1412,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body class="dark v3">
 <script>window.M3=()=>{const d=document.documentElement,w=d.clientWidth,m=w>=1280?(w-1224)/2:24;d.style.setProperty("--m",m+"px");return m};M3();addEventListener("resize",M3)</script>
 <header class="hero op3">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 16:05</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 16:25</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -2813,7 +2813,7 @@ if (w) { const r3 = r * 2; c.globalAlpha = w * life * L.q; c.drawImage(spot(u.rg
   const hhmm = s => `${7 + Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}`, N = LEN / 60, GL = 12; // GL：光暈留邊，和立體.css 的 12px 一致
   const lnOf = i => R[i].k[0] === 'O' ? 'O' : R[i].k, cnt = (l, t) => HOT3.reduce((n, [i, a, b]) => n + (a <= t && t < b && lnOf(i) === l), 0);
   const cur = ['O', 'BL', 'BR', 'R', 'G'].map(l => { const v = []; for (let i = 0; i <= N; i++) { let a = 0, w = 0; for (let j = -18; j <= 18; j++) { const e = Math.exp(-j * j / 72); a += cnt(l, A + i * 60 + j * 30) * e; w += e; } v.push(a / w); } return [l, v, v.reduce((a, b) => a + b, 0)]; }).sort((a, b) => b[2] - a[2]), pk = Math.max(...cur.flatMap(c => c[1])); // 依整段時間的總量（曲線下的面積）由多到少，圖例照這個順序
-  const now3 = document.createElement('div'); now3.className = 'now3'; now3.innerHTML = `<p class="ck">一半以上車廂快擠滿的班次</p><div class="tl"><p class="mxt3" style="--x:${(5400 - A) / LEN * 100}%">8:20前後最擁擠</p><div class="wv"><canvas class="w0" aria-hidden="true"></canvas><canvas class="w1" aria-hidden="true"></canvas></div><div class="bar"></div><input type="range" min="0" max="${LEN - 60}" step="30" aria-label="時間"><p class="ax"><span>7:10</span><time></time><span>9:00</span></p></div><ul>${cur.map(([l]) => `<li>${lnb(l)}${LINE[l].slice(0, -1)}</li>`).join('')}</ul><p class="nt">註：「快擠滿」指載客率85%以上<br>資料來源：台北捷運，2026/9/3</p>`; document.querySelector('.in3').append(now3); // 放在原本開頭內文的位置（內文先藏起來，立體.css .in3>p）
+  const now3 = document.createElement('div'); now3.className = 'now3'; now3.innerHTML = `<p class="ck">此刻有多少班車快擠滿</p><div class="tl"><p class="mxt3" style="--x:${(5400 - A) / LEN * 100}%">8:20前後最擁擠</p><div class="wv"><canvas class="w0" aria-hidden="true"></canvas><canvas class="w1" aria-hidden="true"></canvas></div><div class="bar"></div><input type="range" min="0" max="${LEN - 60}" step="30" aria-label="時間"><p class="ax"><span>7:10</span><time></time><span>9:00</span></p></div><ul>${cur.map(([l]) => `<li>${lnb(l)}${LINE[l].slice(0, -1)}</li>`).join('')}</ul><p class="nt">註：「快擠滿」指該班車有一半以上車廂<span style="white-space:nowrap">載客率達85%以上</span><br>資料來源：台北捷運，2026/9/3</p>`; document.querySelector('.in3').append(now3); // 放在原本開頭內文的位置（內文先藏起來，立體.css .in3>p）
   const ax = now3.querySelectorAll('.ax span'), ck = now3.querySelector('time'), rg = now3.querySelector('input'), wv = now3.querySelector('.wv'); let held = false, cks = '';
   /* 先畫好兩張一樣的（CSS 一張調暗、一張全亮），播放時只移動亮的那張的裁切範圍，不必每格重畫 */
   function wave() {
