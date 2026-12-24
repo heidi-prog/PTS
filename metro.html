@@ -1432,6 +1432,9 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .op3>.lead3 .dn3{width:36px;height:36px;margin:-4px 0;padding:6px}}
 .v3 .sheet .sh{grid-template-columns:1fr auto 36px}.v3 .sheet .shu .ic3,.v3 .shx{width:36px;height:36px}.v3 .shx{margin-right:-8px}.v3 .sheet #sht{margin-top:4px!important}
 .v3 .sheet button.end3,.v3 .sheet #shq{height:48px}
+/* 12/24 首圖拿掉天空和天際線（使用者覺得像末日）：地圖往遠處淡進底色 */
+.v3 .sky3::before,.v3 .sky3::after{display:none}.v3 .sky3{background:linear-gradient(#171717 calc(var(--hz,0px) + 40px),rgba(23,23,23,.7) calc(var(--hz,0px) + 160px),transparent calc(var(--hz,0px) + 300px))}
+@media(max-width:860px){.v3 .sky3{background:linear-gradient(#171717 80px,rgba(23,23,23,.72) 180px,transparent 300px)}}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -1470,7 +1473,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body class="dark v3">
 <script>window.M3=()=>{const d=document.documentElement,w=d.clientWidth,m=w>=1280?(w-1224)/2:24;d.style.setProperty("--m",m+"px");return m};M3();addEventListener("resize",M3)</script>
 <header class="hero op3">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 18:21</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 18:36</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -1627,10 +1630,10 @@ const T3 = (() => {
   const scale = s => { const v = vbOf(s), w = s.clientWidth, h = s.clientHeight; return Math.min(w / v[2], h / v[3]) || 1; }; // 一單位是幾像素
   /* 開頭的立體視角：s.dataset.tilt 從 1（最斜、有遠近）到 0（平常的視角）。轉的時候以 s.pivot（路網中心）為軸，路網不會跑掉。
      回傳 Mapbox 的鏡頭，和「SVG 座標 → 畫面像素」的算法 p()，底圖、光點、線路用同一套才會疊在一起 */
-  const TILT = { pc: { pitch: 75, fov: 38, turn: 28, near: 1 }, ph: { pitch: 69, fov: 48, turn: 32, near: 1 } }; // 電腦、手機。turn：從正北往東轉幾度（＝站在西南方看過去）；near：比平常近幾倍
+  const TILT = { pc: { pitch: 75, fov: 38, turn: 28, near: 1 }, ph: { pitch: 50, fov: 48, turn: 32, near: 1 } }; // 電腦、手機。turn：從正北往東轉幾度（＝站在西南方看過去）；near：比平常近幾倍
   function lens(s) {
     const v = vbOf(s), k = scale(s), W = s.clientWidth, H = s.clientHeight, q = +s.dataset.tilt || 0, V = W < 861 ? TILT.ph : TILT.pc, c0 = [v[0] + v[2] / 2, v[1] + v[3] / 2];
-    const ph = W < 861 && s.hz ? Math.max(60, Math.min(74, Math.atan(H / 2 / Math.tan(V.fov * Math.PI / 360) / Math.max(1, H / 2 - s.hz())) * 180 / Math.PI)) : V.pitch; // 手機：天際線放在標誌和標題之間，由這個高度反推要多斜
+    const ph = V.pitch;
     const a = (pitch + (ph - pitch) * q) * Math.PI / 180, b = V.turn * q * Math.PI / 180, c = Math.cos(b), z = Math.sin(b), tan = Math.tan(.25 * Math.PI / 180) * (1 - q) + Math.tan(V.fov * Math.PI / 360) * q, d = H / 2 / tan, sn = Math.sin(a), cs = Math.cos(a);
     const n = q && s.pivot || c0, sx = (n[0] - c0[0]) * k, sy = (n[1] - c0[1]) * k, Y = sy * d / (d * cs + sy * sn), m = d / (d - Y * sn), X = sx / m, K = k / m * V.near ** q, cx = n[0] - (c * X - z * Y) / K, cy = n[1] - (z * X + c * Y) / K * cp;
     return { sky: H / 2 - d * cs / sn, q, W, H, k, K, d, sn, cs, c, z, cx, cy, c0, fov: Math.atan(tan) * 360 / Math.PI, pitch: a * 180 / Math.PI, bearing: bearing + V.turn * q,
@@ -1663,6 +1666,7 @@ const T3 = (() => {
       map.on('style.load', () => {
         map.transform.fov = .5; ready = true; // 極長焦，等於沒有遠近變形，才能和 SVG 對齊
         for (const y of map.getStyle().layers) if (y.type === 'symbol') map.setLayoutProperty(y.id, 'visibility', 'none'); // 不要底圖的地名
+        if (el.closest('.hero')) for (const y of map.getStyle().layers) if (y.type === 'fill' && /water/.test(y.id)) map.setPaintProperty(y.id, 'fill-color', '#171717'); // 首圖的海不要全黑
         map.resize(); sync(); el.classList.add('on');
       });
     }
@@ -2561,7 +2565,7 @@ const EDGE = () => document.querySelector('.hero .map').getBoundingClientRect().
   const first3 = () => { const to = full3(), t = top3(), b = tx3(), a = fit3all([t + 24, 30, M.clientHeight - b + 24, 30]), W = Math.min(a[2], to[2]) / ZOOM, H = W * M.clientHeight / M.clientWidth, c = [to[0] + to[2] / 2, 0], ys = all.map(n => n.y); return [c[0] - W / 2, (Math.min(...ys) + Math.max(...ys)) / 2 - H * (t + b) / 2 / M.clientHeight, W, H]; };
   /* 手機版：從開場的鏡頭到選站的鏡頭，只看捲到哪裡（q：0→1），中間沒有別的指令插手，不會跳。
      每一格往目標靠近一點（q3），手指一頓一頓捲、網址列收合時也是順的 */
-  const ZOOM = 1.25, idle = () => small() && !H0.classList.contains('done') && !Q.length && !cand;
+  const ZOOM = 1.3, idle = () => small() && !H0.classList.contains('done') && !Q.length && !cand;
   const prog = () => { const v = M.clientHeight, q = Math.min(1, Math.max(0, (v * .86 - T0.getBoundingClientRect().bottom) / (v * .82))); return q * q * (3 - 2 * q); };
   let q3 = 0, run3 = 0, last3 = '';
   window.home3 = () => {
@@ -2570,7 +2574,6 @@ const EDGE = () => document.querySelector('.hero .map').getBoundingClientRect().
   };
   /* 電腦版：鏡頭不縮放，只有傾斜。內文往上捲時慢慢轉回平常的視角，換成路網（.on3）之前轉完 */
   { const p = T3.box({ clientWidth: 100, clientHeight: 100 }, all.map(n => [n.x, n.y]), [0, 0, 0, 0]); M.pivot = [p[0] + p[2] / 2, p[1] + p[3] / 2]; }
-  M.hz = () => 56; // 天際線的高度：標誌（到 44）和標題（72 起）之間
   let d3 = -1, rd3 = 0; const deep3 = () => {
     if (rd3) return; let n0 = performance.now();
     const goal = () => { if (T3.calm || small() || H0.matches('.pk3,.done') || zoomed) return 0; const e = T0.getBoundingClientRect().bottom + scrollY - 120 - innerHeight * .15, q = Math.min(1, Math.max(0, scrollY / Math.max(1, e - 40))); return 1 - q * q * (3 - 2 * q); };
@@ -2835,7 +2838,7 @@ const OPT=[["BL",1,22,-1199,113,141,121,99,109,102,94,97,114,102,100,149,125,221
 {
   const M = $('map'), H0 = document.querySelector('.hero'), cv = document.createElement('canvas'), c = cv.getContext('2d');
   cv.className = 'go3'; cv.setAttribute('aria-hidden', 'true'); M.after(cv);
-  const A = 1200, LEN = 6600, SPEED = 180, TAIL = 120, N0 = 16; // 秒；資料從 6:50 起算，7:10＝1200（9月3日第一班一半以上車廂快擠滿的車是 7:20:28，往前留 10 分鐘，波峰才會從 0 長起來）。TAIL：拖尾是過去幾秒走的路
+  const A = 1200, LEN = 6600, SPEED = 180; let TAIL = 120, N0 = 16; // 秒；資料從 6:50 起算，7:10＝1200（9月3日第一班一半以上車廂快擠滿的車是 7:20:28，往前留 10 分鐘，波峰才會從 0 長起來）。TAIL：拖尾是過去幾秒走的路；手機的路網小，同樣秒數只有電腦的六成長，所以拉長
   const R = OPT.map(([k, d, i, t0, ...dt]) => { const T = tracks[k], s = d === 2 ? 1 : -1, st = [[T.at[seq[k][i]], t0]]; let t = t0; dt.forEach((x, n) => { t += x; if (x) st.push([T.at[seq[k][i + s * (n + 1)]], t]); }); return { k, s, st, a: t0, b: t, rgb: color(k[0] === 'O' ? 'O' : k) }; });
   // 每條軌道往行車右側讓開一點，對向列車才不會重疊
   const nrm = {}; for (const k in tracks) { const p = tracks[k].pts; nrm[k] = p.map((_, i) => { const a = p[Math.max(0, i - 6)], b = p[Math.min(p.length - 1, i + 6)], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [-y / l, x / l]; }); }
@@ -2846,7 +2849,7 @@ const OPT=[["BL",1,22,-1199,113,141,121,99,109,102,94,97,114,102,100,149,125,221
   const hot = (u, t) => u.red ? Math.max(0, ...u.red.map(([a, b]) => Math.min(1, (t - a) / 60 + .01, (b - t) / 60 + 1))) : 0; // 0–1：現在是不是一半以上車廂快擠滿
   const X = SPEED * 3; // 交叉淡化的長度（資料秒）
   function draw(t) {
-    size(); c.setTransform(z, 0, 0, z, 0, 0); c.clearRect(0, 0, M.clientWidth, M.clientHeight); c.globalCompositeOperation = 'lighter'; c.lineCap = 'butt'; c.lineJoin = 'round';
+    size(); [TAIL, N0] = innerWidth < 861 ? [300, 40] : [120, 16]; c.setTransform(z, 0, 0, z, 0, 0); c.clearRect(0, 0, M.clientWidth, M.clientHeight); c.globalCompositeOperation = 'lighter'; c.lineCap = 'butt'; c.lineJoin = 'round';
     const f = Math.max(0, (t - (A + LEN - X)) / X), e = f * f * (3 - 2 * f); layer(t, 1 - e); if (f > 0) layer(t - LEN, e); c.globalAlpha = 1;
   }
   const soft = {}; const haze = col => soft[col] ??= (() => { const g = document.createElement('canvas'), q = g.getContext('2d'); g.width = g.height = 64; const r = q.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, col + 'cc'); r.addColorStop(.4, col + '66'); r.addColorStop(1, col + '00'); q.fillStyle = r; q.fillRect(0, 0, 64, 64); return g; })(); // 遠處失焦的光點：沒有亮心，邊緣糊
@@ -2861,7 +2864,7 @@ const OPT=[["BL",1,22,-1199,113,141,121,99,109,102,94,97,114,102,100,149,125,221
       const near = L.q ? Math.max(0, Math.min(1, (w0 - 1 / L.p(...P[Math.round(h)])[2]) / (w0 - w1 || 1))) : 1, big = mix(1, mix(.55, 1.4, near), L.q), w = hot(u, t), dim = mix(1, mix(.4, 1, Math.min(1, near * 1.6)) * (.3 + .7 * w), L.q), sharp = mix(1, Math.max(0, Math.min(1, (near - .12) / .4)), L.q);
       if (x < -80 || x > W + 80 || y < -80 || y > H + 80) continue;
       c.strokeStyle = u.rgb; let p = xy(e);
-      for (let i = 1; i <= n; i++) { const q = xy(e + (h - e) * i / n), f = i / n; c.globalAlpha = f * f * .9 * life * dim; c.lineWidth = ((sm ? .8 : 1) + f * (sm ? 1.2 : 1.6)) * big; c.beginPath(); c.moveTo(...p); c.lineTo(...q); c.stroke(); p = q; }
+      for (let i = 1; i <= n; i++) { const q = xy(e + (h - e) * i / n), f = i / n; c.globalAlpha = f * f * .9 * life * dim; c.lineWidth = (1 + f * 1.6) * big; c.beginPath(); c.moveTo(...p); c.lineTo(...q); c.stroke(); p = q; }
       const r = (sm ? 6 : 8) * big, r2 = r * 1.15; if (sharp < 1) { c.globalAlpha = .9 * life * dim * (1 - sharp); c.drawImage(haze(u.rgb), x - r2, y - r2, r2 * 2, r2 * 2); } if (!sharp) continue; c.globalAlpha = .9 * life * dim * sharp; c.drawImage(spot(u.rgb), x - r, y - r, r * 2, r * 2); c.globalCompositeOperation = 'source-over'; c.globalAlpha = life * dim * sharp; c.fillStyle = '#fafafa'; c.beginPath(); c.arc(x, y, (sm ? 1.2 : 1.5) * big, 0, 7); c.fill(); c.globalCompositeOperation = 'lighter';
 if (w) { const r3 = r * 2; c.globalAlpha = w * life * L.q; c.drawImage(spot(u.rgb), x - r3, y - r3, r3 * 2, r3 * 2); const g = u.red.find(([a]) => t >= a && t - a < 180); c.globalCompositeOperation = 'source-over'; c.fillStyle = '#fafafa'; c.beginPath(); c.arc(x, y, (sm ? 1.8 : 2.4) * big, 0, 7); c.fill(); if (g) { const e = (t - g[0]) / 180; c.globalAlpha = (1 - e) * life * L.q; c.strokeStyle = u.rgb; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, (sm ? 4 : 6) + e * (sm ? 10 : 16), 0, 7); c.stroke(); } c.globalCompositeOperation = 'lighter'; }
     }
