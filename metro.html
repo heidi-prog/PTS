@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>等得到車卻搭不上　北捷尖峰到底有多擁擠？</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;text=0123456789.,:%25-&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<style>:root{--ink:#2e454a;--bg:#f5f5f5;--paper:#fafafa;--soft:#5d7276;--line:#c9d8d4;--l1:#8fce86;--l2:#ffd44a;--l3:#f3963f;--l4:#d7373f;--l0:#e5e5e5;--ph:#f5f5f5;--mute:#d4d4d4;--mute2:#e5e5e5}
+<style>@font-face{font-family:"PTS Line";src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmPpXQ8AAACsAAAAYGNtYXAADABTAAABDAAAACxnbHlmAAAAAAAAATgAAAAEaGVhZF8WQOUAAAE8AAAANmhoZWEEif/DAAABdAAAACRobXR4AcAAAAAAAZgAAAAIbG9jYQAAAAAAAAGgAAAABm1heHAAAwABAAABqAAAACBuYW1lBysbWwAAAcgAAACMcG9zdP+4ADIAAAJUAAAAIAAEAOABkAAFAAACigJYAAAASwKKAlgAAAFeADIBLAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAABQVFMgAEAAIAAgA3D/iAAABIgBIAAAAAEAAAAAAh8C3QAAACAAAQAAAAEAAwABAAAADAAEACAAAAAEAAQAAQAAACD//wAAACD////hAAEAAAAAAAAAAAABAAAAAQAABSEpm18PPPUAAwPoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAACAAAAAAAAAAEAAASI/uAAAADgAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAACAOAAAADgAAAAAAAAAAAAAAABAAAAAgAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAABQBCAAMAAQQJAAEAEAAAAAMAAQQJAAIADgAQAAMAAQQJAAMADgAeAAMAAQQJAAQAEAAsAAMAAQQJAAYADgA8AFAAVABTACAATABpAG4AZQBSAGUAZwB1AGwAYQByAFAAVABTAEwAaQBuAGUAUABUAFMAIABMAGkAbgBlAFAAVABTAEwAaQBuAGUAAwAAAAAAAP+1ADIAAAAAAAAAAAAAAAAAAAAAAAAAAA==) format("truetype");font-weight:100 900}
+:root{--ink:#2e454a;--bg:#f5f5f5;--paper:#fafafa;--soft:#5d7276;--line:#c9d8d4;--l1:#8fce86;--l2:#ffd44a;--l3:#f3963f;--l4:#d7373f;--l0:#e5e5e5;--ph:#f5f5f5;--mute:#d4d4d4;--mute2:#e5e5e5}
 *,*::before{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.9 Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.9 "PTS Line",Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .tr{display:flex;gap:1px}.tr i{flex:1;min-width:0;height:100%;background:var(--l0)}
@@ -368,7 +369,7 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 /* 地板：不填色，只有細線，顏色跟著擁擠度等級 */
 .v3 .one3 .tile{fill:none;stroke-width:1.25px;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:stroke .3s}
 /* 各線最擠列表：站名前的路線代號色塊 */
-.v3 .ln{display:inline-block;box-sizing:border-box;flex:none;width:30px;height:22px;margin-right:9px;background:var(--c);color:#fafafa;font:700 14px/22px Roboto,"Noto Sans TC",sans-serif;text-align:center;vertical-align:2px}.v3 .ln[data-l=O]{color:#171717}
+.v3 .ln{display:inline-block;box-sizing:border-box;flex:none;width:30px;height:22px;margin-right:9px;background:var(--c);color:#fafafa;font:700 14px/22px "PTS Line",Roboto,"Noto Sans TC",sans-serif;text-align:center;vertical-align:2px}.v3 .ln[data-l=O]{color:#171717}
 /* 擁擠度圖例：貼在照片上方的小圖例，小色塊＋數字，標題在左；窄手機標題自成一行 */
 .v3 .lvrow+.photo{margin-top:12px}.v3 .lvrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-bottom:12px;font-size:14px;line-height:20px;color:var(--soft)}
 .v3 .lvrow p{margin:0;font-size:14px;line-height:20px;color:var(--soft)}.v3 .lvrow .lv{display:flex;gap:14px;font-size:14px;line-height:20px;white-space:nowrap}
@@ -416,7 +417,7 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .pin .ln,.v3 .pk .ln,.v3 .mapbar .ln,.v3 .g8 .ln{width:24px;height:18px;margin-right:6px;font-size:12px;line-height:18px;vertical-align:1px}
 .v3 .pin small{border:0}.v3 .pin small,.v3 .topl small,.v3 .mk3 .l2{font-size:14px;font-weight:400;color:inherit}
 .v3 .mk3 .l1 .ln{vertical-align:4px}
-.v3 .pk{font-family:Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}.v3 .pk em{border:0;display:inline-flex;align-items:center}.v3 .pk .ln{text-shadow:none;margin-right:4px}
+.v3 .pk{font-family:"PTS Line",Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}.v3 .pk em{border:0;display:inline-flex;align-items:center}.v3 .pk .ln{text-shadow:none;margin-right:4px}
 .v3 .g7 li h4{color:var(--ink);font-size:15px}
 /* 車廂：每節留 2px 縫，只有車頭、車尾的上緣是 5px 圓角；寬高比一致 */
 .v3 #me{width:calc(var(--n,6)*11.8px);margin-left:calc(var(--n,6)*-5.9px);height:15px;gap:2px;box-shadow:0 0 0 3px var(--paper)}
@@ -452,7 +453,7 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .res{position:relative;margin-bottom:6px}.v3 .est{position:absolute;z-index:6;left:0;right:0;bottom:-10px;margin:0;pointer-events:none}.v3 .est>*{pointer-events:auto}
 .v3 .est summary{position:relative;display:block;width:24px;height:24px;margin:0 0 0 auto;padding:0;list-style:none;text-decoration:none;user-select:none;-webkit-user-select:none}.v3 .est summary::-webkit-details-marker{display:none}
 .v3 .est summary::after{content:'';position:absolute;inset:-10px} /* 手指好按：可點範圍 44px */
-.v3 .est summary i{display:block;box-sizing:border-box;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;font:700 14px/21px Roboto,"Noto Sans TC",sans-serif;text-align:center}
+.v3 .est summary i{display:block;box-sizing:border-box;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;font:700 14px/21px "PTS Line",Roboto,"Noto Sans TC",sans-serif;text-align:center}
 .v3 .est[open] summary i,.v3 .est summary:hover i{background:var(--ink);color:var(--paper)}
 .v3 .est .pop{position:absolute;left:0;right:0;bottom:calc(100% + 18px);box-sizing:border-box;padding:14px 16px;border:1px solid var(--ink);background:#fafafa}
 .v3 .est .pop p{margin:0!important;line-height:1.6}.v3 .est .pop p+p{margin-top:8px!important}
@@ -1310,9 +1311,7 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .coach3:is([data-s="2"],[data-s="3"]) .pg3 b:first-child,.v3 .coach3[data-s="3"] .pg3 b:nth-child(2){border-color:#fafafa;color:#fafafa}.v3 .coach3:is([data-s="2"],[data-s="3"]) .pg3 b:first-child :is(i,svg),.v3 .coach3[data-s="3"] .pg3 b:nth-child(2) :is(i,svg){display:none}.v3 .coach3:is([data-s="2"],[data-s="3"]) .pg3 b:first-child svg,.v3 .coach3[data-s="3"] .pg3 b:nth-child(2) svg{display:block}
 .v3 .coach3[data-s="1"] .pg3 b:first-child,.v3 .coach3[data-s="2"] .pg3 b:nth-child(2),.v3 .coach3[data-s="3"] .pg3 b:nth-child(3){border-color:#fafafa;background:#fafafa;color:#171717}
 .v3 .coach3:is([data-s="2"],[data-s="3"]) .pg3 b:nth-child(2)::before,.v3 .coach3[data-s="3"] .pg3 b:nth-child(3)::before{background:#fafafa}
-.v3 .up3{display:none}
-@media(max-width:860px){.v3 .panel>.coach3{position:relative}.v3 .pg3{position:absolute;left:0;top:-8px;margin:0}
-.v3 .coach3[data-s="1"] .t #step3{flex:0 1 auto!important}.v3 .coach3[data-s="1"] .up3{display:block;flex:none;align-self:flex-start;margin:-54px auto 0 0;height:72px;fill:none;stroke:#fafafa;stroke-width:2;pointer-events:none}}
+@media(max-width:860px){.v3 .panel>.coach3{position:relative}.v3 .pg3{position:absolute;left:0;top:-8px;margin:0}}
 /* 12/24 捷運圖示往下移一點，和站名的字對齊（中文字在一行裡的位置比正中間低） */
 .v3 .ln{translate:0 .11em}
 /* 12/24 開頭動畫不畫路網線條，只有光點和拖尾 */
@@ -1324,11 +1323,11 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .coach3 #ln3{transition:opacity .25s}.v3 .coach3[data-s="1"] #ln3{opacity:0;visibility:hidden}
 /* 12/24 手機第 1 步車站輪流閃的漣漪：和「最擠」同一種，閃一次就消失 */
 .v3 #map .tap3{animation-iteration-count:1;animation-fill-mode:both;pointer-events:none}
-/* 12/24 手機第 1 步的出場順序：面板捲到定位（.in3s）後，進度條、文字、箭頭和下面兩個按鈕一起淡入，車站最後才閃（開頭3d.js） */
+/* 12/24 手機第 1 步的出場順序：面板捲到定位（.in3s）後，整個提示框淡入，車站最後才閃（開頭3d.js） */
 @media(max-width:860px){.v3 .hero:not(.done):not(.in3s) .panel:has(>.coach3[data-s="1"]){background:none!important}
-.v3 .hero:not(.done):not(.in3s) .coach3[data-s="1"] :is(.pg3,.t,.f){opacity:0;visibility:hidden}}
-@media(max-width:860px) and (prefers-reduced-motion:no-preference){.v3 .hero:not(.done) .panel{transition:background-color .4s}.v3 .coach3 :is(.pg3,.t,.f){transition:opacity .15s,visibility .15s}
-.v3 .hero.in3s .coach3[data-s="1"] :is(.pg3,.t,.f){transition:opacity .5s .3s,visibility 0s .3s}}
+.v3 .hero:not(.done):not(.in3s) .coach3[data-s="1"]{opacity:0;visibility:hidden}}
+@media(max-width:860px) and (prefers-reduced-motion:no-preference){.v3 .hero:not(.done) .panel{transition:background-color .4s}.v3 .coach3{transition:opacity .15s,visibility .15s}
+.v3 .hero.in3s .coach3[data-s="1"]{transition:opacity .5s .3s,visibility 0s .3s}}
 /* 12/24 手機選站停久一點：標題停好後要再捲兩個畫面高才會離開（原本一個），避免一滑就略過互動。出結果後不適用 */
 @media(max-width:860px){.v3 .hero.op3:not(.done){grid-template-rows:minmax(100vh,auto) 300vh auto;grid-template-rows:minmax(100svh,auto) 300svh auto}}
 /* 12/24 捲動地圖的列車淡入淡出（列車3d.js） */
@@ -1355,7 +1354,7 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .now3 ul{margin:8px 0 0;padding:0;list-style:none}.v3 .now3 li{display:flex;align-items:center;margin:0;padding:0;font-size:14px;line-height:24px}.v3 .now3 li>span:not([class]){width:84px}
 .v3 .now3 li em{flex:1;height:8px}.v3 .now3 li u{display:block;height:8px;background:var(--c);transition:width .3s}.v3 .now3 li b{width:32px;font-size:16px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.v3 .now3 li small{margin-left:4px;font-size:12px}
 .v3 .now3 .tl{position:relative;padding-top:8px}.v3 .now3 .bar{position:relative;height:4px;background:linear-gradient(90deg,#d4d4d4 var(--p),#525252 var(--p))}
-.v3 .now3 .bar::after{content:'';position:absolute;left:var(--p);top:-6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fafafa}
+.v3 .now3 .bar::after{content:'';position:absolute;left:var(--p);top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fafafa}
 .v3 .now3 .ax{position:relative;display:flex;justify-content:space-between;margin-top:12px;font-size:14px;line-height:24px;color:#a1a1a1}.v3 .now3 .ax span{transition:opacity .2s}
 .v3 .now3 time{position:absolute;left:clamp(24px,var(--p),100% - 24px);top:0;width:64px;margin-left:-32px;font-size:20px;font-weight:700;line-height:24px;text-align:center;color:#fafafa;font-variant-numeric:tabular-nums}
 .v3 .now3 input{position:absolute;left:0;top:-6px;width:100%;height:32px;margin:0;opacity:0;cursor:ew-resize}.v3 .now3 .tl:has(input:focus-visible) .bar{outline:2px solid #fafafa;outline-offset:8px}
@@ -1367,13 +1366,22 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 @media(max-width:345px){.v3 .now3 .ck{font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.v3 .now3 li{transition:transform .5s cubic-bezier(.4,0,.2,1)}}
 @media(max-width:345px){.v3 .now3 .nt{font-size:12px;line-height:16px}.v3 .now3 .ck,.v3 .now3 .ax{margin-top:8px}}
+/* 12/24 手機選站也用電腦版的提示框：黑底細框、右上尖角朝上指向地圖；取代白色箭頭。面板高度不變（232），上面 24 留給尖角，下面 8 和地圖標示隔開 */
+@media(max-width:860px){.v3 .hero:is(.on3,.pk3):not(.done) .panel.panel{padding:24px 24px 0!important;background:none!important}
+.v3 .hero:is(.on3,.pk3):not(.done) .panel>.coach3{box-sizing:border-box;height:calc(100% - 8px)!important;padding:48px 16px 12px!important;border:1px solid #737373!important;background:#171717!important}
+.v3 .panel>.coach3 .pg3{left:16px;top:16px}.v3 .panel>.coach3 .t{min-height:0;margin:0!important}.v3 .panel>.coach3 .t #step3{padding-top:0}
+.v3 .panel>.coach3 .t .ic3{position:absolute;top:10px;display:flex;align-items:center;justify-content:center}.v3 .panel>.coach3 .t .ic3[hidden]{display:none}.v3 .panel>.coach3 .ln3{margin-top:16px!important}.v3 .panel>.coach3 #redo3b{right:52px}.v3 .panel>.coach3 #again3b{right:12px}
+.v3 .hero:not(.done) .panel>.coach3::before,.v3 .hero:not(.done) .panel>.coach3::after{content:'';display:block;position:absolute;top:auto;left:auto;bottom:100%}
+.v3 .panel>.coach3::before{right:-1px;width:25px;height:25px;background:#737373;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.v3 .panel>.coach3::after{right:0;width:23px;height:23px;background:#171717;clip-path:polygon(100% 1.4px,100% 100%,1.4px 100%)}}
+@media(max-width:345px){.v3 .panel>.coach3 .f{gap:12px!important}.v3 .panel>.coach3 button.end3{padding:0 8px!important}}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
    深色：底 #171717、次層 #262626、主文字 #fafafa、次要 #d4d4d4、灰字 #a1a1a1、分隔線 #404040；直角；內文欄寬 600px。
    擁擠度四色與捷運路線色是資料用色，不改。 */
 :root{--ink:#fafafa;--bg:#171717;--paper:#171717;--soft:#a1a1a1;--line:#404040;--l0:#404040;--ph:#262626;--mute:#404040;--mute2:#262626;--pts:#007cff}
-body{font-family:Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg)}
+body{font-family:"PTS Line",Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* 淺色卡片＝公視 surface/white */
 .panel,.card,.v3 .pcard{--ink:#171717;--paper:#f5f5f5;--bg:#f5f5f5;--soft:#737373;--line:#d4d4d4;--l0:#e5e5e5;background:rgba(245,245,245,.96);color:#171717}
@@ -1405,7 +1413,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body class="dark v3">
 <script>window.M3=()=>{const d=document.documentElement,w=d.clientWidth,m=w>=1280?(w-1224)/2:24;d.style.setProperty("--m",m+"px");return m};M3();addEventListener("resize",M3)</script>
 <header class="hero op3">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 15:26</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 15:41</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -2447,7 +2455,7 @@ const EDGE = () => document.querySelector('.hero .map').getBoundingClientRect().
   html(I, 'afterend', '<div class="pick3" id="pick3"><p class="hint3" id="hint3" aria-live="polite"></p><div class="ln3" id="ln3"></div><div class="via3 w3" id="way3" hidden></div><p class="foot3" id="foot3"><button type="button" id="byname">輸入站名</button><button type="button" id="quick3" data-r="江子翠,忠孝復興">範例路線</button><button type="button" class="ic3" id="redo3" aria-label="上一步" title="上一步"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" class="again ic3" id="again3" aria-label="全部重來" title="全部重來"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M23 4v6h-6M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg></button></p></div>');
   html(M, 'afterend', '<div class="here3" id="here3" hidden><span></span><b></b><button type="button" id="ok3">確認</button><button type="button" id="see3">確認</button></div>');
   html($('res'), 'beforebegin', '<div class="via3" id="via3"></div>');
-  html(M, 'afterend', '<div class="spot3" aria-hidden="true"></div><div class="coach3" id="coach3"><div class="pg3" aria-hidden="true"><b><i>1</i><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 6.2l2.4 2.4 4.6-5"/></svg></b><b><i>2</i><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 6.2l2.4 2.4 4.6-5"/></svg></b><b><i>3</i></b></div><p class="t"><span id="step3" aria-live="polite"></span><svg class="up3" viewBox="0 0 24 72" width="24" height="72" aria-hidden="true"><path d="M0 71Q18 71 18 2M13 8L18 2L23 8"/></svg><button type="button" class="ic3" id="redo3b" aria-label="上一步" title="上一步"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" class="ic3" id="again3b" aria-label="全部重來" title="全部重來"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M23 4v6h-6M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg></button></p><p class="f"><button type="button" class="end3" id="see3b">確認路線</button><button type="button" id="byname3">輸入站名</button><button type="button" id="quick3b">範例路線</button></p></div>');
+  html(M, 'afterend', '<div class="spot3" aria-hidden="true"></div><div class="coach3" id="coach3"><div class="pg3" aria-hidden="true"><b><i>1</i><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 6.2l2.4 2.4 4.6-5"/></svg></b><b><i>2</i><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 6.2l2.4 2.4 4.6-5"/></svg></b><b><i>3</i></b></div><p class="t"><span id="step3" aria-live="polite"></span><button type="button" class="ic3" id="redo3b" aria-label="上一步" title="上一步"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" class="ic3" id="again3b" aria-label="全部重來" title="全部重來"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M23 4v6h-6M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg></button></p><p class="f"><button type="button" class="end3" id="see3b">確認路線</button><button type="button" id="byname3">輸入站名</button><button type="button" id="quick3b">範例路線</button></p></div>');
 
   let TL4, PR4; const AS4 = document.querySelector('.hero .panel .ask');
   let Q = [], FS = [], cand = '', pool3 = [], R3 = null, wide = -1, zoomed = false, busy = false, open = -1, ways = [], route = [], tm;
@@ -2680,7 +2688,7 @@ E.forEach((e, i) => { if (e.className === 'chg') { e.tabIndex = 0; e.setAttribut
   let down3 = null, moved3 = false; addEventListener('pointermove', e => { if (down3 && e.buttons && Math.hypot(e.clientX - down3[0], e.clientY - down3[1]) > 5) moved3 = true; });
   for (const n of ['pointerenter', 'pointerdown', 'touchstart', 'touchmove']) M.addEventListener(n, e => { if (n === 'pointerdown') { down3 = [e.clientX, e.clientY]; moved3 = false; } if (e.isTrusted && (small() || n === 'pointerdown' && e.target.closest?.('.station'))) e.stopImmediatePropagation(); }, { capture: true, passive: true });
   /* 手機選起點、選終點時：車站輪流閃一圈漣漪，提示圓點可以點。每次換條線、離上一個遠一點，不像在指定某一站；讀者左右滑（地圖不會動）就馬上多閃幾站 */
-  /* 引導視線的順序：滑到定位先看到路網，文字和箭頭一起淡入（立體.css 的 .in3s），最後車站才開始閃 */
+  /* 引導視線的順序：滑到定位先看到路網，提示框整個淡入（立體.css 的 .in3s），最後車站才開始閃 */
   { let last = [-999, -999], used = [], t0 = 0;
     const dock = () => { const on = small() && H0.classList.contains('on3') && P.getBoundingClientRect().top <= parseFloat(getComputedStyle(P).top) + 4; if (on !== H0.classList.contains('in3s')) { H0.classList.toggle('in3s', on); t0 = performance.now(); if (!on) window.off3?.(); } };
     addEventListener('scroll', dock, { passive: true }); addEventListener('resize', dock); new MutationObserver(dock).observe(H0, { attributes: true, attributeFilter: ['class'] }); requestAnimationFrame(dock);
@@ -2769,7 +2777,7 @@ const OPT=[["BL",1,22,-1199,113,141,121,99,109,102,94,97,114,102,100,149,125,221
 {
   const M = $('map'), H0 = document.querySelector('.hero'), cv = document.createElement('canvas'), c = cv.getContext('2d');
   cv.className = 'go3'; cv.setAttribute('aria-hidden', 'true'); M.after(cv);
-  const A = 600, LEN = 7200, SPEED = 180, TAIL = 120, N0 = 16; // 秒；資料從 6:50 起算，7:00＝600。TAIL：拖尾是過去幾秒走的路
+  const A = 1800, LEN = 6000, SPEED = 180, TAIL = 120, N0 = 16; // 秒；資料從 6:50 起算，7:20＝1800（9月3日第一班一半以上車廂快擠滿的車是 7:20:28，之前沒有）。TAIL：拖尾是過去幾秒走的路
   const R = OPT.map(([k, d, i, t0, ...dt]) => { const T = tracks[k], s = d === 2 ? 1 : -1, st = [[T.at[seq[k][i]], t0]]; let t = t0; dt.forEach((x, n) => { t += x; if (x) st.push([T.at[seq[k][i + s * (n + 1)]], t]); }); return { k, s, st, a: t0, b: t, rgb: color(k[0] === 'O' ? 'O' : k) }; });
   // 每條軌道往行車右側讓開一點，對向列車才不會重疊
   const nrm = {}; for (const k in tracks) { const p = tracks[k].pts; nrm[k] = p.map((_, i) => { const a = p[Math.max(0, i - 6)], b = p[Math.min(p.length - 1, i + 6)], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [-y / l, x / l]; }); }
@@ -2800,22 +2808,22 @@ const OPT=[["BL",1,22,-1199,113,141,121,99,109,102,94,97,114,102,100,149,125,221
 if (w) { const r3 = r * 2; c.globalAlpha = w * life * L.q; c.drawImage(spot(u.rgb), x - r3, y - r3, r3 * 2, r3 * 2); const g = u.red.find(([a]) => t >= a && t - a < 180); c.globalCompositeOperation = 'source-over'; c.fillStyle = '#fafafa'; c.beginPath(); c.arc(x, y, (sm ? 1.8 : 2.4) * big, 0, 7); c.fill(); if (g) { const e = (t - g[0]) / 180; c.globalAlpha = (1 - e) * life * L.q; c.strokeStyle = u.rgb; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, (sm ? 4 : 6) + e * (sm ? 10 : 16), 0, 7); c.stroke(); } c.globalCompositeOperation = 'lighter'; }
     }
   }
-  /* 發亮的車＝一半以上車廂載客率 85% 以上（開頭半紅.json）；五條線的長條＝7:00 起累計幾班，同一班只算一次；下面是可以拖的時間軸。
-     電腦可以拖時間，手機只顯示：左右拖會讓瀏覽器退回上一頁 */
+  /* 發亮的車＝一半以上車廂載客率 85% 以上（開頭半紅.json）；五條線的長條＝7:20 起累計幾班，同一班只算一次；下面是可以拖的時間軸。
+     電腦、手機都可以拖時間 */
   const first = {}; for (const [i, a, b] of HOT3) if (b > A) first[i] = Math.min(first[i] ?? 1e9, Math.max(a, A));
   const byl = {}; for (const i in first) { const k = R[i].k[0] === 'O' ? 'O' : R[i].k; (byl[k] ??= []).push(first[i]); }
   const rank = Object.entries(byl).sort((a, b) => b[1].length - a[1].length), top = rank[0][1].length, upto = (v, t) => v.reduce((n, x) => n + (x <= t), 0);
   const hhmm = s => `${7 + Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}`;
-  const now3 = document.createElement('div'); now3.className = 'now3'; now3.innerHTML = `<div class="tl"><div class="bar"></div><input type="range" min="0" max="${LEN - 60}" step="30" aria-label="時間"><p class="ax"><span>7:00</span><time></time><span>9:00</span></p></div><p class="ck">一半以上車廂快擠滿的班次</p><ul>${rank.map(([l]) => `<li style="--c:${color(l)}">${lnb(l)}<span>${LINE[l]}</span><em><u></u></em><b></b><small>班</small></li>`).join('')}</ul><p class="nt">註：「快擠滿」指載客率85%以上，同一班只算一次<br>資料來源：台北捷運，2026/9/3</p>`; document.querySelector('.in3').append(now3); // 放在原本開頭內文的位置（內文先藏起來，立體.css .in3>p）
+  const now3 = document.createElement('div'); now3.className = 'now3'; now3.innerHTML = `<div class="tl"><div class="bar"></div><input type="range" min="0" max="${LEN - 60}" step="30" aria-label="時間"><p class="ax"><span>7:20</span><time></time><span>9:00</span></p></div><p class="ck">一半以上車廂快擠滿的班次</p><ul>${rank.map(([l]) => `<li style="--c:${color(l)}">${lnb(l)}<span>${LINE[l]}</span><em><u></u></em><b></b><small>班</small></li>`).join('')}</ul><p class="nt">註：「快擠滿」指載客率85%以上，同一班只算一次<br>資料來源：台北捷運，2026/9/3</p>`; document.querySelector('.in3').append(now3); // 放在原本開頭內文的位置（內文先藏起來，立體.css .in3>p）
   const ax = now3.querySelectorAll('.ax span'), li = [...now3.querySelectorAll('li')].map(e => [e.querySelector('em u'), e.querySelector('b')]);
   const ck = now3.querySelector('time'), rg = now3.querySelector('input'); let held = false, cks = ''; const rows = [...now3.querySelectorAll('li')], num = rank.map(() => 0); let ord = rank.map((_, j) => j);
   let mv = -1e9; addEventListener('scroll', () => mv = performance.now(), { passive: true });
   function tags(t) {
     if (innerWidth < 861 && performance.now() - mv < 150) return; // 手機捲動時先不更新這塊，捲起來比較順
-    const h = hhmm(t - A); if (h !== cks) { ck.textContent = cks = h; rg.setAttribute('aria-valuetext', h); const f = (t - A) / LEN; ax[0].style.opacity = f < .16 ? 0 : 1; ax[1].style.opacity = f > .84 ? 0 : 1; } let ch = false; rank.forEach(([, v], j) => { const n = upto(v, t), [u, e] = li[j]; if (e.textContent !== n + '') { e.textContent = num[j] = n; u.style.width = n / top * 100 + '%'; ch = true; } });
+    const h = hhmm(t - 600); if (h !== cks) { ck.textContent = cks = h; rg.setAttribute('aria-valuetext', h); const f = (t - A) / LEN; ax[0].style.opacity = f < .16 ? 0 : 1; ax[1].style.opacity = f > .84 ? 0 : 1; } let ch = false; rank.forEach(([, v], j) => { const n = upto(v, t), [u, e] = li[j]; if (e.textContent !== n + '') { e.textContent = num[j] = n; u.style.width = n / top * 100 + '%'; ch = true; } });
     if (ch) { ord = num.some(Boolean) ? ord.map((j, i) => [j, i]).sort((a, b) => num[b[0]] - num[a[0]] || a[1] - b[1]).map(x => x[0]) : rank.map((_, j) => j); ord.forEach((j, i) => { rows[j].style.transform = `translateY(${(i - j) * 100}%)`; }); } /* 名次：班數真的超過才換位置，同分不動 */ if (!held) rg.value = t - A; now3.style.setProperty('--p', ((t - A) / LEN * 100).toFixed(2) + '%');
   }
-  let t = A + 3900, last = 0, on = false, gone = 0; window.go3t = x => { t = A + x; }; // go3t：檢查用
+  let t = 600 + 3900, last = 0, on = false, gone = 0; window.go3t = x => { t = 600 + x; }; // go3t：檢查用
   rg.addEventListener('pointerdown', () => held = true); for (const e of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) rg.addEventListener(e, () => held = false);
   /* 手機：手指左右拖時間軸。直著滑仍是捲頁（touch-action:pan-y），橫移超過 4px 才算拖，點一下直接跳到那個時間 */
   const tl = now3.querySelector('.tl'), bar = now3.querySelector('.bar'); let fx = null;
@@ -2829,7 +2837,7 @@ if (w) { const r3 = r * 2; c.globalAlpha = w * life * L.q; c.drawImage(spot(u.rg
     if (!see()) { gone ||= n; if (n - gone > 900) { on = false; last = 0; return; } } else gone = 0; // 淡出完才停
     if (last && !held) t += Math.min(100, n - last) / 1000 * SPEED; last = n; if (t >= A + LEN) t -= LEN; draw(t); tags(t); requestAnimationFrame(step);
   }
-  const wake = () => { if (T3.calm) { if (see()) { draw(A + 4500); tags(A + 4500); } } else if (!on && see()) { on = true; gone = 0; requestAnimationFrame(step); } }; // 系統設定減少動態：只畫 8 時 15 分的一格
+  const wake = () => { if (T3.calm) { if (see()) { draw(600 + 4500); tags(600 + 4500); } } else if (!on && see()) { on = true; gone = 0; requestAnimationFrame(step); } }; // 系統設定減少動態：只畫 8 時 15 分的一格
   addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake); if (T3.calm) new MutationObserver(wake).observe(M, { attributes: true, attributeFilter: ['viewBox'] }); wake();
 }
 
