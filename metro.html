@@ -1374,6 +1374,36 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .now3 .nt{margin-top:8px;font-size:14px;line-height:20px;color:#a1a1a1}
 @media(max-width:860px){.v3 .now3{pointer-events:none}.v3 .now3 .tl{pointer-events:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.v3 .now3 input{pointer-events:none}}
 @media(max-width:860px){.v3 .now3 .nt{font-size:12px;line-height:16px;text-align:left}} /* 手機：備註 12px，390 寬放得下一行 */
+/* 12/24 手機：備註、圖說距離上面的圖一律 12px。例外：「擠了多少人」那張（.carfig）的註維持原樣 */
+@media(max-width:860px){.v3 article figure:not(.carfig)>figcaption{margin-top:12px!important}.v3 article .src3{margin-top:-36px!important}.v3 .now3 .nt{margin-top:12px}}
+/* 12/24 文末「資料來源／註」兩行的行距和開頭備註一樣：行高 20px、中間不另外留空 */
+.v3 .srcend p{line-height:20px!important}.v3 .srcend p:not(:last-child){margin-bottom:0!important}
+/* 12/24 第幾節 v10／v11：一條線一列車。車廂和前面結果面板的列車同一種：直的（11×15 等比放大成 28×36）、節間留縫、只有頭尾上緣外側大圓角；電腦、手機同一個尺寸 */
+.v3 #five2 .k10{margin:12px 0 16px;font-size:12px;line-height:16px;color:#a1a1a1}
+.v3 #five2 .k11{display:flex;align-items:center;gap:4px}.v3 .k11 span:first-of-type{margin-left:8px}
+.v3 .k11 i{width:64px;height:12px;background:linear-gradient(90deg,#74c96c,#ffd54d)}
+.v3 .f10,.v3 .g10{display:grid;gap:12px}
+.v3 .f10 :is(.h10,.r10,.fr10,.br10){display:grid;grid-template-columns:100px repeat(6,minmax(0,28px));column-gap:4px;align-items:center;margin:0}
+.v3 .f10 .h10{margin-bottom:-4px;font-size:12px;line-height:16px;color:#a1a1a1}
+.v3 .f10 i{font-style:normal;font-family:Roboto,sans-serif;text-align:center}
+.v3 .f10 b{display:flex;align-items:center;font-size:14px;line-height:20px;font-weight:700;color:#fafafa;white-space:nowrap}
+.v3 .f10 b .ln{width:14px!important;height:14px!important;margin:0 4px 0 0!important}
+.v3 .r10>i{height:36px;font-size:12px;line-height:36px;color:#171717}
+.v3 .r10>b+i{border-top-left-radius:12px}.v3 .r10>i:last-child{border-top-right-radius:12px}
+/* 框住 3 條線的第 2–5 節，拉線寫說明：電腦從第一、二列中間的縫往右拉，手機往下拉 */
+.v3 .g10{position:relative}.v3 .f10 .fr10{position:absolute;inset:-4px 0;align-items:stretch;pointer-events:none}
+.v3 .fr10 u{grid-area:1/3/2/7;margin:0 -4px;border:4px solid #fafafa} /* 框貼著車廂，中間不留黑縫 */
+.v3 .fr10 em{grid-area:1/7/2/8;position:relative;align-self:start;top:46px;height:1px;margin:0 -24px 0 0;background:#fafafa;font-style:normal}
+.v3 .fr10 em span{position:absolute;left:100%;top:-10px;margin-left:4px;font-size:14px;line-height:20px;color:#fafafa;white-space:nowrap}
+@media(max-width:700px){.v3 .g10{margin-bottom:32px}
+.v3 .fr10 em{grid-area:1/3/2/7;align-self:end;justify-self:center;top:12px;width:1px;height:12px;margin:0}
+.v3 .fr10 em span{left:50%;top:100%;margin:0;transform:translateX(-50%)}}
+/* 文湖線頭尾：各框一節（沿著車廂的圓角），下面拉線合在一起 */
+.v3 .r10.ends>b+i,.v3 .r10.ends>i:last-child{box-shadow:0 0 0 4px #fafafa}
+.v3 .f10 .br10{margin-top:-8px}.v3 .br10 u{grid-column:2/6;height:8px;margin:0 calc((100% - 12px)/8);border:1px solid #fafafa;border-top:0}
+.v3 .br10 span{grid-column:2/6;justify-self:center;margin-top:4px;font-size:14px;line-height:20px;color:#fafafa}
+.v3 .k12 i{background:linear-gradient(90deg,#525252,#d4d4d4)}
+.v3 #five2 .k11{flex-wrap:wrap}.v3 .k11 .n13{margin-left:12px}.v3 .f13 .r10>i{font-size:14px}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -1412,7 +1442,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body class="dark v3">
 <script>window.M3=()=>{const d=document.documentElement,w=d.clientWidth,m=w>=1280?(w-1224)/2:24;d.style.setProperty("--m",m+"px");return m};M3();addEventListener("resize",M3)</script>
 <header class="hero op3">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 16:25</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 17:39</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -2852,45 +2882,26 @@ if (w) { const r3 = r * 2; c.globalAlpha = w * life * L.q; c.drawImage(spot(u.rg
   addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake); if (T3.calm) new MutationObserver(wake).observe(M, { attributes: true, attributeFilter: ['viewBox'] }); wake();
 }
 
-/* 你平常搭第幾節 v8：每節車廂一根長條。
-   數值＝平均擁擠度等級（綠1、黃2、橘3、紅4），長條從等級1起算（1為最低可能值）。
-   資料：團隊彙總 csv「彙總_路線_車廂位置_合併方向與時段」scope＝平假日合併的 mean_level，
-   8/31–9/6，7–9、17–19 時，兩方向、早晚、平假日合計。切換：合併.py 的 FIVE */
+/* 你平常搭第幾節 v13：同 v11，車廂裡改寫第幾節（1–6），等級滑過或點一下才顯示，圖例改成低／高。以下為 v11 說明。
+   v11：版面同 v10（一條線一列車），顏色和數字換成平均擁擠等級：最低1.3＝綠，最高1.8＝黃，中間是黃綠。
+   資料同 v8：團隊彙總 csv scope＝平假日合併的 mean_level。切換：合併.py 的 FIVE */
 {
-  const DH = {"BL": [1.5322, 1.7835, 1.8097, 1.7971, 1.7803, 1.4994], "R": [1.5885, 1.645, 1.6463, 1.6516, 1.662, 1.5806], "O": [1.5065, 1.6929, 1.6267, 1.6148, 1.6517, 1.5087], "G": [1.2953, 1.5112, 1.5676, 1.5315, 1.4413, 1.2655], "BR": [1.8144, 1.6385, 1.6592, 1.7451]}, LO = 1, HI = 2.2;
-  /* 寬螢幕五張並排，總寬和內文一樣660，座標約等於螢幕像素：左邊28放刻度、右邊54放「車廂節次」，中間五列車各寬106、間隔12，等級線連成一條。700 以下一排2張（較寬時3張），座標就是螢幕像素，字才不會縮到12以下 */
-  const box = $('five2'), mq = matchMedia('(max-width:700px)');
-  const draw = () => {
-  const m = mq.matches, cw = box.clientWidth, col = cw >= 520 ? 3 : 2, [W, H, YT, YB, SL, TH] = m ? [cw / col, 152, 10, 110, 0, 18] : [132, 182, 8, 150, 0, 18];
-  const y = v => YB - (v - LO) / (HI - LO) * (YB - YT);
-  box.querySelector('ul')?.remove(); box.insertAdjacentHTML('afterbegin', `<ul class="five2l g6 g7 g8" style="--n:${col}">` + Object.entries(LINE).map(([l, name], k) => {
-    const n0 = Object.keys(LINE).length, i0 = k % col, pw = (cw - 28 - 12 * (col - 1)) / col, xl = 28 + i0 * (pw + 12) - i0 * W; // 手機：同一排共用左邊的刻度，等級線連到那一排最後一張
-    const [X0, X1] = m ? [xl, xl + pw] : [28 - 14 * k, 134 - 14 * k], GX = m ? X0 + Math.min(col, n0 - k) * (pw + 12) - 12 : 606;
-    const a = DH[l], n = a.length, step = (X1 - X0) / n, bw = (X1 - X0) / 6 * .33; // 各線同粗，以6節的線為準
-    /* 頭尾車廂是梯形，數字和長條往內移，對齊梯形的視覺中心 */
-    const mid = i => X0 + step * (i + .5) + (i === 0 ? 1 : i === n - 1 ? -1 : 0) * (SL * .36);
-    const grid = [1.5, 2, 1].map(p => { const c = p === 1 ? 'y1' : p === 2 ? 'y2' : 'yh';
-      return (m ? i0 : k) ? '' : `<line x1="${X0}" x2="${GX}" y1="${y(p)}" y2="${y(p)}" class="gl ${c}"/><text x="${X0 - 8}" y="${y(p) + 4}" class="ax ${c}">${p}</text>`; }).join('');
-    /* X 軸畫成一列車：一格一節，頭尾兩節外側斜切 */
-    const CT = YB + 3, CB = CT + TH;
-    /* 和文章裡其他列車同一種：一節一塊實心，節與節之間留 2，頭尾上緣外側圓角 */
-    const r = 5, train = '<g class="car">' + a.map((x, i) => { const L = X0 + step * i + (i ? 1 : 0), R = X0 + step * (i + 1) - (i < n - 1 ? 1 : 0), p = i ? 0 : r, q = i < n - 1 ? 0 : r;
-      return `<path d="M${L} ${CB}V${CT + p}Q${L} ${CT} ${L + p} ${CT}H${R - q}Q${R} ${CT} ${R} ${CT + q}V${CB}Z"/><text x="${(L + R) / 2}" y="${CB - 4.5}">${i + 1}</text>`; }).join('') + '</g>';
-    const bars = a.map((x, i) => { const cx = mid(i);
-      return `<rect class="d2" data-tip="${l}｜第${i + 1}節｜${x.toFixed(2)}" x="${cx - bw / 2}" y="${y(x)}" width="${bw}" height="${YB + (mq.matches ? .33 : .25) - y(x)}"/>`; }).join('');
-    return `<li style="--c:${window.LINE_[l]}"><svg viewBox="0 0 ${W} ${m && k >= col ? H - 12 : H}" role="img" aria-label="${name}，各節車廂平均擁擠度等級。${a.map((x, i) => `第${i + 1}節${x.toFixed(2)}`).join('、')}">${grid}${bars}${train}${l === 'BL' ? `<text class="at" x="0" y="8" style="text-anchor:start">擁擠等級</text>` : ''}${mq.matches ? l === 'BL' ? `<text class="at" x="${(X0 + X1) / 2}" y="${YB + 38}">車廂節次</text>` : '' : l === 'BR' ? `<text class="at" x="${X1 + 6}" y="${CB - 4.5}" style="text-anchor:start">車廂節次</text>` : ''}</svg><h4${m ? ` style="transform:translateX(${(X0 + pw / 2 - W / 2).toFixed(1)}px)"` : ` style="transform:translateX(${((15 - 14 * k) / 1.32).toFixed(1)}%)"`}>${lnb(l)}${name}</h4></li>`;
-  }).join('') + '</ul>'); };
-  /* 滑過或點長條顯示數值 */
-  const tip = document.createElement('div'); tip.className = 'tip7'; box.append(tip);
-  const show = e => { const r = e.target.closest('rect[data-tip]'); if (!r) { tip.hidden = true; box.querySelectorAll('rect.on').forEach(x => x.classList.remove('on')); return; }
-    const [l, a, v] = r.dataset.tip.split('｜'); tip.innerHTML = `<b>${lnb(l)}${a}</b><b>等級${v}</b>`; tip.hidden = false;
-    box.querySelectorAll('rect.on').forEach(x => x.classList.remove('on')); r.classList.add('on');
-    const bb = box.getBoundingClientRect(), rb = r.getBoundingClientRect();
-    const cx = rb.left + rb.width / 2 - bb.left, w = tip.offsetWidth, r2 = cx + w > bb.width && cx - w >= 0, x = r2 ? cx - w : Math.min(cx, bb.width - w); /* 標籤的直邊和尖尖永遠對準長條 */
+  const DH = {"BL": [1.5322, 1.7835, 1.8097, 1.7971, 1.7803, 1.4994], "R": [1.5885, 1.645, 1.6463, 1.6516, 1.662, 1.5806], "O": [1.5065, 1.6929, 1.6267, 1.6148, 1.6517, 1.5087], "G": [1.2953, 1.5112, 1.5676, 1.5315, 1.4413, 1.2655], "BR": [1.8144, 1.6385, 1.6592, 1.7451]};
+  const A = [116, 201, 108], B = [255, 213, 77]; /* 圖例的綠和黃 */
+  const all = Object.values(DH).flat(), lo = Math.min(...all), hi = Math.max(...all); /* 漸層只用實際範圍 1.3–1.8，差別才看得出來 */
+  const col = v => `rgb(${A.map((a, i) => Math.round(a + (B[i] - a) * (v - lo) / (hi - lo)))})`;
+  const row = l => `<div class="r10" role="img" aria-label="${LINE[l]}，各節車廂平均擁擠等級。${DH[l].map((v, i) => `第${i + 1}節${v.toFixed(2)}`).join('、')}"><b>${lnb(l)}${LINE[l]}</b>${DH[l].map((v, i) => `<i style="background:${col(v)}" data-v="${l}｜第${i + 1}節｜${v.toFixed(2)}">${i + 1}</i>`).join('')}</div>`;
+  /* 標題說的 3 條線排在一起、框住第 2–5 節；淡水信義線較平均、文湖線頭尾較擠，放後面不框 */
+  $('five2').innerHTML = `<p class="k10 k11">平均擁擠等級<span>低</span><i></i><span>高</span><span class="n13">數字為車廂節次</span></p><div class="f10 f13"><div class="g10">${['BL', 'O', 'G'].map(row).join('')}<div class="fr10"><u></u><em><span>較頭尾車廂擁擠</span></em></div></div>${row('R')}${row('BR').replace('r10', 'r10 ends')}<div class="br10"><u></u><span>較擁擠</span></div></div>`;
+  /* 滑過或點一下車廂：顯示平均等級，標籤樣式同其他圖 */
+  const box = $('five2'), tip = document.createElement('div'); tip.className = 'tip7'; tip.hidden = true; box.append(tip);
+  const hide = () => { tip.hidden = true; };
+  const show = e => { const c = e.target.closest('i[data-v]'); if (!c) return hide();
+    const [l, a, v] = c.dataset.v.split('｜'); tip.innerHTML = `<b>${lnb(l)}${a}</b><b>等級${v}</b>`; tip.hidden = false;
+    const bb = box.getBoundingClientRect(), rb = c.getBoundingClientRect(), cx = rb.left + rb.width / 2 - bb.left, w = tip.offsetWidth, r2 = cx + w > bb.width && cx - w >= 0, x = r2 ? cx - w : Math.min(cx, bb.width - w);
     tip.style.left = x + 'px'; tip.classList.toggle('r', r2); tip.style.setProperty('--t', (r2 ? 0 : cx - x) + 'px'); tip.style.top = rb.top - bb.top - 14 + 'px'; };
-  box.addEventListener('pointerover', show); box.addEventListener('pointerdown', show);
-  box.addEventListener('pointerleave', () => { tip.hidden = true; box.querySelectorAll('rect.on').forEach(x => x.classList.remove('on')); });
-  tip.hidden = true; draw(); let bw0 = box.clientWidth; new ResizeObserver(() => { if (box.clientWidth === bw0) return; bw0 = box.clientWidth; tip.hidden = true; draw(); }).observe(box); mq.addEventListener('change', () => { tip.hidden = true; draw(); });
+  box.addEventListener('pointerover', show); box.addEventListener('pointerdown', show); box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  document.addEventListener('pointerdown', e => { if (!box.contains(e.target)) hide(); }); addEventListener('resize', hide);
 }
 </script>
 <script>
