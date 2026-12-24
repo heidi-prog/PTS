@@ -1416,6 +1416,9 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 @media(max-width:860px) and (max-height:600px){.v3 .hero.op3:not(.done)>.title.title.title{padding-bottom:12px!important}}
 @media(prefers-reduced-motion:reduce){.v3 .dn3 path{animation:none}}
 @media(max-width:860px){.v3 .hero.op3.op3:not(.done){grid-template-rows:auto 300vh auto;grid-template-rows:auto 300svh auto}} /* 第一列原本至少一整個螢幕高，把標題擋在外面 */
+/* 12/24 「你搭的捷運，哪站最擠？」字級和步驟標題（在地圖上點選起點）一樣：手機 18、電腦 20，行高 28 */
+@media(max-width:860px){.v3 .op3>.lead3.lead3 .q3{font-size:18px;line-height:28px}.v3 .op3>.lead3 .dn3{margin:-2px 0}}
+@media(min-width:861px){.v3 .title>.lead3.lead3 .q3{font-size:20px;line-height:28px}.v3 .title>.lead3 .dn3{margin:-4px 0}}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -1454,7 +1457,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body class="dark v3">
 <script>window.M3=()=>{const d=document.documentElement,w=d.clientWidth,m=w>=1280?(w-1224)/2:24;d.style.setProperty("--m",m+"px");return m};M3();addEventListener("resize",M3)</script>
 <header class="hero op3">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 17:58</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 18:09</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -1768,6 +1771,7 @@ for (const n of Object.values(nodes)) {
   g.addEventListener('pointerenter', () => { hover = n.name; labels(); }); g.addEventListener('pointerleave', () => { hover = null; labels(); });
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(n.name); } });
 }
+  const under3 = (b, v, u) => { const l = document.querySelector('.hero.on3:not(.done) #lead3 .q3'); if (!l) return false; const t = parseFloat(getComputedStyle(l.parentNode).top) || 66, L = v[0] + 24 * u, T = v[1] + t * u; return b.x < L + 11.5 * parseFloat(getComputedStyle(l).fontSize) * u && b.x + b.width > L && b.y < T + l.offsetHeight * u && b.y + b.height > T; };
 function labels() {
   const g = G('labels'); g.textContent = ''; const on = new Set(), boxes = [], u = U(), big = (innerWidth <= 860 && !V3 ? 1.45 : 1) * u;
   const hitBox = b => boxes.some(o => b.x < o.x + o.width && o.x < b.x + b.width && b.y < o.y + o.height && o.y < b.y + b.height);
@@ -1775,14 +1779,14 @@ function labels() {
   if (mk) { // 最擠的一站，用深色站牌標出來
     const p = nodes[mk.s], t = el('text', { class: 'tag', x: p.x, y: p.y - 19 * big, 'text-anchor': 'middle' }, g); t.textContent = worst ? `${worst.s} 最擠` : mk.s;
     let b = t.getBBox(); const v = V3 ? T3.vbOf(svg) : [0, 0, 735], sh = Math.max(0, v[0] + 8 * u - b.x) - Math.max(0, b.x + b.width - v[0] - v[2] + 8 * u); t.setAttribute('x', p.x + sh); b = t.getBBox();
-    const r = el('rect', { x: b.x - 7 * u, y: b.y - 3 * u, width: b.width + 14 * u, height: b.height + 6 * u, rx: 4 * u, fill: 'var(--ink)' }); g.insertBefore(r, t); el('circle', { cx: p.x, cy: p.y, r: 10 * u, class: 'ring', style: ripAt(), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3 * u }, g); if (worst) boxes.push(r.getBBox()); else { r.remove(); t.remove(); const q = window.box3?.(); if (q) boxes.push(q); }
+    const r = el('rect', { x: b.x - 7 * u, y: b.y - 3 * u, width: b.width + 14 * u, height: b.height + 6 * u, rx: 4 * u, fill: 'var(--ink)' }); g.insertBefore(r, t); el('circle', { cx: p.x, cy: p.y, r: 10 * u, class: 'ring', style: ripAt(), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3 * u }, g); if (worst) boxes.push(r.getBBox()); else { r.remove(); t.remove(); on.add(mk.s); }
   }
   if (route.length) { on.add(route[0]); legsOf(route).forEach(l => on.add(l.st.at(-1))); } if (hover) on.add(hover); for (const q of window.sel3 || []) on.add(q);
   for (const n of new Set([...on, ...(V3 && worst ? [] : ['淡水', '廣慈／奉天宮', '頂埔', '南港展覽館', '蘆洲', '迴龍', '南勢角', '松山', '新店', '動物園']), ...(V3 && !worst && u < .42 ? Object.keys(nodes) : [])])) {
-    if (mk && n === mk.s) continue;
+    if (worst && n === mk.s) continue;
     const [dx, dy, an] = LABEL[n] || [11, -8, 'start'], p = nodes[n], e = el('text', { x: p.x + dx * big, y: p.y + dy * big, 'text-anchor': an, class: on.has(n) ? 'on' : '' }, g);
     e.textContent = n; let b = e.getBBox(); if (V3 && on.has(n)) { const v = T3.vbOf(svg), m = 8 * u; if (p.x > v[0] && p.x < v[0] + v[2]) { const d = Math.max(0, v[0] + m - b.x) - Math.max(0, b.x + b.width - v[0] - v[2] + m); if (d) { e.setAttribute('x', p.x + dx * big + d); b = e.getBBox(); } } } // 起訖站名超出畫面就往內推
-    const off = V3 && innerWidth <= 860 && !on.has(n) && (() => { const v = T3.vbOf(svg); return b.x < v[0] + 3 * u || b.x + b.width > v[0] + v[2] - 3 * u; })(); // 手機：會被螢幕邊切掉的站名不畫
+    const off = V3 && innerWidth <= 860 && !on.has(n) && (() => { const v = T3.vbOf(svg); return b.x < v[0] + 3 * u || b.x + b.width > v[0] + v[2] - 3 * u || under3(b, v, u); })(); // 手機：會被螢幕邊切掉的站名不畫
     if ((hitBox(b) || off) && n !== hover) e.remove(); else boxes.push(b);
   }
 }
@@ -2537,8 +2541,8 @@ const EDGE = () => document.querySelector('.hero .map').getBoundingClientRect().
   /* 選站的鏡頭：路網放在問句下緣和面板上緣之間。問句的位置用「停好之後」的（sticky 的 top），不用當下的——還在捲動時拿當下的位置算，路網會突然縮小又彈回來 */
   const full3 = () => {
     if (!small() || H0.classList.contains('done')) { const [t, b0] = room(), b = Math.min(b0, tx3() - 8); return fit3all(small() ? [t + 24, 30, M.clientHeight - b + 62, 30] : [Math.max(t + 44, Math.min(top3() + 34, b - 154)), 30, M.clientHeight - b + 24, 30]); }
-    const l = $('lead3'), t = l ? (parseFloat(getComputedStyle(l).top) || 66) + l.querySelector('.q3').offsetHeight - 16 : 80, b = Math.min(parseFloat(getComputedStyle(P).top) || innerHeight * .69, tx3() - 8);
-    return fit3all([t + 24, 30, M.clientHeight - b + 62, 30]);
+    const l = $('lead3'), t = l ? (parseFloat(getComputedStyle(l).top) || 66) + l.querySelector('.q3').offsetHeight + 8 : 104, b = Math.min(parseFloat(getComputedStyle(P).top) || innerHeight * .69, tx3() - 8);
+    return fit3all([t + 24, 30, M.clientHeight - b + 40, 30]);
   };
   /* 開場的鏡頭：路網比畫面寬一點（ZOOM 倍，左右突出去沒關係），放在日期和內文之間的正中間 */
   const first3 = () => { const to = full3(), t = top3(), b = tx3(), a = fit3all([t + 24, 30, M.clientHeight - b + 24, 30]), W = Math.min(a[2], to[2]) / ZOOM, H = W * M.clientHeight / M.clientWidth, c = [to[0] + to[2] / 2, 0], ys = all.map(n => n.y); return [c[0] - W / 2, (Math.min(...ys) + Math.max(...ys)) / 2 - H * (t + b) / 2 / M.clientHeight, W, H]; };
