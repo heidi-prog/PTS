@@ -641,7 +641,7 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .hero{--pt:max(46vh,300px);--pt:max(46svh,300px)}
 .v3 .hero:not(.done) .panel{width:calc(100% - 24px);max-width:none;margin:auto 12px 36px;padding:12px}
 .v3 .hero:not(.done) .map .mapboxgl-ctrl-bottom-left,.v3 .hero:not(.done) .map .mapboxgl-ctrl-bottom-right{bottom:2px}
-.v3 #map .dot{r:calc(3.6px*var(--u))}.v3 #map.near3 .dot{r:calc(7px*var(--u));stroke-width:3}.v3 #map.has:not(.done) .track{opacity:.72}
+.v3 #map .dot{r:calc(3.6px*var(--u))}.v3 #map.near3 .dot{r:calc(7px*var(--u));stroke-width:3}
 .v3 #map .labels{pointer-events:none}
 }
 /* 選站面板、線路圖、轉乘站：電腦和手機同一套 */
@@ -1324,11 +1324,13 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .coach3 #ln3{transition:opacity .25s}.v3 .coach3[data-s="1"] #ln3{opacity:0;visibility:hidden}
 /* 12/24 手機第 1 步車站輪流閃的漣漪：和「最擠」同一種，閃一次就消失 */
 .v3 #map .tap3{animation-iteration-count:1;animation-fill-mode:both;pointer-events:none}
-/* 12/24 手機第 1 步的出場順序：面板捲到定位（.in3s）後，進度條、文字、箭頭一起淡入，再來下面兩個按鈕，車站最後才閃（開頭3d.js） */
+/* 12/24 手機第 1 步的出場順序：面板捲到定位（.in3s）後，進度條、文字、箭頭和下面兩個按鈕一起淡入，車站最後才閃（開頭3d.js） */
 @media(max-width:860px){.v3 .hero:not(.done):not(.in3s) .panel:has(>.coach3[data-s="1"]){background:none!important}
 .v3 .hero:not(.done):not(.in3s) .coach3[data-s="1"] :is(.pg3,.t,.f){opacity:0;visibility:hidden}}
 @media(max-width:860px) and (prefers-reduced-motion:no-preference){.v3 .hero:not(.done) .panel{transition:background-color .4s}.v3 .coach3 :is(.pg3,.t,.f){transition:opacity .15s,visibility .15s}
-.v3 .hero.in3s .coach3[data-s="1"] :is(.pg3,.t){transition:opacity .5s .3s,visibility 0s .3s}.v3 .hero.in3s .coach3[data-s="1"] .f{transition:opacity .5s .8s,visibility 0s .8s}}
+.v3 .hero.in3s .coach3[data-s="1"] :is(.pg3,.t,.f){transition:opacity .5s .3s,visibility 0s .3s}}
+/* 12/24 手機選站停久一點：標題停好後要再捲兩個畫面高才會離開（原本一個），避免一滑就略過互動。出結果後不適用 */
+@media(max-width:860px){.v3 .hero.op3:not(.done){grid-template-rows:minmax(100vh,auto) 300vh auto;grid-template-rows:minmax(100svh,auto) 300svh auto}}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -1367,7 +1369,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body class="dark v3">
 <script>window.M3=()=>{const d=document.documentElement,w=d.clientWidth,m=w>=1280?(w-1224)/2:24;d.style.setProperty("--m",m+"px");return m};M3();addEventListener("resize",M3)</script>
 <header class="hero op3">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 12:02</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 12:16</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -2417,19 +2419,33 @@ const EDGE = () => document.querySelector('.hero .map').getBoundingClientRect().
   /* 手機版第一幕：標題在上、路網在中間、文字從路網下方開始，先露出前幾行；兩幕用同一個鏡頭，路網不會跳。矮螢幕至少留 130 給路網 */
   const top3 = () => { const u = T0.querySelector('.upd'); return small() && u ? u.getBoundingClientRect().bottom - T0.getBoundingClientRect().top : 0; };
   const tx3 = () => { const x = T0.querySelector('.in3'); return x && small() ? x.getBoundingClientRect().top - T0.getBoundingClientRect().top : 1e4; }; // 第一幕內文的起點（相對地圖上緣）
-  const picking3 = () => H0.classList.contains('pk3') || small() && H0.classList.contains('on3'); // 手機一進選站就用選站的鏡頭：路網往上，之後每一步都在同一個位置
-  const full3 = () => { const [t, b0] = room(), b = Math.min(b0, tx3() - 8); if (!picking3()) return T3.box(M, all.map(n => [n.x, n.y]), [Math.max(t + 44, Math.min(top3() + 34, b - 154)), 30, M.clientHeight - b + 24, 30]); return T3.box(M, all.map(n => [n.x, n.y]), [t + (picking3() ? 24 : 44), 30, M.clientHeight - b + (picking3() ? 62 : 24), 30]); };
-  /* 手機版：第一幕路網先放大（ZOOM 倍、以市中心為準，四周裁切沒關係），文字捲到快結束時跟著捲動慢慢縮小到整個路網；已經在選站就不動鏡頭 */
-  const ZOOM = 1, idle = () => small() && !H0.classList.contains('done') && !Q.length && !cand;
-  const prog = () => { const v = innerHeight, q = Math.min(1, Math.max(0, (v * .46 - T0.getBoundingClientRect().bottom) / (v * .42))); return q * q * (3 - 2 * q); };
-  window.home3 = () => {
-    const to = full3(), q = idle() ? prog() : 1; if (q === 1 || ZOOM === 1) return to;
-    const c = nodes['忠孝新生'], W = to[2] / ZOOM, H = to[3] / ZOOM, r = M.getBoundingClientRect(), y = (top3() + innerHeight * .62) / 2 / r.height, from = [c.x - W / 2, c.y - H * y, W, H];
-    const w = W * ZOOM ** q, h = H * ZOOM ** q, g = (w - W) / (to[2] - W); return [from[0] + (to[0] - from[0]) * g, from[1] + (to[1] - from[1]) * g, w, h];
+  const fit3all = p => T3.box(M, all.map(n => [n.x, n.y]), p);
+  /* 選站的鏡頭：路網放在問句下緣和面板上緣之間。問句的位置用「停好之後」的（sticky 的 top），不用當下的——還在捲動時拿當下的位置算，路網會突然縮小又彈回來 */
+  const full3 = () => {
+    if (!small() || H0.classList.contains('done')) { const [t, b0] = room(), b = Math.min(b0, tx3() - 8); return fit3all(small() ? [t + 24, 30, M.clientHeight - b + 62, 30] : [Math.max(t + 44, Math.min(top3() + 34, b - 154)), 30, M.clientHeight - b + 24, 30]); }
+    const l = $('lead3'), t = l ? (parseFloat(getComputedStyle(l).top) || 66) + l.querySelector('.q3').offsetHeight - 16 : 80, b = Math.min(parseFloat(getComputedStyle(P).top) || innerHeight * .69, tx3() - 8);
+    return fit3all([t + 24, 30, M.clientHeight - b + 62, 30]);
   };
-  let q0 = -1; const zoom3 = () => { const q = idle() ? prog() : 1; H0.classList.toggle('z3', q < .97); if (!idle() || q === q0) return; q0 = q; M.fly = (M.fly || 0) + 1; M.classList.remove('flying'); T3.set(M, home3()); if (q === 1 || q === 0) labels(); };
-  addEventListener('scroll', zoom3, { passive: true });
-  addEventListener('resize', zoom3); requestAnimationFrame(zoom3); { let was = H0.classList.contains('on3'); new MutationObserver(() => { const on = H0.classList.contains('on3'); if (on === was) return; was = on; if (small() && idle() && !zoomed) T3.fly(M, home3(), 450, labels); }).observe(H0, { attributes: true, attributeFilter: ['class'] }); } // 手機進出選站：路網移到選站的位置
+  /* 開場的鏡頭：路網比畫面寬一點（ZOOM 倍，左右突出去沒關係），放在日期和內文之間的正中間 */
+  const first3 = () => { const to = full3(), t = top3(), b = tx3(), a = fit3all([t + 24, 30, M.clientHeight - b + 24, 30]), W = Math.min(a[2], to[2]) / ZOOM, H = W * M.clientHeight / M.clientWidth, c = [to[0] + to[2] / 2, 0], ys = all.map(n => n.y); return [c[0] - W / 2, (Math.min(...ys) + Math.max(...ys)) / 2 - H * (t + b) / 2 / M.clientHeight, W, H]; };
+  /* 手機版：從開場的鏡頭到選站的鏡頭，只看捲到哪裡（q：0→1），中間沒有別的指令插手，不會跳。
+     每一格往目標靠近一點（q3），手指一頓一頓捲、網址列收合時也是順的 */
+  const ZOOM = 1.25, idle = () => small() && !H0.classList.contains('done') && !Q.length && !cand;
+  const prog = () => { const v = M.clientHeight, q = Math.min(1, Math.max(0, (v * .62 - T0.getBoundingClientRect().bottom) / (v * .58))); return q * q * (3 - 2 * q); };
+  let q3 = 0, run3 = 0, last3 = '';
+  window.home3 = () => {
+    const to = full3(), q = idle() ? q3 : 1; if (q >= 1) return to; const from = first3(); if (q <= 0) return from;
+    const m = (to[2] / from[2]) ** q, w = from[2] * m, h = from[3] * m, d = to[2] - from[2], g = Math.abs(d) < 1 ? q : (w - from[2]) / d; return [from[0] + (to[0] - from[0]) * g, from[1] + (to[1] - from[1]) * g, w, h];
+  };
+  const zoom3 = () => {
+    if (!idle()) { q3 = 1; H0.classList.remove('z3'); return; } if (run3 || zoomed) return; let n0 = performance.now();
+    const step = n => {
+      run3 = 0; if (!idle() || zoomed) return zoom3(); const to = prog(), d = to - q3; q3 = T3.calm || Math.abs(d) < .002 ? to : q3 + d * (1 - Math.exp(-Math.max(8, n - n0) / 90)); n0 = n;
+      H0.classList.toggle('z3', q3 < .97); const v = home3(), s = v.map(x => x.toFixed(2)).join(); if (s !== last3 || M.classList.contains('flying')) { last3 = s; M.fly = (M.fly || 0) + 1; M.classList.remove('flying'); T3.set(M, v); }
+      if (q3 !== to) run3 = requestAnimationFrame(step); else labels();
+    }; run3 = requestAnimationFrame(step);
+  };
+  addEventListener('scroll', zoom3, { passive: true }); addEventListener('resize', zoom3); requestAnimationFrame(() => { if (idle()) q3 = prog(); zoom3(); });
   const look = (s, k = 2.9) => { const [t, b] = room(), n = nodes[s], W = M.clientWidth / k, H = M.clientHeight / k; return [n.x - W / 2, n.y - (t + b - 34) / 2 / k, W, H]; };
   const fly = (to, f) => { M.classList.toggle('near3', zoomed); if (small() || f) T3.fly(M, to, 450, labels); };
   const back = () => { const z = zoomed; zoomed = false; if (z) fly(home3(), true); else M.classList.remove('near3'); }; // 有放大過才拉回全圖
@@ -2665,7 +2681,7 @@ E.forEach((e, i) => { if (e.className === 'chg') { e.tabIndex = 0; e.setAttribut
   $('byname3').onclick = () => open3(); $('see3b').onclick = () => $('see3').click(); $('redo3b').onclick = () => $('redo3').click(); $('again3b').onclick = () => $('again3').click(); $('quick3b').onclick = () => go3.build(['江子翠', '忠孝復興']);
   ui(); document.fonts?.ready.then(() => { ui(); if (small() && route.length < 2 && !zoomed) T3.fly(M, home3(), 0, labels); });
   /* 手機：面板或畫面大小一變（換手機、轉向、網址列收合），路網重新放到問句和面板之間 */
-  { let ph = 0, pt = 0; new ResizeObserver(() => { const h = P.offsetHeight, t = innerHeight; if (h === ph && t === pt) return; ph = h; pt = t; if (small() && route.length < 2 && !zoomed && H0.classList.contains('on3')) T3.fly(M, home3(), 300, labels); }).observe(P); }
+  { let ph = 0, pt = 0; new ResizeObserver(() => { const h = P.offsetHeight, t = innerHeight; if (h === ph && t === pt) return; ph = h; pt = t; if (small() && route.length < 2 && !zoomed && H0.classList.contains('on3')) idle() ? zoom3() : T3.fly(M, home3(), 300, labels); }).observe(P); }
 }
 /* 站的感應範圍最多到隔壁站的一半，密集處才不會指到別站 */
 { const c = [...document.querySelectorAll('#map .station')].map(g => [g.querySelector('.hit'), +g.querySelector('.dot').getAttribute('cx'), +g.querySelector('.dot').getAttribute('cy')]);
