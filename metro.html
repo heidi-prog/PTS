@@ -1349,23 +1349,7 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 @media(prefers-reduced-motion:reduce){.v3 .dn3 path{animation:none}}
 /* 開頭：時間、各線累計幾班快擠滿、可以拖的時間（開頭列車3d.js） */
 .v3 .in3>p{display:none} /* 12/24 開頭內文先藏起來，稿子還在 開頭文字.txt */
-.now3{display:none}.v3 .now3{display:block;color:#fafafa}.v3 .now3 p{margin:0}
-.v3 .now3 .ck{margin-top:16px;font-size:16px;line-height:24px}
-.v3 .now3 ul{margin:8px 0 0;padding:0;list-style:none}.v3 .now3 li{display:flex;align-items:center;margin:0;padding:0;font-size:14px;line-height:24px}.v3 .now3 li>span:not([class]){width:84px}
-.v3 .now3 li em{flex:1;height:8px}.v3 .now3 li u{display:block;height:8px;background:var(--c);transition:width .3s}.v3 .now3 li b{width:32px;font-size:16px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.v3 .now3 li small{margin-left:4px;font-size:12px}
-.v3 .now3 .tl{position:relative;padding-top:8px}.v3 .now3 .bar{position:relative;height:4px;background:linear-gradient(90deg,#d4d4d4 var(--p),#525252 var(--p))}
-.v3 .now3 .bar::after{content:'';position:absolute;left:var(--p);top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fafafa}
-.v3 .now3 .ax{position:relative;display:flex;justify-content:space-between;margin-top:12px;font-size:14px;line-height:24px;color:#a1a1a1}.v3 .now3 .ax span{transition:opacity .2s}
-.v3 .now3 time{position:absolute;left:clamp(24px,var(--p),100% - 24px);top:0;width:64px;margin-left:-32px;font-size:20px;font-weight:700;line-height:24px;text-align:center;color:#fafafa;font-variant-numeric:tabular-nums}
-.v3 .now3 input{position:absolute;left:0;top:-6px;width:100%;height:32px;margin:0;opacity:0;cursor:ew-resize}.v3 .now3 .tl:has(input:focus-visible) .bar{outline:2px solid #fafafa;outline-offset:8px}
-.v3 .now3 .nt{margin-top:8px;font-size:14px;line-height:20px;color:#a1a1a1}
-@media(min-width:861px) and (max-height:760px){.v3 .now3 li{line-height:20px}}
-@media(max-width:860px){.v3 .now3{pointer-events:none}.v3 .now3 .tl{pointer-events:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.v3 .now3 .tl::before{content:'';position:absolute;inset:-8px 0 0}.v3 .now3 input{pointer-events:none}}
-@media(max-width:860px) and (max-height:700px){.v3 .now3 li{line-height:20px}}
 .v3 .op3 .title.title :is(.pub,.upd){color:#a1a1a1} /* 12/24 發佈、更新時間灰一點 */
-@media(max-width:345px){.v3 .now3 .ck{font-size:14px}}
-@media(prefers-reduced-motion:no-preference){.v3 .now3 li{transition:transform .5s cubic-bezier(.4,0,.2,1)}}
-@media(max-width:345px){.v3 .now3 .nt{font-size:12px;line-height:16px}.v3 .now3 .ck,.v3 .now3 .ax{margin-top:8px}}
 /* 12/24 手機選站也用電腦版的提示框：黑底細框、右上尖角朝上指向地圖；取代白色箭頭。面板高度不變（232），上面 24 留給尖角，下面 8 和地圖標示隔開 */
 @media(max-width:860px){.v3 .hero:is(.on3,.pk3):not(.done) .panel.panel{padding:24px 24px 0!important;background:none!important}
 .v3 .hero:is(.on3,.pk3):not(.done) .panel>.coach3{box-sizing:border-box;height:calc(100% - 8px)!important;padding:48px 16px 12px!important;border:1px solid #737373!important;background:#171717!important}
@@ -1375,6 +1359,21 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .panel>.coach3::before{right:-1px;width:25px;height:25px;background:#737373;clip-path:polygon(100% 0,100% 100%,0 100%)}
 .v3 .panel>.coach3::after{right:0;width:23px;height:23px;background:#171717;clip-path:polygon(100% 1.4px,100% 100%,1.4px 100%)}}
 @media(max-width:345px){.v3 .panel>.coach3 .f{gap:12px!important}.v3 .panel>.coach3 button.end3{padding:0 8px!important}}
+/* 12/24 開頭面板：標題、五條線的發光波峰（播過的部分亮）、可拖的時間軸、圖例、備註。畫法在 開頭列車3d.js */
+.now3{display:none}.v3 .now3{display:block;color:#fafafa}.v3 .now3 p{margin:0}
+.v3 .now3 .ck{font-size:16px;line-height:24px}
+.v3 .now3 .tl{position:relative;margin-top:8px}
+.v3 .now3 .mxt3{width:max-content;margin-left:var(--x);translate:-50% 0;font-size:12px;line-height:16px;color:#d4d4d4}
+.v3 .now3 .wv{position:relative;height:40px;margin-top:8px}.v3 .now3 .wv canvas{position:absolute;left:-12px;top:-12px;width:calc(100% + 24px);height:calc(100% + 12px);opacity:.3}.v3 .now3 .wv .w1{opacity:1;clip-path:inset(0 calc(100% - 12px - (100% - 24px)*var(--q)) 0 0)}
+.v3 .now3 .bar{position:relative;height:1px;margin-bottom:11px;background:linear-gradient(90deg,#d4d4d4 var(--p),#525252 var(--p))}
+.v3 .now3 .bar::after{content:'';position:absolute;left:var(--p);bottom:0;width:2px;height:44px;margin-left:-1px;background:#fafafa} /* 把手：從波峰頂到時間軸的直線，整塊波峰都可以拖 */
+.v3 .now3 .ax{position:relative;display:flex;justify-content:space-between;font-size:14px;line-height:24px;color:#a1a1a1}.v3 .now3 .ax span{transition:opacity .2s}
+.v3 .now3 time{position:absolute;left:clamp(24px,var(--p),100% - 24px);top:0;width:64px;margin-left:-32px;font-size:20px;font-weight:700;line-height:24px;text-align:center;color:#fafafa;font-variant-numeric:tabular-nums}
+.v3 .now3 input{position:absolute;left:0;top:24px;width:100%;height:56px;margin:0;opacity:0;cursor:ew-resize}.v3 .now3 .tl:has(input:focus-visible) .bar{outline:2px solid #fafafa;outline-offset:8px}
+.v3 .now3 ul{display:flex;flex-wrap:wrap;gap:0 12px;margin:8px 0 0;padding:0;list-style:none}.v3 .now3 li{display:flex;align-items:center;margin:0;padding:0;font-size:12px;line-height:20px}.v3 .now3 li .ln{font-size:8px!important}
+.v3 .now3 .nt{margin-top:8px;font-size:14px;line-height:20px;color:#a1a1a1}
+@media(max-width:860px){.v3 .now3{pointer-events:none}.v3 .now3 .tl{pointer-events:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.v3 .now3 input{pointer-events:none}}
+@media(max-width:345px){.v3 .now3 .nt{font-size:12px;line-height:16px}}
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -1413,7 +1412,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body class="dark v3">
 <script>window.M3=()=>{const d=document.documentElement,w=d.clientWidth,m=w>=1280?(w-1224)/2:24;d.style.setProperty("--m",m+"px");return m};M3();addEventListener("resize",M3)</script>
 <header class="hero op3">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 15:41</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 16:05</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -2777,7 +2776,7 @@ const OPT=[["BL",1,22,-1199,113,141,121,99,109,102,94,97,114,102,100,149,125,221
 {
   const M = $('map'), H0 = document.querySelector('.hero'), cv = document.createElement('canvas'), c = cv.getContext('2d');
   cv.className = 'go3'; cv.setAttribute('aria-hidden', 'true'); M.after(cv);
-  const A = 1800, LEN = 6000, SPEED = 180, TAIL = 120, N0 = 16; // 秒；資料從 6:50 起算，7:20＝1800（9月3日第一班一半以上車廂快擠滿的車是 7:20:28，之前沒有）。TAIL：拖尾是過去幾秒走的路
+  const A = 1200, LEN = 6600, SPEED = 180, TAIL = 120, N0 = 16; // 秒；資料從 6:50 起算，7:10＝1200（9月3日第一班一半以上車廂快擠滿的車是 7:20:28，往前留 10 分鐘，波峰才會從 0 長起來）。TAIL：拖尾是過去幾秒走的路
   const R = OPT.map(([k, d, i, t0, ...dt]) => { const T = tracks[k], s = d === 2 ? 1 : -1, st = [[T.at[seq[k][i]], t0]]; let t = t0; dt.forEach((x, n) => { t += x; if (x) st.push([T.at[seq[k][i + s * (n + 1)]], t]); }); return { k, s, st, a: t0, b: t, rgb: color(k[0] === 'O' ? 'O' : k) }; });
   // 每條軌道往行車右側讓開一點，對向列車才不會重疊
   const nrm = {}; for (const k in tracks) { const p = tracks[k].pts; nrm[k] = p.map((_, i) => { const a = p[Math.max(0, i - 6)], b = p[Math.min(p.length - 1, i + 6)], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [-y / l, x / l]; }); }
@@ -2808,20 +2807,32 @@ const OPT=[["BL",1,22,-1199,113,141,121,99,109,102,94,97,114,102,100,149,125,221
 if (w) { const r3 = r * 2; c.globalAlpha = w * life * L.q; c.drawImage(spot(u.rgb), x - r3, y - r3, r3 * 2, r3 * 2); const g = u.red.find(([a]) => t >= a && t - a < 180); c.globalCompositeOperation = 'source-over'; c.fillStyle = '#fafafa'; c.beginPath(); c.arc(x, y, (sm ? 1.8 : 2.4) * big, 0, 7); c.fill(); if (g) { const e = (t - g[0]) / 180; c.globalAlpha = (1 - e) * life * L.q; c.strokeStyle = u.rgb; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, (sm ? 4 : 6) + e * (sm ? 10 : 16), 0, 7); c.stroke(); } c.globalCompositeOperation = 'lighter'; }
     }
   }
-  /* 發亮的車＝一半以上車廂載客率 85% 以上（開頭半紅.json）；五條線的長條＝7:20 起累計幾班，同一班只算一次；下面是可以拖的時間軸。
-     電腦、手機都可以拖時間 */
-  const first = {}; for (const [i, a, b] of HOT3) if (b > A) first[i] = Math.min(first[i] ?? 1e9, Math.max(a, A));
-  const byl = {}; for (const i in first) { const k = R[i].k[0] === 'O' ? 'O' : R[i].k; (byl[k] ??= []).push(first[i]); }
-  const rank = Object.entries(byl).sort((a, b) => b[1].length - a[1].length), top = rank[0][1].length, upto = (v, t) => v.reduce((n, x) => n + (x <= t), 0);
-  const hhmm = s => `${7 + Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}`;
-  const now3 = document.createElement('div'); now3.className = 'now3'; now3.innerHTML = `<div class="tl"><div class="bar"></div><input type="range" min="0" max="${LEN - 60}" step="30" aria-label="時間"><p class="ax"><span>7:20</span><time></time><span>9:00</span></p></div><p class="ck">一半以上車廂快擠滿的班次</p><ul>${rank.map(([l]) => `<li style="--c:${color(l)}">${lnb(l)}<span>${LINE[l]}</span><em><u></u></em><b></b><small>班</small></li>`).join('')}</ul><p class="nt">註：「快擠滿」指載客率85%以上，同一班只算一次<br>資料來源：台北捷運，2026/9/3</p>`; document.querySelector('.in3').append(now3); // 放在原本開頭內文的位置（內文先藏起來，立體.css .in3>p）
-  const ax = now3.querySelectorAll('.ax span'), li = [...now3.querySelectorAll('li')].map(e => [e.querySelector('em u'), e.querySelector('b')]);
-  const ck = now3.querySelector('time'), rg = now3.querySelector('input'); let held = false, cks = ''; const rows = [...now3.querySelectorAll('li')], num = rank.map(() => 0); let ord = rank.map((_, j) => j);
+  /* 發亮的車＝一半以上車廂載客率 85% 以上（開頭半紅.json）。波峰＝每個時間各線有幾班這樣的車在路上（就是地圖上在亮的車），前後各約 3 分鐘平滑。
+     五條線各自從底部畫起、不疊加：誰高就是誰多（疊加的話最上層的線會被誤會成最擠）。顏色和光暈與地圖光點同一套。下面是可以拖的時間軸，電腦、手機都可以拖。
+     五條線合計最高約在 8:18–8:25，五個平日都在 8:20–8:30 前後 */
+  const hhmm = s => `${7 + Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}`, N = LEN / 60, GL = 12; // GL：光暈留邊，和立體.css 的 12px 一致
+  const lnOf = i => R[i].k[0] === 'O' ? 'O' : R[i].k, cnt = (l, t) => HOT3.reduce((n, [i, a, b]) => n + (a <= t && t < b && lnOf(i) === l), 0);
+  const cur = ['O', 'BL', 'BR', 'R', 'G'].map(l => { const v = []; for (let i = 0; i <= N; i++) { let a = 0, w = 0; for (let j = -18; j <= 18; j++) { const e = Math.exp(-j * j / 72); a += cnt(l, A + i * 60 + j * 30) * e; w += e; } v.push(a / w); } return [l, v, v.reduce((a, b) => a + b, 0)]; }).sort((a, b) => b[2] - a[2]), pk = Math.max(...cur.flatMap(c => c[1])); // 依整段時間的總量（曲線下的面積）由多到少，圖例照這個順序
+  const now3 = document.createElement('div'); now3.className = 'now3'; now3.innerHTML = `<p class="ck">一半以上車廂快擠滿的班次</p><div class="tl"><p class="mxt3" style="--x:${(5400 - A) / LEN * 100}%">8:20前後最擁擠</p><div class="wv"><canvas class="w0" aria-hidden="true"></canvas><canvas class="w1" aria-hidden="true"></canvas></div><div class="bar"></div><input type="range" min="0" max="${LEN - 60}" step="30" aria-label="時間"><p class="ax"><span>7:10</span><time></time><span>9:00</span></p></div><ul>${cur.map(([l]) => `<li>${lnb(l)}${LINE[l].slice(0, -1)}</li>`).join('')}</ul><p class="nt">註：「快擠滿」指載客率85%以上<br>資料來源：台北捷運，2026/9/3</p>`; document.querySelector('.in3').append(now3); // 放在原本開頭內文的位置（內文先藏起來，立體.css .in3>p）
+  const ax = now3.querySelectorAll('.ax span'), ck = now3.querySelector('time'), rg = now3.querySelector('input'), wv = now3.querySelector('.wv'); let held = false, cks = '';
+  /* 先畫好兩張一樣的（CSS 一張調暗、一張全亮），播放時只移動亮的那張的裁切範圍，不必每格重畫 */
+  function wave() {
+    const w = wv.clientWidth, h = wv.clientHeight; if (!w) return;
+    for (const cv of wv.children) {
+      const d = Math.min(3, devicePixelRatio || 1), g = cv.getContext('2d'); cv.width = (w + GL * 2) * d; cv.height = (h + GL) * d; g.setTransform(d, 0, 0, d, GL * d, GL * d); g.lineJoin = g.lineCap = 'round';
+      const X = i => i / N * w, Y = v => h - v / pk * h;
+      /* 先畫全部的光暈（相加，不會蓋髒別條線），再畫全部的細亮線；沒有車的時段不畫線；不填色，五色疊在一起會變成灰白、髒髒的 */
+      const ln = v => { g.beginPath(); let pen = false; v.forEach((y, i) => { if (y < .04) { pen = false; return; } g[pen ? 'lineTo' : 'moveTo'](X(i), Y(y)); pen = true; }); g.stroke(); };
+      g.lineWidth = 1; g.globalCompositeOperation = 'lighter'; for (const [l, v] of cur) { g.strokeStyle = g.shadowColor = color(l); g.shadowBlur = 5 * d; ln(v); }
+      g.shadowBlur = 0; g.globalCompositeOperation = 'source-over'; for (const [l, v] of [...cur].reverse()) { g.strokeStyle = color(l); ln(v); }
+    }
+  }
+  new ResizeObserver(wave).observe(wv);
   let mv = -1e9; addEventListener('scroll', () => mv = performance.now(), { passive: true });
   function tags(t) {
     if (innerWidth < 861 && performance.now() - mv < 150) return; // 手機捲動時先不更新這塊，捲起來比較順
-    const h = hhmm(t - 600); if (h !== cks) { ck.textContent = cks = h; rg.setAttribute('aria-valuetext', h); const f = (t - A) / LEN; ax[0].style.opacity = f < .16 ? 0 : 1; ax[1].style.opacity = f > .84 ? 0 : 1; } let ch = false; rank.forEach(([, v], j) => { const n = upto(v, t), [u, e] = li[j]; if (e.textContent !== n + '') { e.textContent = num[j] = n; u.style.width = n / top * 100 + '%'; ch = true; } });
-    if (ch) { ord = num.some(Boolean) ? ord.map((j, i) => [j, i]).sort((a, b) => num[b[0]] - num[a[0]] || a[1] - b[1]).map(x => x[0]) : rank.map((_, j) => j); ord.forEach((j, i) => { rows[j].style.transform = `translateY(${(i - j) * 100}%)`; }); } /* 名次：班數真的超過才換位置，同分不動 */ if (!held) rg.value = t - A; now3.style.setProperty('--p', ((t - A) / LEN * 100).toFixed(2) + '%');
+    const h = hhmm(t - 600); if (h !== cks) { ck.textContent = cks = h; rg.setAttribute('aria-valuetext', h); const f = (t - A) / LEN; ax[0].style.opacity = f < .16 ? 0 : 1; ax[1].style.opacity = f > .84 ? 0 : 1; }
+    if (!held) rg.value = t - A; now3.style.setProperty('--q', ((t - A) / LEN).toFixed(4)); now3.style.setProperty('--p', ((t - A) / LEN * 100).toFixed(2) + '%');
   }
   let t = 600 + 3900, last = 0, on = false, gone = 0; window.go3t = x => { t = 600 + x; }; // go3t：檢查用
   rg.addEventListener('pointerdown', () => held = true); for (const e of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) rg.addEventListener(e, () => held = false);
