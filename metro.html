@@ -655,7 +655,6 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .via3 button{box-sizing:border-box;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--line);background:none;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font-family:inherit;font-size:14px;line-height:20px;cursor:pointer}
 .v3 .via3 p b{display:inline-block;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.v3 .via3 .to{display:flex;align-items:center;gap:8px}.v3 .via3 .to b{font-size:16px}.v3 .via3 .to .ln{flex:none;margin:0}.v3 .ln3 .l b.sel,.v3 .hero.done .rl b.x.sel{border-color:var(--ink)}.v3 .via3 div{display:grid;gap:6px}.v3 .via3 p+div{margin-top:4px}.v3 .via3 small{flex:none;font-size:14px}
 .v3 .via3 div button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-@media(max-width:860px){.v3 .pk span::after{content:'';position:absolute;top:calc(100% + 1px);left:calc(50% + var(--dx,0px));width:1px;height:max(0px,var(--up,0px) + 3px);background:#fafafa}}
 @media(max-width:860px){.v3 .pcard .topl li{cursor:pointer;-webkit-tap-highlight-color:transparent}.v3 .pcard .topl li.hot{background:rgba(23,23,23,.1);box-shadow:-5px 0 rgba(23,23,23,.1),5px 0 rgba(23,23,23,.1)}.v3 .pk.hot em{z-index:2;font-size:14px;white-space:nowrap}}
 /* 開頭的早上／傍晚：和早、晚尖峰同一種分頁，黑底的就是現在顯示的 */
 .v3 .ask .seg[hidden]{display:none}.v3 .ask .seg{flex:none;box-sizing:border-box;height:36px}.v3 .ask .seg button{flex:1;height:34px;padding:0;font-size:14px}.v3 .hero.done .panel .ask{flex-wrap:wrap}.v3 .hero.done .panel .ask .tools{margin:0 0 0 auto}.v3 .hero.done .panel .ask .seg{flex:0 0 100%}
@@ -1404,6 +1403,19 @@ nav{background:var(--bg)}.lv-now{color:var(--c)}footer{background:#171717;color:
 .v3 .br10 span{grid-column:2/6;justify-self:center;margin-top:4px;font-size:14px;line-height:20px;color:#fafafa}
 .v3 .k12 i{background:linear-gradient(90deg,#525252,#d4d4d4)}
 .v3 #five2 .k11{flex-wrap:wrap}.v3 .k11 .n13{margin-left:12px}.v3 .f13 .r10>i{font-size:14px}
+.v3 .pole{left:-2.5px;width:5px} /* 12/24 最擠車站的柱子 7→5 */
+/* 12/24 手機第一屏：「你搭的捷運，哪站最擠？」和往下箭頭排在備註下面，第一屏就看得到。時間軸往上挪，讓整組（--nh＝時間軸那塊的高度，開頭3d.js 量）連標題剛好放進螢幕；路網至少留 112 高 */
+@media(max-width:860px){.v3 .hero.op3:not(.done)>.title.title.title{min-height:0!important;padding-bottom:24px!important}
+.v3 .op3 .in3{margin-top:max(112px,calc(min(62svh,100svh - var(--nh,204px) - 80px) - var(--th,190px)))}
+.v3 .op3>.lead3 .q3{display:flex;align-items:center;gap:8px}
+.v3 .op3>.lead3 .dn3{display:block;flex:none;width:32px;height:32px;margin:0;padding:4px;border:0;background:none;color:#fafafa;pointer-events:auto;transition:opacity .3s,visibility .3s}.v3 .dn3 svg{display:block;fill:none;stroke:currentColor;stroke-width:2}
+.v3 .hero.on3 .dn3{opacity:0;visibility:hidden}
+.v3 .dn3 path{animation:dn3m 1.8s ease-in-out infinite}.v3 .dn3 path+path{animation-delay:.3s}
+@keyframes dn3m{0%,100%{transform:translateY(-2px);opacity:.3}40%{transform:translateY(2px);opacity:1}}}
+@media(max-width:389px){.v3 .now3 ul{column-gap:8px}}@media(max-width:340px){.v3 .op3>.lead3 .q3{gap:0;font-size:20px;white-space:nowrap}}
+@media(max-width:860px) and (max-height:600px){.v3 .hero.op3:not(.done)>.title.title.title{padding-bottom:12px!important}}
+@media(prefers-reduced-motion:reduce){.v3 .dn3 path{animation:none}}
+@media(max-width:860px){.v3 .hero.op3.op3:not(.done){grid-template-rows:auto 300vh auto;grid-template-rows:auto 300svh auto}} /* 第一列原本至少一整個螢幕高，把標題擋在外面 */
 
 /* ===== 公視新聞網 Style Guideline（深色模式）：只套在 3D 版 =====
    取自 ptsnews_2025 Figma：Noto Sans TC；字級 12/14/16/18/20/24/30/36/48；標題行高 1.2、內文 18px／30.6px；
@@ -1442,7 +1454,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <body class="dark v3">
 <script>window.M3=()=>{const d=document.documentElement,w=d.clientWidth,m=w>=1280?(w-1224)/2:24;d.style.setProperty("--m",m+"px");return m};M3();addEventListener("resize",M3)</script>
 <header class="hero op3">
-  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 17:39</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
+  <div class="title"><h1>等得到車卻搭不上</h1><p class="sub">北捷尖峰到底有多擁擠？</p><p class="pub">發佈時間：2026-12-21 18:56</p><p class="upd">最後更新時間：2026-12-24 17:58</p><div class="in3"><p>你曾在搭乘北捷時擠到上不了車嗎？根據實際行車擁擠度統計，捷運在尖峰時段的車廂載客率最高達99.9%；而在板南線早晨7時半到8時半，從新埔駛進江子翠、龍山寺站的列車班班客滿，月台乘客眼睜睜看著列車進站卻上不了車，大約要等9分鐘，或是遇到北捷加開的空車，才能順利搭上車，這樣場景平日幾乎天天發生，而且已經持續數年。</p><p>板南線尖峰班次已達極限，北捷也祭出空間優化等措施，擁擠情形卻依舊。然而，北捷尖峰承載率持續攀升，路網擴張也將帶來更龐大的人流壓力，可能使尖峰擁擠雪上加霜。</p></div></div>
   <div class="map">
     <svg id="map" viewBox="0 122 735 865" role="group" aria-label="可拖拽選擇路線的捷運路線圖"><g class="lines"></g><g class="route"></g><g class="dots"></g><g class="labels"></g></svg>
     <p class="maphint" id="maphint"></p>
@@ -2260,17 +2272,17 @@ window.GEO={"st":{"BL02":[121.43627,24.96687],"G01":[121.53763,24.95807],"G02":[
     for (const [e, c] of bars) { const p = map.project(GEO.st[c]); e.style.transform = `translate(${p.x}px,${p.y}px)`; e.style.height = up + 'px'; e.style.marginTop = -up + 'px'; e.style.zIndex = 1000 + Math.round(p.y); }
     for (const [e, c, dx, lift = 0] of pins) { const p = map.project(GEO.st[c]); e.style.transform = `translate(${p.x + dx}px,${p.y - up - lift}px)`; }
   }
-  /* 手機：站名帶路線標誌比較寬，自動左右挪開；還是會疊到的往上墊高，用細線連回長條。固定從同一組起點找，每次結果都一樣 */
+  /* 手機：站名帶路線標誌比較寬，自動左右挪開；還是會疊到的放到柱子旁邊（12/24，不再墊高拉線）。固定從同一組起點找，每次結果都一樣 */
   function sep() {
     if (innerWidth > 860) return; const W = box.clientWidth, up = full() / mpp(map.getZoom()) * tilt();
     const Q = pins.map(p => { const s = p[0].firstChild, q = map.project(GEO.st[p[1]]); return { x: q.x, y: q.y - up - 5, w: s.offsetWidth, h: s.offsetHeight, dx: 0, up: 0 }; }), O = pins.map((_, i) => i);
     const cut = (l, t, r, b, L, T, R, B) => Math.max(0, Math.min(r, R) - Math.max(l, L)) * Math.max(0, Math.min(b, B) - Math.max(t, T));
-    const cost = (i, dx, u) => { const q = Q[i], l = q.x + dx - q.w / 2 - 2, r = l + q.w + 4, b = q.y - u, t = b - q.h; let c = Math.abs(dx) * .4 + u * .9 + (l < 4 || r > W - 4 || t < (V ? HD : 6) ? 1e4 : 0);
-      Q.forEach((o, j) => { if (j === i) return; c += 60 * cut(l, t, r, b, o.x + o.dx - o.w / 2 - 2, o.y - o.up - o.h, o.x + o.dx + o.w / 2 + 2, o.y - o.up) + 60 * cut(l, t, r, b, o.x - 5, o.y - o.up + 1, o.x + 5, o.y + up + 5); if (u) c += 60 * cut(q.x - 2, b, q.x + 2, q.y, o.x + o.dx - o.w / 2, o.y - o.up - o.h, o.x + o.dx + o.w / 2, o.y - o.up); }); return c; };
+    const cost = (i, dx, u) => { const q = Q[i], l = q.x + dx - q.w / 2 - 2, r = l + q.w + 4, b = q.y - u, t = b - q.h; let c = Math.abs(dx) * .4 + (l < 4 || r > W - 4 || t < (V ? HD : 6) ? 1e4 : 0);
+      Q.forEach((o, j) => { if (j === i) return; c += 60 * cut(l, t, r, b, o.x + o.dx - o.w / 2 - 2, o.y - o.up - o.h, o.x + o.dx + o.w / 2 + 2, o.y - o.up) + 60 * cut(l, t, r, b, o.x - 5, o.y - o.up + 1, o.x + 5, o.y + up + 5); }); return c; };
     let best = 1e9, keep;
     for (let k = 0; k < 24; k++) {
       Q.forEach((q, i) => { q.dx = [0, -24, 24][(k * (i + 1) + (k / 3 | 0)) % 3]; q.up = 0; }); const o = [...O.slice(k % O.length), ...O.slice(0, k % O.length)]; if (k > 11) o.reverse();
-      for (let n = 0; n < 5; n++) for (const i of o) { let m = 1e9, b = [0, 0]; const lim = Q[i].w / 2 - 3; for (let u = 0; u <= 60; u += 6) for (let d = -Math.floor(lim / 3) * 3; d <= lim; d += 3) { const c = cost(i, d, u); if (c < m) { m = c; b = [d, u]; } } [Q[i].dx, Q[i].up] = b; }
+      for (let n = 0; n < 5; n++) for (const i of o) { let m = 1e9, b = [0, 0]; const lim = Q[i].w / 2 - 3; const tr = (d, u, x) => { const c = cost(i, d, u) + x; if (c < m) { m = c; b = [d, u]; } }; for (let d = -Math.floor(lim / 3) * 3; d <= lim; d += 3) tr(d, 0, 0); for (const g of [1, -1]) for (let y = 0; y <= 32; y += 4) tr(g * (Q[i].w / 2 + 6), -(Q[i].h + 5 + y), 12 + y); [Q[i].dx, Q[i].up] = b; }
       const c = Q.reduce((a, q, i) => a + cost(i, q.dx, q.up), 0); if (c < best - .01) { best = c; keep = Q.map(q => [q.dx, q.up]); }
     }
     pins.forEach((p, i) => { [p[2], p[3]] = keep[i]; p[0].style.setProperty('--dx', -p[2] + 'px'); p[0].style.setProperty('--up', p[3] + 'px'); }); place();
@@ -2286,8 +2298,8 @@ window.GEO={"st":{"BL02":[121.43627,24.96687],"G01":[121.53763,24.95807],"G02":[
     const R = e => e.getBoundingClientRect(), pin = pins[h][0], em = pin.querySelector('em'), o = R(pin.firstChild), P = R(bars[h][0]), B = R(box), w = em.offsetWidth, H = em.offsetHeight, X = P.left + P.width / 2;
     const nums = pins.map(p => R(p[0].querySelector('b'))), card = box.parentNode.querySelector('.pcard'), hard = innerWidth <= 860 ? [...nums, R($('top')), R(card.querySelector('h3')), R($('peakt'))] : [...nums, R(card)], soft = bars.filter((_, i) => i !== h).map(b => R(b[0]));
     const mid = P.bottom - P.height * parseFloat(pin.querySelector('b').textContent) / 200, cut = (x, y, r, g = 0) => Math.max(0, Math.min(x + w, r.right + g) - Math.max(x, r.left - g)) && Math.max(0, Math.min(y + H, r.bottom + g) - Math.max(y, r.top - g)); let best;
-    for (const u of [0, 1]) for (const l of [0, 1]) {
-      const x = l ? X - 14 - w : X + 14, y = u ? mid - H : mid, m = (x < B.left + 4 || x + w > B.right - 4 ? 1e5 : 0) + hard.filter(r => cut(x, y, r, 2)).length * 1e5 + soft.reduce((a, r) => a + cut(x, y, r) * (Math.abs(r.left - X) < 25 ? 90 : 30), 0) + l * 2 + u;
+    const run = P.bottom - mid; for (const k of innerWidth <= 860 ? [0, .25, -.25, .5, -.5, .75, -.75, .95, -.95] : [0]) for (const u of [0, 1]) for (const l of [0, 1]) {
+      const x = l ? X - 14 - w : X + 14, y = (u ? mid - H : mid) + k * run, m = (x < B.left + 4 || x + w > B.right - 4 ? 1e6 : 0) + hard.filter(r => cut(x, y, r, 2)).length * 1e5 + soft.reduce((a, r) => a + cut(x, y, r) * (Math.abs(r.left - X) < 25 ? 90 : 30), 0) + l * 2 + u + Math.abs(k) * 40;
       if (!best || m < best[0]) best = [m, x, y, l, u];
     }
     if (best) { em.style.left = best[1] - o.left + 'px'; em.style.top = best[2] - o.top + 'px'; em.classList.toggle('l', !!best[3]); em.classList.toggle('u', !!best[4]); }
@@ -2448,7 +2460,7 @@ const stage3 = (behavior = 'instant') => scrollTo({ top: Math.round(document.que
   const act = () => { document.querySelector('body>.navlogo')?.classList.toggle('off', innerWidth <= 860 && scrollY > 24); const q = t.getBoundingClientRect(), L3 = innerWidth > 860 && t.querySelector('.lead3 .q3'); h.classList.toggle('on3', L3 ? q.bottom - 120 < innerHeight * .15 : q.bottom < innerHeight * .35); if (q.bottom > 0) t.style.setProperty('--sy', Math.max(0, -q.top) + 'px'); sh.style.setProperty('--k', Math.min(1, Math.max(0, -q.top) / (innerHeight * .22)).toFixed(3)); };
   addEventListener('scroll', act, { passive: true }); addEventListener('resize', act); act();
   const p = h.querySelector('.panel'); new ResizeObserver(() => { h.style.setProperty('--ph', p.offsetHeight + 'px'); if (!h.matches('.pk3,.done')) h.style.setProperty('--ph0', p.offsetHeight + 'px'); }).observe(p);
-  const th = () => { t.style.setProperty('--th', t.querySelector('.upd').getBoundingClientRect().bottom - t.getBoundingClientRect().top + 'px'); act(); }; new ResizeObserver(th).observe(tx); addEventListener('resize', th); document.fonts?.ready.then(th);
+  const th = () => { t.style.setProperty('--th', t.querySelector('.upd').getBoundingClientRect().bottom - t.getBoundingClientRect().top + 'px'); t.style.setProperty('--nh', tx.offsetHeight + 'px'); act(); }; new ResizeObserver(th).observe(tx); addEventListener('resize', th); document.fonts?.ready.then(th);
 }
 function hvOff() { document.querySelector('.hv3')?.remove(); document.querySelectorAll('#map .labels .hid').forEach(e => e.classList.remove('hid')); }
 function hv3(all, route) { hvOff(); const h0 = document.querySelector('.hero'), was = h0.classList.contains('done'); h0.classList.toggle('done', !!all); window.say3?.(route); if (!!all !== was && innerWidth <= 860) { stage3(); if (!all) requestAnimationFrame(() => T3.fly($('map'), home3(), 450, labels)); } // 重畫：等面板縮回來再算全路網的鏡頭
